@@ -1,0 +1,732 @@
+'ChowRobbins.treePayoff_eq_uniform_avg' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ChowRobbins.valHoriz_zero' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ChowRobbins.valHoriz_succ' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ChowRobbins.treePayoff_le_valHoriz' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ChowRobbins.treePayoff_optTree' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ChowRobbins.payoff_le_valHoriz' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ChowRobbins.valHoriz_nonneg' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ChowRobbins.valHoriz_le_one' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ChowRobbins.valHoriz_mem_Icc' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ChowRobbins.valHoriz_mono_horizon' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ChowRobbins.monotone_valHoriz' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ChowRobbins.valHoriz_bddAbove' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ChowRobbins.valHoriz_mono_heads' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ChowRobbins.chowRobbinsVal_zero_zero' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ChowRobbins.chowRobbinsVal_eq_valAt' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ChowRobbins.tendsto_valHoriz' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ChowRobbins.valHoriz_le_valAt' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ChowRobbins.payoff_le_valAt' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ChowRobbins.valAt_nonneg' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ChowRobbins.valAt_le_one' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ChowRobbins.valAt_mem_Icc' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ChowRobbins.tendsto_valHoriz_cont' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ChowRobbins.valAt_bellman' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ChowRobbins.chowRobbinsVal_bellman' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ChowRobbins.contAt_le_valAt' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ChowRobbins.valAt_eq_payoff_of_contAt_le' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ChowRobbins.valAt_eq_contAt_of_payoff_le' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ChowRobbins.valAt_mono_heads_le' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ChowRobbins.valAt_mono_heads' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ChowRobbins.contAt_mono_heads_le' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ChowRobbins.chowRobbinsVal_mono_heads' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ChowRobbins.treePayoff_constHorizTree' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ChowRobbins.half_le_valAt' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ChowRobbins.half_le_contAt' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ChowRobbins.half_le_chowRobbinsVal' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ChowRobbins.stoppedPayoffSum_le_truncTree' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ChowRobbins.truncTree_le_stoppedPayoffSum_add_unstopped' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ChowRobbins.stoppedPayoffSum_le_valAt' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ChowRobbins.nonneg_supermartingale_ost_rule' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ChowRobbins.nonneg_supermartingale_ost_upper' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ChowRobbins.valHoriz_eq_valHorizReal' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ChowRobbins.valHorizReal_add_le' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ChowRobbins.valHorizReal_le_of_real_supermartingale' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ChowRobbins.stop_of_real_supermartingale_tangent' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ChowRobbins.backward_upper_from_horizon' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ChowRobbins.backward_contAt_upper_from_horizon' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ChowRobbins.upperDPSteps_mono' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ChowRobbins.upperDPSteps_succ_right' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ChowRobbins.valAt_le_upperDPSteps' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ChowRobbins.upperDP_antitone_horizon' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ChowRobbins.sqrt_lt_sqrt_sub_sqrt_of_sos' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ChowRobbins.inv_sqrt_succ_lt' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ChowRobbins.phiB_pos' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ChowRobbins.phiB_majorizes' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ChowRobbins.phiB_strict_supermartingale' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ChowRobbins.closed_form_stop_quadratic' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ChowRobbins.sqrt_27_cube' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ChowRobbins.psi3_pos' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ChowRobbins.psi3_majorizes' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ChowRobbins.psi3_strict_supermartingale' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ChowRobbins.safeFloorSqrt_pos' does not depend on any axioms
+'ChowRobbins.safeFloorSqrt_sq_le' depends on axioms: [propext]
+'ChowRobbins.safeFloorSqrt_le_real_sqrt' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ChowRobbins.zpolyEval_intCast' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ChowRobbins.zpolyEval_strip' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ChowRobbins.zpolyEval_addRaw' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ChowRobbins.zpolyEval_add' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ChowRobbins.zpolyEval_scale' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ChowRobbins.zpolyEval_sub' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ChowRobbins.zpolyEval_mul' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ChowRobbins.zpolyEval_shift' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ChowRobbins.zpolyEval_nonneg_of_allNonneg' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ChowRobbins.bpolyEval_strip' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ChowRobbins.bpolyEval_addRaw' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ChowRobbins.bpolyEval_add' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ChowRobbins.bpolyEval_scale' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ChowRobbins.bpolyEval_sub' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ChowRobbins.bpolyEval_scalePoly' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ChowRobbins.bpolyEval_mul' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ChowRobbins.bpolyEval_shiftX' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ChowRobbins.bpolyEval_mulXPlusY' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ChowRobbins.bpolyEval_mulXPlusYIter' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ChowRobbins.bpolyEval_nonneg_of_rows' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ChowRobbins.bpolyEval_pos_of_allPos' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ChowRobbins.psi4_pos' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ChowRobbins.psi4_majorizes' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ChowRobbins.xwPsi4_shifted_pos' depends on axioms: [propext]
+'ChowRobbins.remPsi4_480_pos' depends on axioms: [propext]
+'ChowRobbins.psi4SmallAllValid' depends on axioms: [propext]
+'ChowRobbins.psi4_dw_pos_of_beta' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ChowRobbins.dwPsi4_pos' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ChowRobbins.psi4_strict_supermartingale' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ChowRobbins.deg2_shepp_supermartingale_ge_sqrt2' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ChowRobbins.psi6_pos' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ChowRobbins.psi6_majorizes' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ChowRobbins.psi6_tangent_seven_eighths' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ChowRobbins.xwPsi6_sos_pos' depends on axioms: [propext]
+'ChowRobbins.dwPsi6_polya19_pos' depends on axioms: [propext]
+'ChowRobbins.deg6_drift_algebra' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ChowRobbins.psi6_strict_supermartingale' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ChowRobbins.closed_form_stop_seven_eighths' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ChowRobbins.div_le_natCeilDiv' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ChowRobbins.certifies53Dyadic_B6_26' depends on axioms: [propext]
+'ChowRobbins.certifies53Dyadic_B6_27' depends on axioms: [propext]
+'ChowRobbins.certifies53Dyadic_B4_61' depends on axioms: [propext]
+'ChowRobbins.certifies53Dyadic_B4_62' depends on axioms: [propext]
+'ChowRobbins.certifies53Dyadic_B3_133' depends on axioms: [propext]
+'ChowRobbins.certifies53Dyadic_B3_134' depends on axioms: [propext]
+'ChowRobbins.certifies53Dyadic_B2_317' depends on axioms: [propext]
+'ChowRobbins.certifies53Dyadic_B2_318' depends on axioms: [propext]
+'ChowRobbins.terminalCand_sound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ChowRobbins.buildTermRowAux_spec' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ChowRobbins.buildTermRow_sound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ChowRobbins.dpStepRowAux_spec' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ChowRobbins.dpRunSteps_sound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ChowRobbins.certifies53Dyadic_sound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ChowRobbins.contVal_five_three_lt_five_eighths' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ChowRobbins.chowRobbinsVal_five_three_eq_five_eighths' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ChowRobbins.natCeilDiv_two_mul_le' depends on axioms: [propext, Quot.sound]
+'ChowRobbins.natCeilDiv_lt_div_add_one' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ChowRobbins.buildTermRowAux_min_spec' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ChowRobbins.buildTermRow_min_spec' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ChowRobbins.dpStepRowAux_spec_val' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ChowRobbins.dpStepRowAux_mono_two' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ChowRobbins.dpRunSteps_mono_two' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ChowRobbins.certifies53Dyadic_step_mono' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ChowRobbins.certifies53Dyadic_false_of_range' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ChowRobbins.terminalCandWithRad_eq_B4' depends on axioms: [propext]
+'ChowRobbins.terminalCandWithRad_eq_B6' depends on axioms: [propext]
+'ChowRobbins.checkTermSuperRow_spec' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ChowRobbins.checkTermSuperRange_spec' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ChowRobbins.b6_termSuper_9_25' depends on axioms: [propext]
+'ChowRobbins.b4_termSuper_9_35' depends on axioms: [propext]
+'ChowRobbins.b4_termSuper_36_60' depends on axioms: [propext]
+'ChowRobbins.certifies53Dyadic_B6_isLeast' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ChowRobbins.certifies53Dyadic_B4_isLeast' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ChowRobbins.b2RadRange_spec' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ChowRobbins.abs_sq_nat_eq_real' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ChowRobbins.b2_termSuper_of_radOk' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ChowRobbins.b2_rad_9_85' depends on axioms: [propext]
+'ChowRobbins.b2_rad_86_162' depends on axioms: [propext]
+'ChowRobbins.b2_rad_163_239' depends on axioms: [propext]
+'ChowRobbins.b2_rad_240_316' depends on axioms: [propext]
+'ChowRobbins.certifies53Dyadic_B2_isLeast' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ChowRobbins.b3RadRange_spec' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ChowRobbins.b3_termSuper_of_radOk' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ChowRobbins.b3_rad_9_70' depends on axioms: [propext]
+'ChowRobbins.b3_rad_71_132' depends on axioms: [propext]
+'ChowRobbins.certifies53Dyadic_B3_isLeast' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ChowRobbins.continuous_weierstrassSin' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ChowRobbins.continuous_jIntegrand' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ChowRobbins.hasDerivAt_weierstrassSin' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ChowRobbins.weierstrassSin_nonneg' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ChowRobbins.weierstrassSin_le_one' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ChowRobbins.weierstrassSin_Ioo' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ChowRobbins.strictMonoOn_weierstrassSin' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ChowRobbins.strictMonoOn_jIntegrand' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ChowRobbins.integral_lt_of_continuous_le_exists_lt' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ChowRobbins.JInt_lt_right_riemann_sum' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ChowRobbins.JInt_pos' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ChowRobbins.mul_JInt_lt_one' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ChowRobbins.JInt_strictAnti_n' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ChowRobbins.JInt_two_term_recurrence' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ChowRobbins.JInt_one_one' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ChowRobbins.JInt_one_two' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ChowRobbins.JInt_one_step_two' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ChowRobbins.centralBinom_succ_mul' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ChowRobbins.JInt_one_odd' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ChowRobbins.JInt_one_even' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ChowRobbins.JInt_parity_dichotomy' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ChowRobbins.continuous_phiHitIntegrand' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ChowRobbins.phiHit_zero' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ChowRobbins.phiHit_bounds' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ChowRobbins.phiHit_martingale' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ChowRobbins.phiHit_eq_one_sub_mul_JInt' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ChowRobbins.hitLowerProc_at_target' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ChowRobbins.hitLowerProc_martingale_below' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ChowRobbins.first_passage_payoff_le_contAt' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ChowRobbins.strict_toss_of_first_passage' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ChowRobbins.strict_toss_of_nonpos_excess' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ChowRobbins.wallisB_pos' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ChowRobbins.wallisB_ratio' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ChowRobbins.wallisB_antitone' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ChowRobbins.wallisB_eight_gt_22_div_7' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ChowRobbins.wallisB_nine_lt_22_div_7' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ChowRobbins.JInt_one_odd_lt_sqrt_11_div_7n' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ChowRobbins.unconditional_wallis_toss_ge_19' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ChowRobbins.exp_neg_sq_div_two_le_weierstrass_exp' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ChowRobbins.horizontal_barrier_no_go_sqrt_two_div_pi' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ChowRobbins.uTail_pos' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ChowRobbins.uTail_majorizes' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ChowRobbins.avg_sqrt_uTail_step_le' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ChowRobbins.uTail_drift_nonneg' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ChowRobbins.uTail_drift_left_tail' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ChowRobbins.doubleFactorial_pos_nat' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ChowRobbins.sheppPolyOp_add' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ChowRobbins.sheppPolyOp_C_mul' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ChowRobbins.sheppPolyOp_X_pow' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ChowRobbins.sheppPolyOp_even' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ChowRobbins.sheppPolyOp_even_eval_nonpos' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ChowRobbins.sheppPolyOp_odd' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ChowRobbins.polynomial_hasDerivAt' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ChowRobbins.hasDerivAt_real_sqrt' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ChowRobbins.second_order_lagrange_remainder' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ChowRobbins.symmetric_fourth_order_poly_remainder' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ChowRobbins.hasDerivAt_inv_sqrt' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ChowRobbins.hasDerivAt_div_sqrt' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ChowRobbins.hasDerivAt_poly_div_sqrt' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ChowRobbins.hasDerivAt_inv_two_mul_sqrt' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ChowRobbins.hasDerivAt_polyAnsatz_time' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ChowRobbins.hasDerivAt_polyAnsatz_time_deriv' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ChowRobbins.hasDerivAt_polyShift_time' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ChowRobbins.taylor_lagrange_discrete_drift' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ChowRobbins.distToInt_nonneg' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ChowRobbins.distToInt_le_abs_sub' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ChowRobbins.distToInt_add_int' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ChowRobbins.distToInt_approxThreshold_parity' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ChowRobbins.parityPhase_deriv_bounds' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ChowRobbins.parityPhase_mvt_bounds' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ChowRobbins.parityPhase_crossing_block_card_ge' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ChowRobbins.uncertainSetParity_card_lower' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ChowRobbins.card_le_of_diameter' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ChowRobbins.uncertainSetParity_card_upper' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ChowRobbins.crossing_pigeonhole_tightness_both_parities' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ChowRobbins.crossing_pigeonhole_tightness_total' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ChowRobbins.eltonThreeTerm_eq_approxThreshold' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ChowRobbins.crossing_pigeonhole_elton_17_24' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ChowRobbins.optimal_threshold_n8_eq_5' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ChowRobbins.elton_three_term_ceiling_counterexample_n8' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ChowRobbins.swarPack_lt' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ChowRobbins.testBit_add_mul_two_pow' depends on axioms: [propext, Quot.sound]
+'ChowRobbins.swarPack_testBit' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ChowRobbins.swarPack_congr' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ChowRobbins.swarPack_add' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ChowRobbins.swarPack_sub' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ChowRobbins.swarPack_shiftLeft' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ChowRobbins.swarPack_and' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ChowRobbins.swarPack_or' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ChowRobbins.swarPack_xor' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ChowRobbins.swarSlot_pack' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ChowRobbins.swarMax_eq_pack_max' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ChowRobbins.swarMax_slot_eq' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ChowRobbins.and_keepMask_slot' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ChowRobbins.swarHalveFloor_eq' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ChowRobbins.swarHalveCeil_eq' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ChowRobbins.swarRamp_sound' depends on axioms: [propext, Quot.sound]
+'ChowRobbins.uTail_eq_profile' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ChowRobbins.uTail_majorizes_extended' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ChowRobbins.inv_sqrt_succ_le_inv_100' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ChowRobbins.exists_polynomial_abs_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ChowRobbins.gluedUpperVal_ge_valAt' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ChowRobbins.gluedLowerVal_le_valAt' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ChowRobbins.banded_row_update_sound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ChowRobbins.uTailProfile_mono_ge_neg4' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ChowRobbins.zpolyToPoly_eval' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ChowRobbins.zpolyToPoly_strip' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ChowRobbins.zpolyToPoly_addRaw' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ChowRobbins.zpolyToPoly_add' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ChowRobbins.zpolyToPoly_scale' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ChowRobbins.zpolyToPoly_sub' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ChowRobbins.zpolyToPoly_deriv' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ChowRobbins.sheppPolyOp_zpolyToPoly' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ChowRobbins.zpolyEval_scaleArgAux' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ChowRobbins.zpolyMin01Tail_nonpos' depends on axioms: [propext, Quot.sound]
+'ChowRobbins.zpolyMin01Tail_le' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ChowRobbins.zpolyMin01_le' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ChowRobbins.zpolyMax01Tail_nonneg' depends on axioms: [propext, Quot.sound]
+'ChowRobbins.zpolyMax01Tail_ge' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ChowRobbins.zpolyMax01_ge' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ChowRobbins.zpolyEval_mulLinRaw' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ChowRobbins.zpolyEval_shiftFast' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ChowRobbins.zpolyMin01Range_spec' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ChowRobbins.zpolyMax01Range_spec' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ChowRobbins.gluedUpperWitness_Lp_eq' does not depend on any axioms
+'ChowRobbins.gluedUpperWitness_scale4' depends on axioms: [propext]
+'ChowRobbins.gluedUpperWitness_scale5' depends on axioms: [propext]
+'ChowRobbins.gluedUpperWitness_scale2' depends on axioms: [propext]
+'ChowRobbins.gluedUpperWitness_maj_ok_1' depends on axioms: [propext]
+'ChowRobbins.gluedUpperWitness_maj_ok_2' depends on axioms: [propext]
+'ChowRobbins.gluedUpperWitness_left_ok' depends on axioms: [propext]
+'ChowRobbins.gluedUpperWitness_mid1_ok' depends on axioms: [propext]
+'ChowRobbins.gluedUpperWitness_mid2_ok' depends on axioms: [propext]
+'ChowRobbins.and_slotKeepMask_slot' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ChowRobbins.swarSlotKeepMask_eq_keepMask_on_sums' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ChowRobbins.swarHalveFloor_slotMask_eq' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ChowRobbins.swarHalveCeil_slotMask_eq' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ChowRobbins.swarPack_shiftRight_stride' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ChowRobbins.swarOnes_mul_eq_pack' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ChowRobbins.swarPack_prepend_edge' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ChowRobbins.swarPack_extend_zero' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ChowRobbins.swarPack_and_slotKeepMask_trunc' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ChowRobbins.swarShiftHalve_and_edgeLanes_sound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ChowRobbins.e3RadicalBlock0' does not depend on any axioms
+'ChowRobbins.e3RadicalBlock1' does not depend on any axioms
+'ChowRobbins.e3RadicalBlock2' does not depend on any axioms
+'ChowRobbins.e3RadicalBlock3' does not depend on any axioms
+'ChowRobbins.e3RadicalBlock4' does not depend on any axioms
+'ChowRobbins.e3RadicalBlock5' does not depend on any axioms
+'ChowRobbins.e3RadicalBlock6' does not depend on any axioms
+'ChowRobbins.e3RadicalBlock7' does not depend on any axioms
+'ChowRobbins.e3RadicalBlock8' does not depend on any axioms
+'ChowRobbins.e3RadicalBlock9' does not depend on any axioms
+'ChowRobbins.e3RadicalBlock10' does not depend on any axioms
+'ChowRobbins.e3RadicalBlock11' does not depend on any axioms
+'ChowRobbins.e3RadicalBlock12' does not depend on any axioms
+'ChowRobbins.e3RadicalBlock13' does not depend on any axioms
+'ChowRobbins.e3RadicalBlock14' does not depend on any axioms
+'ChowRobbins.e3RadicalBlock15' does not depend on any axioms
+'ChowRobbins.e3RadicalBlock16' does not depend on any axioms
+'ChowRobbins.e3RadicalBlock17' does not depend on any axioms
+'ChowRobbins.e3RadicalBlock18' does not depend on any axioms
+'ChowRobbins.e3RadicalBlock19' does not depend on any axioms
+'ChowRobbins.e3RadicalBlock20' does not depend on any axioms
+'ChowRobbins.e3RadicalBlock21' does not depend on any axioms
+'ChowRobbins.e3RadicalBlock22' does not depend on any axioms
+'ChowRobbins.e3RadicalBlock23' does not depend on any axioms
+'ChowRobbins.e3RadicalBlock24' does not depend on any axioms
+'ChowRobbins.e3RadicalBlock25' does not depend on any axioms
+'ChowRobbins.e3RadicalBlock26' does not depend on any axioms
+'ChowRobbins.e3RadicalBlock27' does not depend on any axioms
+'ChowRobbins.e3RadicalBlock28' does not depend on any axioms
+'ChowRobbins.e3RadicalBlock29' does not depend on any axioms
+'ChowRobbins.e3RadicalBlock30' does not depend on any axioms
+'ChowRobbins.e3RadicalBlock31' does not depend on any axioms
+'ChowRobbins.e3RadicalBlock32' does not depend on any axioms
+'ChowRobbins.e3RadicalBlock33' does not depend on any axioms
+'ChowRobbins.e3RadicalBlock34' does not depend on any axioms
+'ChowRobbins.e3RadicalBlock35' does not depend on any axioms
+'ChowRobbins.e3RadicalBlock36' does not depend on any axioms
+'ChowRobbins.e3RadicalBlock37' does not depend on any axioms
+'ChowRobbins.e3RadicalBlock38' does not depend on any axioms
+'ChowRobbins.e3RadicalBlock39' does not depend on any axioms
+'ChowRobbins.e3RadicalBlock40' does not depend on any axioms
+'ChowRobbins.e3RadicalBlock41' does not depend on any axioms
+'ChowRobbins.e3RadicalBlock42' does not depend on any axioms
+'ChowRobbins.e3RadicalBlock43' does not depend on any axioms
+'ChowRobbins.e3RadicalBlock44' does not depend on any axioms
+'ChowRobbins.e3RadicalBlock45' does not depend on any axioms
+'ChowRobbins.e3RadicalBlock46' does not depend on any axioms
+'ChowRobbins.e3RadicalBlock47' does not depend on any axioms
+'ChowRobbins.e3RadicalBlock48' does not depend on any axioms
+'ChowRobbins.e3RadicalBlock49' does not depend on any axioms
+'ChowRobbins.e3TotalLo' does not depend on any axioms
+'ChowRobbins.e3TotalHi' does not depend on any axioms
+'ChowRobbins.sum_range_succ_front' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ChowRobbins.sum_Icc_one_eq_sum_range' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ChowRobbins.sum_sqrt_of_e3TestRoots' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ChowRobbins.e3_accum_step' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ChowRobbins.sum_sqrt_Icc_2500_bounds' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ChowRobbins.zpolyEval_pow' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ChowRobbins.hasDerivAt_zpolyAntiDeriv' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ChowRobbins.zpolyAntiDeriv_zero' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ChowRobbins.zpolyAntiDeriv_one_scaled' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ChowRobbins.piDalzell_poly_eq' does not depend on any axioms
+'ChowRobbins.piDalzell_div_ok' does not depend on any axioms
+'ChowRobbins.piDalzell_sum_eq' does not depend on any axioms
+'ChowRobbins.pi_enclosure_14d' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ChowRobbins.e3_zeta_and_c1_enclosure_of_euler_maclaurin' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ChowRobbins.Sanity.treePayoff_eq_uniform_avg_nonvacuous' does not depend on any axioms
+'ChowRobbins.Sanity.treePayoff_le_valHoriz_nonvacuous' does not depend on any axioms
+'ChowRobbins.Sanity.treePayoff_optTree_nonvacuous' does not depend on any axioms
+'ChowRobbins.Sanity.valAt_bellman_nonvacuous' does not depend on any axioms
+'ChowRobbins.Sanity.chowRobbinsVal_bellman_nonvacuous' does not depend on any axioms
+'ChowRobbins.Sanity.chowRobbinsVal_mono_heads_nonvacuous' does not depend on any axioms
+'ChowRobbins.Sanity.half_le_valAt_nonvacuous' does not depend on any axioms
+'ChowRobbins.Sanity.half_le_contAt_nonvacuous' does not depend on any axioms
+'ChowRobbins.Sanity.nonneg_supermartingale_ost_rule_nonvacuous' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'ChowRobbins.Sanity.nonneg_supermartingale_ost_upper_nonvacuous' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'ChowRobbins.Sanity.stop_of_real_supermartingale_tangent_nonvacuous' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'ChowRobbins.Sanity.backward_upper_from_horizon_nonvacuous' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ChowRobbins.Sanity.phiB_pos_nonvacuous' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ChowRobbins.Sanity.phiB_majorizes_nonvacuous' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ChowRobbins.Sanity.phiB_strict_supermartingale_nonvacuous' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ChowRobbins.Sanity.closed_form_stop_quadratic_nonvacuous' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ChowRobbins.Sanity.psi3_pos_nonvacuous' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ChowRobbins.Sanity.psi3_majorizes_nonvacuous' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ChowRobbins.Sanity.psi3_strict_supermartingale_nonvacuous' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ChowRobbins.Sanity.psi4_pos_nonvacuous' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ChowRobbins.Sanity.psi4_majorizes_nonvacuous' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ChowRobbins.Sanity.psi4_strict_supermartingale_nonvacuous' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ChowRobbins.Sanity.deg2_shepp_supermartingale_ge_sqrt2_nonvacuous' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'ChowRobbins.Sanity.psi6_pos_nonvacuous' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ChowRobbins.Sanity.psi6_majorizes_nonvacuous' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ChowRobbins.Sanity.psi6_tangent_seven_eighths_nonvacuous' does not depend on any axioms
+'ChowRobbins.Sanity.psi6_strict_supermartingale_nonvacuous' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ChowRobbins.Sanity.closed_form_stop_seven_eighths_nonvacuous' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'ChowRobbins.Sanity.certifies53Dyadic_sound_nonvacuous' depends on axioms: [propext]
+'ChowRobbins.Sanity.strictMonoOn_jIntegrand_nonvacuous' does not depend on any axioms
+'ChowRobbins.Sanity.JInt_lt_right_riemann_sum_nonvacuous' does not depend on any axioms
+'ChowRobbins.Sanity.JInt_two_term_recurrence_nonvacuous' does not depend on any axioms
+'ChowRobbins.Sanity.JInt_one_odd_nonvacuous' does not depend on any axioms
+'ChowRobbins.Sanity.JInt_one_even_nonvacuous' does not depend on any axioms
+'ChowRobbins.Sanity.JInt_parity_dichotomy_nonvacuous' does not depend on any axioms
+'ChowRobbins.Sanity.phiHit_martingale_nonvacuous' does not depend on any axioms
+'ChowRobbins.Sanity.phiHit_eq_one_sub_mul_JInt_nonvacuous' does not depend on any axioms
+'ChowRobbins.Sanity.first_passage_payoff_le_contAt_nonvacuous' does not depend on any axioms
+'ChowRobbins.Sanity.strict_toss_of_first_passage_nonvacuous' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ChowRobbins.Sanity.strict_toss_of_nonpos_excess_nonvacuous' does not depend on any axioms
+'ChowRobbins.Sanity.wallisB_ratio_nonvacuous' does not depend on any axioms
+'ChowRobbins.Sanity.unconditional_wallis_toss_ge_19_nonvacuous' depends on axioms: [propext, Quot.sound]
+'ChowRobbins.Sanity.horizontal_barrier_no_go_sqrt_two_div_pi_nonvacuous' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'ChowRobbins.Sanity.uTail_pos_nonvacuous' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ChowRobbins.Sanity.uTail_majorizes_nonvacuous' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ChowRobbins.Sanity.uTail_drift_nonneg_nonvacuous' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ChowRobbins.Sanity.uTail_drift_left_tail_nonvacuous' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ChowRobbins.Sanity.sheppPolyOp_even_nonvacuous' does not depend on any axioms
+'ChowRobbins.Sanity.sheppPolyOp_even_eval_nonpos_nonvacuous' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ChowRobbins.Sanity.sheppPolyOp_odd_nonvacuous' does not depend on any axioms
+'ChowRobbins.Sanity.taylor_lagrange_discrete_drift_nonvacuous' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'ChowRobbins.Sanity.crossing_pigeonhole_tightness_both_parities_nonvacuous' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'ChowRobbins.Sanity.crossing_pigeonhole_tightness_total_nonvacuous' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'ChowRobbins.Sanity.crossing_pigeonhole_elton_17_24_nonvacuous' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'ChowRobbins.Sanity.optimal_threshold_n8_eq_5_nonvacuous' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ChowRobbins.Sanity.elton_three_term_ceiling_counterexample_n8_nonvacuous' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'ChowRobbins.Sanity.swarMax_eq_pack_max_nonvacuous' depends on axioms: [propext]
+'ChowRobbins.Sanity.swarMax_slot_eq_nonvacuous' depends on axioms: [propext]
+'ChowRobbins.Sanity.swarHalveFloor_eq_nonvacuous' depends on axioms: [propext]
+'ChowRobbins.Sanity.swarHalveCeil_eq_nonvacuous' depends on axioms: [propext]
+'ChowRobbins.Sanity.swarRamp_sound_nonvacuous' does not depend on any axioms
+'ChowRobbins.Sanity.stoppingTree_and_treePayoff_aff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ChowRobbins.Sanity.stoppingTree_and_treePayoff_neg' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ChowRobbins.Sanity.treeStoppedState_aff' depends on axioms: [propext]
+'ChowRobbins.Sanity.treeStoppedState_neg' depends on axioms: [propext]
+'ChowRobbins.Sanity.valHoriz_aff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ChowRobbins.Sanity.valHoriz_neg' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ChowRobbins.Sanity.optTree_aff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ChowRobbins.Sanity.optTree_neg' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ChowRobbins.Sanity.valAt_aff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ChowRobbins.Sanity.valAt_neg' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ChowRobbins.Sanity.contAt_aff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ChowRobbins.Sanity.contAt_neg' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ChowRobbins.Sanity.chowRobbinsVal_aff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ChowRobbins.Sanity.chowRobbinsVal_neg' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ChowRobbins.Sanity.contVal_aff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ChowRobbins.Sanity.contVal_neg' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ChowRobbins.Sanity.shiftStoppingRule_aff' depends on axioms: [propext]
+'ChowRobbins.Sanity.shiftStoppingRule_neg' depends on axioms: [propext]
+'ChowRobbins.Sanity.stoppedPayoffSum_aff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ChowRobbins.Sanity.stoppedPayoffSum_neg' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ChowRobbins.Sanity.backwardStep_aff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ChowRobbins.Sanity.backwardStep_neg' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ChowRobbins.Sanity.phiB_aff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ChowRobbins.Sanity.phiB_neg' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ChowRobbins.Sanity.psi3_aff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ChowRobbins.Sanity.psi3_neg' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ChowRobbins.Sanity.psi4_aff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ChowRobbins.Sanity.psi4_neg' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ChowRobbins.Sanity.psi6_aff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ChowRobbins.Sanity.psi6_neg' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ChowRobbins.Sanity.bitHalfGuess_aff' does not depend on any axioms
+'ChowRobbins.Sanity.bitHalfGuess_neg' does not depend on any axioms
+'ChowRobbins.Sanity.isqrtNewton_aff' does not depend on any axioms
+'ChowRobbins.Sanity.isqrtNewton_neg' does not depend on any axioms
+'ChowRobbins.Sanity.safeFloorSqrt_aff' does not depend on any axioms
+'ChowRobbins.Sanity.safeFloorSqrt_neg' depends on axioms: [propext, Quot.sound]
+'ChowRobbins.Sanity.envelopeMode_aff' does not depend on any axioms
+'ChowRobbins.Sanity.envelopeMode_neg' does not depend on any axioms
+'ChowRobbins.Sanity.dyadicK_aff' depends on axioms: [propext]
+'ChowRobbins.Sanity.dyadicK_neg' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ChowRobbins.Sanity.dyadicQ_aff' depends on axioms: [propext]
+'ChowRobbins.Sanity.dyadicQ_neg' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ChowRobbins.Sanity.natCeilDiv_aff' does not depend on any axioms
+'ChowRobbins.Sanity.natCeilDiv_neg' does not depend on any axioms
+'ChowRobbins.Sanity.terminalCand_aff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ChowRobbins.Sanity.terminalCand_neg' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ChowRobbins.Sanity.buildTermRowAux_aff' does not depend on any axioms
+'ChowRobbins.Sanity.buildTermRowAux_neg' does not depend on any axioms
+'ChowRobbins.Sanity.buildTermRow_aff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ChowRobbins.Sanity.buildTermRow_neg' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ChowRobbins.Sanity.dpStepRowAux_aff' does not depend on any axioms
+'ChowRobbins.Sanity.dpStepRowAux_neg' does not depend on any axioms
+'ChowRobbins.Sanity.dpRunSteps_aff' does not depend on any axioms
+'ChowRobbins.Sanity.dpRunSteps_neg' does not depend on any axioms
+'ChowRobbins.Sanity.certifies53Dyadic_aff' depends on axioms: [propext]
+'ChowRobbins.Sanity.certifies53Dyadic_neg' depends on axioms: [propext]
+'ChowRobbins.Sanity.weierstrassSin_aff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ChowRobbins.Sanity.weierstrassSin_neg' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ChowRobbins.Sanity.jIntegrand_aff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ChowRobbins.Sanity.jIntegrand_neg' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ChowRobbins.Sanity.JInt_aff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ChowRobbins.Sanity.JInt_neg' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ChowRobbins.Sanity.phiHitIntegrand_aff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ChowRobbins.Sanity.phiHitIntegrand_neg' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ChowRobbins.Sanity.phiHit_aff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ChowRobbins.Sanity.phiHit_neg' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ChowRobbins.Sanity.wallisB_aff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ChowRobbins.Sanity.wallisB_neg' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ChowRobbins.Sanity.uTail_aff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ChowRobbins.Sanity.uTail_neg' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ChowRobbins.Sanity.sheppPolyOp_aff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ChowRobbins.Sanity.sheppPolyOp_neg' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ChowRobbins.Sanity.sheppEvenPoly_aff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ChowRobbins.Sanity.sheppEvenPoly_neg' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ChowRobbins.Sanity.sheppOddPoly_aff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ChowRobbins.Sanity.sheppOddPoly_neg' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ChowRobbins.Sanity.polyAnsatz_aff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ChowRobbins.Sanity.polyAnsatz_neg' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ChowRobbins.Sanity.polyDiscreteDrift_aff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ChowRobbins.Sanity.polyDiscreteDrift_neg' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ChowRobbins.Sanity.distToInt_aff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ChowRobbins.Sanity.distToInt_neg' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ChowRobbins.Sanity.uncertainSetParity_aff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ChowRobbins.Sanity.uncertainSetParity_neg' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ChowRobbins.Sanity.uncertainSet_aff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ChowRobbins.Sanity.uncertainSet_neg' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ChowRobbins.Sanity.approxThreshold_aff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ChowRobbins.Sanity.approxThreshold_neg' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ChowRobbins.Sanity.eltonThreeTerm_aff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ChowRobbins.Sanity.eltonThreeTerm_neg' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ChowRobbins.Sanity.swarStride_aff' does not depend on any axioms
+'ChowRobbins.Sanity.swarStride_neg' does not depend on any axioms
+'ChowRobbins.Sanity.swarValBits_aff' does not depend on any axioms
+'ChowRobbins.Sanity.swarValBits_neg' does not depend on any axioms
+'ChowRobbins.Sanity.swarSlotMask_aff' depends on axioms: [propext]
+'ChowRobbins.Sanity.swarSlotMask_neg' depends on axioms: [propext, Quot.sound]
+'ChowRobbins.Sanity.swarPack_aff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ChowRobbins.Sanity.swarPack_neg' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ChowRobbins.Sanity.swarSlot_aff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ChowRobbins.Sanity.swarSlot_neg' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ChowRobbins.Sanity.swarOnes_aff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ChowRobbins.Sanity.swarOnes_neg' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ChowRobbins.Sanity.swarVmask_aff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ChowRobbins.Sanity.swarVmask_neg' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ChowRobbins.Sanity.swarKeepMask_aff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ChowRobbins.Sanity.swarKeepMask_neg' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ChowRobbins.Sanity.swarMax_aff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ChowRobbins.Sanity.swarMax_neg' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ChowRobbins.Sanity.upperDP_antitone_horizon_nonvacuous' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ChowRobbins.Sanity.certifies53Dyadic_step_mono_nonvacuous' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ChowRobbins.Sanity.e3_zeta_and_c1_enclosure_of_euler_maclaurin_nonvacuous' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'ChowRobbins.Sanity.gluedUpperVal_ge_valAt_nonvacuous' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ChowRobbins.Sanity.gluedLowerVal_le_valAt_nonvacuous' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ChowRobbins.Sanity.banded_row_update_sound_nonvacuous' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ChowRobbins.Sanity.swarSlotKeepMask_eq_keepMask_on_sums_nonvacuous' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'ChowRobbins.Sanity.swarHalveFloor_slotMask_eq_nonvacuous' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ChowRobbins.Sanity.swarHalveCeil_slotMask_eq_nonvacuous' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ChowRobbins.Sanity.swarShiftHalve_and_edgeLanes_sound_nonvacuous' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'ChowRobbins.Sanity.upperDPSteps_aff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ChowRobbins.Sanity.upperDPSteps_neg' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ChowRobbins.Sanity.upperDP_aff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ChowRobbins.Sanity.upperDP_neg' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ChowRobbins.Sanity.uTailProfile_aff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ChowRobbins.Sanity.uTailProfile_neg' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ChowRobbins.Sanity.gluedUpperVal_aff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ChowRobbins.Sanity.gluedUpperVal_neg' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ChowRobbins.Sanity.gluedLowerVal_aff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ChowRobbins.Sanity.gluedLowerVal_neg' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ChowRobbins.Sanity.swarSlotKeepMask_aff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ChowRobbins.Sanity.swarSlotKeepMask_neg' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ChowRobbins.sheppCertLo_ok' does not depend on any axioms
+'ChowRobbins.sheppCertHi_ok' does not depend on any axioms
+'ChowRobbins.sheppFn_eq_mul_sheppA' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ChowRobbins.continuous_exp_neg_half_sq' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ChowRobbins.hasDerivAt_sheppA' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ChowRobbins.hasDerivAt_sheppFn' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ChowRobbins.sheppA_pos' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ChowRobbins.strictAntiOn_sheppFn' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ChowRobbins.expPartialSum_zero' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ChowRobbins.expNegPartialSum_zero' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ChowRobbins.gaussPartialSum_zero' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ChowRobbins.hasDerivAt_expPartialSum' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ChowRobbins.continuous_expPartialSum' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ChowRobbins.hasDerivAt_expNegPartialSum' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ChowRobbins.continuous_expNegPartialSum' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ChowRobbins.expPartialSum_le_exp' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ChowRobbins.exp_le_two_of_le_half' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ChowRobbins.exp_le_expPartialSum_add' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ChowRobbins.expNegPartialSum_bounds' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ChowRobbins.hasDerivAt_gaussPartialSum' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ChowRobbins.gaussPartialSum_bounds' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ChowRobbins.shepp_rows_bounds' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ChowRobbins.shepp_root_enclosure_12d' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ChowRobbins.e3_elton_n8_of_shepp_root_and_euler_maclaurin' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ChowRobbins.Sanity.e3_elton_n8_of_shepp_root_and_euler_maclaurin_nonvacuous' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'ChowRobbins.Sanity.sheppFn_aff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ChowRobbins.Sanity.sheppFn_neg' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ChowRobbins.e1_fixed_pad_33_div_10000_subset' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ChowRobbins.eltonThreeTerm_ceil_of_radical_box' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ChowRobbins.elton_three_term_ceilings_28_220_296_384' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ChowRobbins.Sanity.e1_fixed_pad_33_div_10000_subset_nonvacuous' does not depend on any axioms
+'ChowRobbins.Sanity.elton_three_term_ceilings_28_220_296_384_nonvacuous' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'ChowRobbins.e1_qpoly_wellformed' does not depend on any axioms
+'ChowRobbins.e1_pos_point_bounds' does not depend on any axioms
+'ChowRobbins.e1_L_dom_bounds' does not depend on any axioms
+'ChowRobbins.e1_cell_supD4_0' depends on axioms: [propext]
+'ChowRobbins.e1_cell_supTime_0' depends on axioms: [propext]
+'ChowRobbins.e1_cell_supShift_0' depends on axioms: [propext]
+'ChowRobbins.e1_cell_subD4_0' depends on axioms: [propext]
+'ChowRobbins.e1_cell_subTime_0' depends on axioms: [propext]
+'ChowRobbins.e1_cell_subTime_1' depends on axioms: [propext]
+'ChowRobbins.e1_cell_subShift_0' depends on axioms: [propext]
+'ChowRobbins.e1_cell_subShift_1' depends on axioms: [propext]
+'ChowRobbins.e1_cell_subDead_0' depends on axioms: [propext]
+'ChowRobbins.e1_cell_subOv_0' depends on axioms: [propext]
+'ChowRobbins.e1_cell_supPos_0' depends on axioms: [propext]
+'ChowRobbins.e1_cell_supPos_1' depends on axioms: [propext]
+'ChowRobbins.e1_cell_supPos_2' depends on axioms: [propext]
+'ChowRobbins.e1_cell_supPos_3' depends on axioms: [propext]
+'ChowRobbins.e1_cell_supMaj_0' depends on axioms: [propext]
+'ChowRobbins.e1_cell_supMaj_1' depends on axioms: [propext]
+'ChowRobbins.e1_cell_supMaj_2' depends on axioms: [propext]
+'ChowRobbins.e1_cell_supMaj_3' depends on axioms: [propext]
+'ChowRobbins.e1_cell_supMaj_4' depends on axioms: [propext]
+'ChowRobbins.e1_cell_supMaj_5' depends on axioms: [propext]
+'ChowRobbins.e1_cell_supMaj_6' depends on axioms: [propext]
+'ChowRobbins.e1_cell_supMaj_7' depends on axioms: [propext]
+'ChowRobbins.e1_cell_supMaj_8' depends on axioms: [propext]
+'ChowRobbins.e1_cell_supMaj_9' depends on axioms: [propext]
+'ChowRobbins.e1_cell_supLeft_0' depends on axioms: [propext]
+'ChowRobbins.e1_cell_supLeft_1' depends on axioms: [propext]
+'ChowRobbins.e1_cell_supMid_0' depends on axioms: [propext]
+'ChowRobbins.e1_cell_supMid_1' depends on axioms: [propext]
+'ChowRobbins.intFloorDiv_mul_le' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ChowRobbins.le_intCeilDiv_mul' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ChowRobbins.intFloorDiv_le_div' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ChowRobbins.div_le_intCeilDiv' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ChowRobbins.abs_le_absMaxInt' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ChowRobbins.scaleMul_sound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ChowRobbins.rpolyToPoly_eval' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ChowRobbins.rpolyEval_shiftMerge' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ChowRobbins.rpolyEval_shift' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ChowRobbins.polyInBox_shiftMerge' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ChowRobbins.polyInBox_taylorShift' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ChowRobbins.abs_rpolyEval_le_remBound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ChowRobbins.cellBounds_sound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ChowRobbins.rpolyEval_mono_nonneg' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ChowRobbins.pointUpperHorner_sound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ChowRobbins.qpolyAllPosDen_polyInBox' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ChowRobbins.qpolyAllNonneg_props' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ChowRobbins.dfactNat_eq_doubleFactorial' does not depend on any axioms
+'ChowRobbins.rpolyToPoly_derivAux_succ' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ChowRobbins.rpolyToPoly_deriv' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ChowRobbins.qpolyToReals_derivAux' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ChowRobbins.qpolyToReals_deriv' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ChowRobbins.rpolyToPoly_qpolyDeriv' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ChowRobbins.rpolyScaleIdx_shift' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ChowRobbins.rpolyScaleIdx_comp' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ChowRobbins.rpolyDerivAux_eq_scaleIdx' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ChowRobbins.rpolyEval_scaleIdx_add' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ChowRobbins.rpolyEval_scaleIdx_const' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ChowRobbins.rpolyScaleIdx_one' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ChowRobbins.rpolyScaleIdx_two' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ChowRobbins.rpolyEval_scaleIdx_nat' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ChowRobbins.rpolyEval_scaleIdx_mul_pred' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ChowRobbins.qpolyToReals_timeAux' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ChowRobbins.qpolyToReals_shiftAux' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ChowRobbins.rpolyEval_qpolyTime' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ChowRobbins.rpolyEval_qpolyShift' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ChowRobbins.rpolyEval_qpolySubX' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ChowRobbins.poly_sum_range_succ_front' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ChowRobbins.poly_sum_range_two_mul_succ' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ChowRobbins.poly_sum_range_two_mul' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ChowRobbins.rpolyToPoly_qpolyFromFnAux' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ChowRobbins.e1PolySup_eq_rpolyToPoly' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ChowRobbins.e1PolySub_eq_rpolyToPoly' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ChowRobbins.sheppPolyOp_sub' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ChowRobbins.sheppPolyOp_C' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ChowRobbins.e1PolySub_sheppOp_ge' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ChowRobbins.e1PolySup_neg_sheppOp_ge' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ChowRobbins.e1Scale_pos' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ChowRobbins.cell_abs_le_of_cert' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ChowRobbins.cell_lt_of_cert' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ChowRobbins.cell_gt_of_cert' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ChowRobbins.pos_point_abs_le_of_cert' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ChowRobbins.e1_sup_eval_eq' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ChowRobbins.e1_sub_eval_eq' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ChowRobbins.e1_sup_d4_eval_eq' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ChowRobbins.e1_sub_d4_eval_eq' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ChowRobbins.e1_sup_time_eval_eq' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ChowRobbins.e1_sub_time_eval_eq' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ChowRobbins.e1_sup_shift_eval_eq' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ChowRobbins.e1_sub_shift_eval_eq' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ChowRobbins.e1_sup_subX_eval_eq' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ChowRobbins.e1_sub_subX_eval_eq' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ChowRobbins.e1_taylor_shift_envelope_n95001' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ChowRobbins.Sanity.e1PolySup_aff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ChowRobbins.Sanity.e1PolySup_neg' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ChowRobbins.Sanity.e1PolySub_aff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ChowRobbins.Sanity.e1PolySub_neg' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ChowRobbins.Sanity.e1_taylor_shift_envelope_n95001_nonvacuous' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'ChowRobbins.rpow_three_halves_eq_mul_sqrt' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ChowRobbins.riemannZeta_neg_half_eq_complex' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ChowRobbins.sum_range_sub_succ' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ChowRobbins.tendsto_two_div_sqrt_shift' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ChowRobbins.hasSum_two_div_sqrt_shift_diff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ChowRobbins.inv_rpow_le_two_div_sqrt_half_diff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ChowRobbins.two_div_sqrt_diff_le_trapezoid' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ChowRobbins.zeta_three_halves_tail_bounds' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ChowRobbins.zeta32Cert50_ok' does not depend on any axioms
+'ChowRobbins.sum_inv_rpow_of_zeta32TestPairs' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ChowRobbins.riemannZeta_neg_half_enclosure' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ChowRobbins.eltonThreeTerm_ceil_of_box' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ChowRobbins.elton_five_ceilings_unconditional_of_shepp_and_zeta' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'ChowRobbins.Sanity.elton_five_ceilings_unconditional_of_shepp_and_zeta_nonvacuous' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]

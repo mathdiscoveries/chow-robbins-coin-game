@@ -1,0 +1,57 @@
+{
+  "creators": [
+    {
+      "name": "Hughes, Tyler B.",
+      "orcid": "0000-0001-6221-9014"
+    }
+  ],
+  "title": "Chow-Robbins Coin Game: Polynomial SOS Supermartingales, Unconditional V(5, 3) = 5/8, Catalan-Wallis TOSS Family, Crossing-Pigeonhole Barrier, and Small-n Elton Formula Mismatches",
+  "description": "Lean 4 + Mathlib formalization of the Chow-Robbins (1965) coin-tossing optimal stopping problem (97 compared theorems, 97/98 = 99.0% claim coverage, zero sorry, zero native_decide, standard axioms only), proving the infinite-horizon Bellman equation, non-negative supermartingale optional stopping, supermartingale-backed real backward-DP horizon monotonicity, polynomial SOS supermartingales with positive-excess closed-form stopping regions and unconditional V(5, 3) = 5/8 at exact IsLeast certifying dyadic horizons 27, 62, 134, and 318, the Catalan-Wallis n >= 19 TOSS family, the Weierstrass integral J_r(n) parity dichotomy, the sqrt(2/pi) horizontal no-go barrier, unconditional degree-56/55 Hermite-Shepp terminal envelopes for all m >= 95,001, fixed-pad transfer, and banded row-update soundness, both-parity Theta(X^(1-gamma)) crossing-pigeonhole tightness (under smooth remainder hypotheses without Diophantine assumptions) and Theta(X^(17/24)) Elton tightness, unconditional h*(8) = 5, unconditional riemannZeta (-1/2) and Shepp root enclosures certifying c_1 and all five small-n Elton 3-term formula ceilings {6, 17, 117, 156, 201} at n in {8, 28, 220, 296, 384}, and 96-bit SWAR mask and edge-lane soundness. Generated and checked by AI systems. No human mathematician has yet refereed the proof.",
+  "upload_type": "software",
+  "access_right": "open",
+  "license": "apache-2.0",
+  "language": "eng",
+  "keywords": [
+    "Lean 4",
+    "formalized mathematics",
+    "theorem proving",
+    "Chow-Robbins game",
+    "optimal stopping",
+    "supermartingales",
+    "sum of squares",
+    "Catalan numbers"
+  ],
+  "related_identifiers": [
+    {
+      "identifier": "https://mathdiscoveries.org/results/chow-robbins-coin-game",
+      "relation": "isSupplementTo",
+      "resource_type": "other"
+    },
+    {
+      "identifier": "https://doi.org/10.1215/ijm/1256068146",
+      "relation": "references",
+      "resource_type": "publication-article"
+    },
+    {
+      "identifier": "https://doi.org/10.4169/amer.math.monthly.120.10.893",
+      "relation": "references",
+      "resource_type": "publication-article"
+    },
+    {
+      "identifier": "https://arxiv.org/abs/1201.0626",
+      "relation": "references",
+      "resource_type": "publication-preprint"
+    },
+    {
+      "identifier": "https://doi.org/10.1017/apr.2025.6",
+      "relation": "references",
+      "resource_type": "publication-article"
+    },
+    {
+      "identifier": "https://arxiv.org/abs/2205.13499",
+      "relation": "references",
+      "resource_type": "publication-preprint"
+    }
+  ],
+  "notes": "Unrefereed. Generated and checked by AI systems. No human mathematician has yet refereed the proof."
+}

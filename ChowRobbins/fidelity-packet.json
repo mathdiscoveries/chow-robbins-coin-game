@@ -1,0 +1,2458 @@
+{
+  "definitions": [
+    {
+      "constructors": [
+        {
+          "arguments": [],
+          "name": "ChowRobbins.EnvelopeMode.B2",
+          "type": "ChowRobbins.EnvelopeMode"
+        },
+        {
+          "arguments": [],
+          "name": "ChowRobbins.EnvelopeMode.B3",
+          "type": "ChowRobbins.EnvelopeMode"
+        },
+        {
+          "arguments": [],
+          "name": "ChowRobbins.EnvelopeMode.B4",
+          "type": "ChowRobbins.EnvelopeMode"
+        },
+        {
+          "arguments": [],
+          "name": "ChowRobbins.EnvelopeMode.B6",
+          "type": "ChowRobbins.EnvelopeMode"
+        }
+      ],
+      "kind": "inductive",
+      "name": "ChowRobbins.EnvelopeMode",
+      "type": "Type"
+    },
+    {
+      "kind": "def",
+      "name": "ChowRobbins.JInt",
+      "type": "ℕ → ℕ → ℝ",
+      "value": "fun (r n : ℕ) => ∫ (w : ℝ) in 0..1, ChowRobbins.jIntegrand r n w"
+    },
+    {
+      "kind": "def",
+      "name": "ChowRobbins.StoppingRule",
+      "type": "Type",
+      "value": "(k : ℕ) → (Fin k → Bool) → Bool"
+    },
+    {
+      "constructors": [
+        {
+          "arguments": [
+            {
+              "binder": "implicit",
+              "name": "k",
+              "type": "ℕ"
+            }
+          ],
+          "name": "ChowRobbins.StoppingTree.stop",
+          "type": "{k : ℕ} → ChowRobbins.StoppingTree k"
+        },
+        {
+          "arguments": [
+            {
+              "binder": "implicit",
+              "name": "k",
+              "type": "ℕ"
+            },
+            {
+              "binder": "explicit",
+              "name": "onHeads",
+              "type": "ChowRobbins.StoppingTree k"
+            },
+            {
+              "binder": "explicit",
+              "name": "onTails",
+              "type": "ChowRobbins.StoppingTree k"
+            }
+          ],
+          "name": "ChowRobbins.StoppingTree.toss",
+          "type": "{k : ℕ} → ChowRobbins.StoppingTree k → ChowRobbins.StoppingTree k → ChowRobbins.StoppingTree (k + 1)"
+        }
+      ],
+      "kind": "inductive",
+      "name": "ChowRobbins.StoppingTree",
+      "type": "ℕ → Type"
+    },
+    {
+      "cast_targets": [
+        "Nat.cast : ℕ → ℝ"
+      ],
+      "equations": [
+        {
+          "cast_targets": [
+            "Nat.cast : ℕ → ℝ"
+          ],
+          "name": "ChowRobbins.approxThreshold.eq_1",
+          "statement": "∀ (α : ℝ) (R : ℝ → ℝ) (n : ℕ), ChowRobbins.approxThreshold α R n = (↑n : ℝ) / 2 + α / 2 * √(↑n : ℝ) - 1 / 4 + R (↑n : ℝ)"
+        }
+      ],
+      "kind": "def",
+      "name": "ChowRobbins.approxThreshold",
+      "type": "ℝ → (ℝ → ℝ) → ℕ → ℝ",
+      "value": "fun (α : ℝ) (R : ℝ → ℝ) (n : ℕ) => ↑n / 2 + α / 2 * √↑n - 1 / 4 + R ↑n",
+      "value_typed": "fun (α : ℝ) (R : ℝ → ℝ) (n : ℕ) => (↑n : ℝ) / 2 + α / 2 * √(↑n : ℝ) - 1 / 4 + R (↑n : ℝ)"
+    },
+    {
+      "cast_targets": [
+        "Nat.cast : ℕ → ℝ"
+      ],
+      "kind": "def",
+      "name": "ChowRobbins.backwardStep",
+      "type": "ℕ → (ℕ → ℝ) → ℕ → ℝ",
+      "value": "fun (n : ℕ) (uNext : ℕ → ℝ) (h : ℕ) => max (↑h / ↑n) ((uNext (h + 1) + uNext h) / 2)",
+      "value_typed": "fun (n : ℕ) (uNext : ℕ → ℝ) (h : ℕ) => max ((↑h : ℝ) / (↑n : ℝ)) ((uNext (h + 1) + uNext h) / 2)"
+    },
+    {
+      "equations": [
+        {
+          "name": "ChowRobbins.bitHalfGuess.eq_1",
+          "statement": "∀ (x x_1 : ℕ), ChowRobbins.bitHalfGuess 0 x x_1 = x_1"
+        },
+        {
+          "name": "ChowRobbins.bitHalfGuess.eq_2",
+          "statement": "∀ (x x_1 k : ℕ), ChowRobbins.bitHalfGuess k.succ x x_1 = if x = 0 then x_1 else ChowRobbins.bitHalfGuess k (x / 4) (2 * x_1)"
+        }
+      ],
+      "kind": "def",
+      "name": "ChowRobbins.bitHalfGuess",
+      "type": "ℕ → ℕ → ℕ → ℕ",
+      "value": "fun (x x_1 x_2 : ℕ) => Nat.brecOn (motive := fun (x : ℕ) => ℕ → ℕ → ℕ) x ChowRobbins.bitHalfGuess._f x_1 x_2"
+    },
+    {
+      "kind": "def",
+      "name": "ChowRobbins.buildTermRow",
+      "type": "ChowRobbins.EnvelopeMode → ℕ → List ℕ",
+      "value": "fun (mode : ChowRobbins.EnvelopeMode) (N : ℕ) =>\n  ChowRobbins.buildTermRowAux (ChowRobbins.terminalCand mode N) N ChowRobbins.dyadicK []"
+    },
+    {
+      "equations": [
+        {
+          "name": "ChowRobbins.buildTermRowAux.eq_1",
+          "statement": "∀ (candFn : ℕ → ℕ) (x : ℕ) (x_1 : List ℕ), ChowRobbins.buildTermRowAux candFn 0 x x_1 = min x (candFn 0) :: x_1"
+        },
+        {
+          "name": "ChowRobbins.buildTermRowAux.eq_2",
+          "statement": "∀ (candFn : ℕ → ℕ) (x : ℕ) (x_1 : List ℕ) (h : ℕ), ChowRobbins.buildTermRowAux candFn h.succ x x_1 = ChowRobbins.buildTermRowAux candFn h (min x (candFn (h + 1))) (min x (candFn (h + 1)) :: x_1)"
+        }
+      ],
+      "kind": "def",
+      "name": "ChowRobbins.buildTermRowAux",
+      "type": "(ℕ → ℕ) → ℕ → ℕ → List ℕ → List ℕ",
+      "value": "fun (candFn : ℕ → ℕ) (x x_1 : ℕ) (x_2 : List ℕ) =>\n  Nat.brecOn (motive := fun (x : ℕ) => ℕ → List ℕ → List ℕ) x (ChowRobbins.buildTermRowAux._f candFn) x_1 x_2"
+    },
+    {
+      "kind": "def",
+      "name": "ChowRobbins.certifies53Dyadic",
+      "type": "ChowRobbins.EnvelopeMode → ℕ → Bool",
+      "value": "fun (mode : ChowRobbins.EnvelopeMode) (N : ℕ) =>\n  if N < 9 then false\n  else\n    have res9 := ChowRobbins.dpRunSteps (N - 9) (N - 1) ChowRobbins.dyadicK (ChowRobbins.buildTermRow mode N);\n    have row9 := res9.1;\n    have scale9 := res9.2;\n    have scale8 := 2 * scale9;\n    have cHi := row9.getD 5 0 + row9.getD 6 0;\n    decide (8 * cHi < 5 * scale8)"
+    },
+    {
+      "kind": "def",
+      "name": "ChowRobbins.chowRobbinsVal",
+      "type": "ℕ → ℕ → ℝ",
+      "value": "fun (h t : ℕ) => if h + t = 0 then (1 + ChowRobbins.valAt 0 1) / 2 else ChowRobbins.valAt h (h + t)"
+    },
+    {
+      "kind": "def",
+      "name": "ChowRobbins.contAt",
+      "type": "ℕ → ℕ → ℝ",
+      "value": "fun (h n : ℕ) => (ChowRobbins.valAt (h + 1) (n + 1) + ChowRobbins.valAt h (n + 1)) / 2"
+    },
+    {
+      "kind": "def",
+      "name": "ChowRobbins.contVal",
+      "type": "ℕ → ℕ → ℝ",
+      "value": "fun (h t : ℕ) => ChowRobbins.contAt h (h + t)"
+    },
+    {
+      "cast_targets": [
+        "Int.cast : ℤ → ℝ"
+      ],
+      "kind": "def",
+      "name": "ChowRobbins.distToInt",
+      "type": "ℝ → ℝ",
+      "value": "fun (x : ℝ) => |x - ↑(round x)|",
+      "value_typed": "fun (x : ℝ) => |x - (↑(round x) : ℝ)|"
+    },
+    {
+      "equations": [
+        {
+          "name": "ChowRobbins.dpRunSteps.eq_1",
+          "statement": "∀ (x x_1 : ℕ) (x_2 : List ℕ), ChowRobbins.dpRunSteps 0 x x_1 x_2 = (x_2, x_1)"
+        },
+        {
+          "name": "ChowRobbins.dpRunSteps.eq_2",
+          "statement": "∀ (x x_1 : ℕ) (x_2 : List ℕ) (steps : ℕ), ChowRobbins.dpRunSteps steps.succ x x_1 x_2 = ChowRobbins.dpRunSteps steps (x - 1) (2 * x_1) (ChowRobbins.dpStepRowAux x (2 * x_1) 0 x_2)"
+        }
+      ],
+      "kind": "def",
+      "name": "ChowRobbins.dpRunSteps",
+      "type": "ℕ → ℕ → ℕ → List ℕ → List ℕ × ℕ",
+      "value": "fun (x x_1 x_2 : ℕ) (x_3 : List ℕ) =>\n  Nat.brecOn (motive := fun (x : ℕ) => ℕ → ℕ → List ℕ → List ℕ × ℕ) x ChowRobbins.dpRunSteps._f x_1 x_2 x_3"
+    },
+    {
+      "equations": [
+        {
+          "name": "ChowRobbins.dpStepRowAux.eq_1",
+          "statement": "∀ (n scaleN x : ℕ), ChowRobbins.dpStepRowAux n scaleN x [] = []"
+        },
+        {
+          "name": "ChowRobbins.dpStepRowAux.eq_2",
+          "statement": "∀ (n scaleN x head : ℕ), ChowRobbins.dpStepRowAux n scaleN x [head] = []"
+        },
+        {
+          "name": "ChowRobbins.dpStepRowAux.eq_3",
+          "statement": "∀ (n scaleN x u0 u1 : ℕ) (rest : List ℕ), ChowRobbins.dpStepRowAux n scaleN x (u0 :: u1 :: rest) = max (ChowRobbins.natCeilDiv (scaleN * x) n) (u0 + u1) :: ChowRobbins.dpStepRowAux n scaleN (x + 1) (u1 :: rest)"
+        }
+      ],
+      "kind": "def",
+      "name": "ChowRobbins.dpStepRowAux",
+      "type": "ℕ → ℕ → ℕ → List ℕ → List ℕ",
+      "value": "fun (n scaleN x : ℕ) (x_1 : List ℕ) =>\n  List.brecOn (motive := fun (x : List ℕ) => ℕ → List ℕ) x_1 (ChowRobbins.dpStepRowAux._f n scaleN) x"
+    },
+    {
+      "kind": "def",
+      "name": "ChowRobbins.dyadicK",
+      "type": "ℕ",
+      "value": "10 ^ 36"
+    },
+    {
+      "kind": "def",
+      "name": "ChowRobbins.dyadicQ",
+      "type": "ℕ",
+      "value": "10 ^ 20"
+    },
+    {
+      "equations": [
+        {
+          "name": "ChowRobbins.e1PolySub.eq_1",
+          "statement": "ChowRobbins.e1PolySub = (Polynomial.C : ℝ → Polynomial ℝ) (3691 / 10000) * ChowRobbins.sheppEvenPoly 27 - (Polynomial.C : ℝ → Polynomial ℝ) (15 / 10000) * ChowRobbins.sheppEvenPoly 6 - (Polynomial.C : ℝ → Polynomial ℝ) (6 / 10000) + (Polynomial.C : ℝ → Polynomial ℝ) (2945 / 10000) * ChowRobbins.sheppOddPoly 27"
+        }
+      ],
+      "kind": "def",
+      "name": "ChowRobbins.e1PolySub",
+      "type": "Polynomial ℝ",
+      "value": "Polynomial.C (3691 / 10000) * ChowRobbins.sheppEvenPoly 27 - Polynomial.C (15 / 10000) * ChowRobbins.sheppEvenPoly 6 -\n    Polynomial.C (6 / 10000) +\n  Polynomial.C (2945 / 10000) * ChowRobbins.sheppOddPoly 27",
+      "value_typed": "(Polynomial.C : ℝ → Polynomial ℝ) (3691 / 10000) * ChowRobbins.sheppEvenPoly 27 -\n      (Polynomial.C : ℝ → Polynomial ℝ) (15 / 10000) * ChowRobbins.sheppEvenPoly 6 -\n    (Polynomial.C : ℝ → Polynomial ℝ) (6 / 10000) +\n  (Polynomial.C : ℝ → Polynomial ℝ) (2945 / 10000) * ChowRobbins.sheppOddPoly 27"
+    },
+    {
+      "equations": [
+        {
+          "name": "ChowRobbins.e1PolySup.eq_1",
+          "statement": "ChowRobbins.e1PolySup = (Polynomial.C : ℝ → Polynomial ℝ) (3692 / 10000) * ChowRobbins.sheppEvenPoly 28 + (Polynomial.C : ℝ → Polynomial ℝ) (25 / 10000) * ChowRobbins.sheppEvenPoly 6 + (Polynomial.C : ℝ → Polynomial ℝ) (8 / 10000) + (Polynomial.C : ℝ → Polynomial ℝ) (2946 / 10000) * ChowRobbins.sheppOddPoly 27"
+        }
+      ],
+      "kind": "def",
+      "name": "ChowRobbins.e1PolySup",
+      "type": "Polynomial ℝ",
+      "value": "Polynomial.C (3692 / 10000) * ChowRobbins.sheppEvenPoly 28 + Polynomial.C (25 / 10000) * ChowRobbins.sheppEvenPoly 6 +\n    Polynomial.C (8 / 10000) +\n  Polynomial.C (2946 / 10000) * ChowRobbins.sheppOddPoly 27",
+      "value_typed": "(Polynomial.C : ℝ → Polynomial ℝ) (3692 / 10000) * ChowRobbins.sheppEvenPoly 28 +\n      (Polynomial.C : ℝ → Polynomial ℝ) (25 / 10000) * ChowRobbins.sheppEvenPoly 6 +\n    (Polynomial.C : ℝ → Polynomial ℝ) (8 / 10000) +\n  (Polynomial.C : ℝ → Polynomial ℝ) (2946 / 10000) * ChowRobbins.sheppOddPoly 27"
+    },
+    {
+      "cast_targets": [
+        "Nat.cast : ℕ → ℝ"
+      ],
+      "kind": "def",
+      "name": "ChowRobbins.eltonThreeTerm",
+      "type": "ℝ → ℝ → ℕ → ℝ",
+      "value": "fun (α c₁ : ℝ) (n : ℕ) => (↑n + α * √↑n - 1 / 2 + c₁ * ↑n ^ (-(1 / 4))) / 2",
+      "value_typed": "fun (α c₁ : ℝ) (n : ℕ) => ((↑n : ℝ) + α * √(↑n : ℝ) - 1 / 2 + c₁ * (↑n : ℝ) ^ (-(1 / 4))) / 2"
+    },
+    {
+      "cast_targets": [
+        "Nat.cast : ℕ → ℝ"
+      ],
+      "equations": [
+        {
+          "cast_targets": [
+            "Nat.cast : ℕ → ℝ"
+          ],
+          "name": "ChowRobbins.gluedLowerVal.eq_1",
+          "statement": "∀ (pSub : Polynomial ℝ) (m h : ℕ), ChowRobbins.gluedLowerVal pSub m h = max (1 / 2) (max ((↑h : ℝ) / (↑m : ℝ)) (if -(31 / 10) * √(↑m : ℝ) < 2 * (↑h : ℝ) - (↑m : ℝ) ∧ 2 * (↑h : ℝ) - (↑m : ℝ) < 21 / 25 * √(↑m : ℝ) then 1 / 2 + ChowRobbins.polyAnsatz pSub m (2 * (↑h : ℝ) - (↑m : ℝ)) / 2 else 1 / 2))"
+        }
+      ],
+      "kind": "def",
+      "name": "ChowRobbins.gluedLowerVal",
+      "type": "Polynomial ℝ → ℕ → ℕ → ℝ",
+      "value": "fun (pSub : Polynomial ℝ) (m h : ℕ) =>\n  have S := 2 * ↑h - ↑m;\n  max (1 / 2)\n    (max (↑h / ↑m)\n      (if -(31 / 10) * √↑m < S ∧ S < 21 / 25 * √↑m then 1 / 2 + ChowRobbins.polyAnsatz pSub m S / 2 else 1 / 2))",
+      "value_typed": "fun (pSub : Polynomial ℝ) (m h : ℕ) =>\n  have S := 2 * (↑h : ℝ) - (↑m : ℝ);\n  max (1 / 2)\n    (max ((↑h : ℝ) / (↑m : ℝ))\n      (if -(31 / 10) * √(↑m : ℝ) < S ∧ S < 21 / 25 * √(↑m : ℝ) then 1 / 2 + ChowRobbins.polyAnsatz pSub m S / 2\n      else 1 / 2))"
+    },
+    {
+      "cast_targets": [
+        "Nat.cast : ℕ → ℝ"
+      ],
+      "kind": "def",
+      "name": "ChowRobbins.gluedUpperVal",
+      "type": "Polynomial ℝ → ℕ → ℕ → ℝ",
+      "value": "fun (pSup : Polynomial ℝ) (m h : ℕ) =>\n  have S := 2 * ↑h - ↑m;\n  if 0 < S ∧ 2 * ↑m + 1 ≤ S ^ 2 then ↑h / ↑m\n  else\n    if S ≤ -(16 / 5) * √↑m then 1 / 2 + ChowRobbins.uTail m S / 2\n    else 1 / 2 + min (ChowRobbins.polyAnsatz pSup m S) (ChowRobbins.uTail m S) / 2",
+      "value_typed": "fun (pSup : Polynomial ℝ) (m h : ℕ) =>\n  have S := 2 * (↑h : ℝ) - (↑m : ℝ);\n  if 0 < S ∧ 2 * (↑m : ℝ) + 1 ≤ S ^ 2 then (↑h : ℝ) / (↑m : ℝ)\n  else\n    if S ≤ -(16 / 5) * √(↑m : ℝ) then 1 / 2 + ChowRobbins.uTail m S / 2\n    else 1 / 2 + min (ChowRobbins.polyAnsatz pSup m S) (ChowRobbins.uTail m S) / 2"
+    },
+    {
+      "equations": [
+        {
+          "name": "ChowRobbins.isqrtNewton.eq_1",
+          "statement": "∀ (x x_1 : ℕ), ChowRobbins.isqrtNewton x 0 x_1 = x_1"
+        },
+        {
+          "name": "ChowRobbins.isqrtNewton.eq_2",
+          "statement": "∀ (x x_1 fuel : ℕ),\n  ChowRobbins.isqrtNewton x fuel.succ x_1 =\n    if x_1 = 0 then 0\n    else\n      have y := (x_1 + x / x_1) / 2;\n      if y < x_1 then ChowRobbins.isqrtNewton x fuel y else x_1"
+        }
+      ],
+      "kind": "def",
+      "name": "ChowRobbins.isqrtNewton",
+      "type": "ℕ → ℕ → ℕ → ℕ",
+      "value": "fun (x x_1 x_2 : ℕ) => Nat.brecOn (motive := fun (x : ℕ) => ℕ → ℕ → ℕ) x_1 ChowRobbins.isqrtNewton._f x x_2"
+    },
+    {
+      "kind": "def",
+      "name": "ChowRobbins.jIntegrand",
+      "type": "ℕ → ℕ → ℝ → ℝ",
+      "value": "fun (r n : ℕ) (w : ℝ) => ChowRobbins.weierstrassSin w ^ n * w ^ (r - 1)"
+    },
+    {
+      "kind": "def",
+      "name": "ChowRobbins.natCeilDiv",
+      "type": "ℕ → ℕ → ℕ",
+      "value": "fun (a d : ℕ) => (a + d - 1) / d"
+    },
+    {
+      "equations": [
+        {
+          "name": "ChowRobbins.optTree.eq_1",
+          "statement": "∀ (x x_1 : ℕ), ChowRobbins.optTree 0 x x_1 = ChowRobbins.StoppingTree.stop"
+        },
+        {
+          "cast_targets": [
+            "Nat.cast : ℕ → ℝ"
+          ],
+          "name": "ChowRobbins.optTree.eq_2",
+          "statement": "∀ (x x_1 k : ℕ), ChowRobbins.optTree k.succ x x_1 = if (ChowRobbins.valHoriz k (x + 1) (x_1 + 1) + ChowRobbins.valHoriz k x (x_1 + 1)) / 2 ≤ (↑x : ℝ) / (↑x_1 : ℝ) then ChowRobbins.StoppingTree.stop else (ChowRobbins.optTree k (x + 1) (x_1 + 1)).toss (ChowRobbins.optTree k x (x_1 + 1))"
+        }
+      ],
+      "kind": "def",
+      "name": "ChowRobbins.optTree",
+      "type": "(k : ℕ) → ℕ → ℕ → ChowRobbins.StoppingTree k",
+      "value": "fun (x x_1 x_2 : ℕ) =>\n  Nat.brecOn (motive := fun (x : ℕ) => ℕ → ℕ → ChowRobbins.StoppingTree x) x ChowRobbins.optTree._f x_1 x_2"
+    },
+    {
+      "cast_targets": [
+        "Nat.cast : ℕ → ℝ"
+      ],
+      "kind": "def",
+      "name": "ChowRobbins.phiB",
+      "type": "ℝ → ℕ → ℝ → ℝ",
+      "value": "fun (b : ℝ) (m : ℕ) (S : ℝ) => (S ^ 2 + b * ↑m) / (2 * √b * ↑m * √↑m)",
+      "value_typed": "fun (b : ℝ) (m : ℕ) (S : ℝ) => (S ^ 2 + b * (↑m : ℝ)) / (2 * √b * (↑m : ℝ) * √(↑m : ℝ))"
+    },
+    {
+      "kind": "def",
+      "name": "ChowRobbins.phiHit",
+      "type": "ℕ → ℕ → ℝ",
+      "value": "fun (m k : ℕ) => ∫ (w : ℝ) in 0..1, ChowRobbins.phiHitIntegrand m k w"
+    },
+    {
+      "kind": "def",
+      "name": "ChowRobbins.phiHitIntegrand",
+      "type": "ℕ → ℕ → ℝ → ℝ",
+      "value": "fun (m k : ℕ) (w : ℝ) => ChowRobbins.weierstrassSin w ^ (m - 1) * (2 * (1 - w ^ 2) / (1 + w ^ 2) ^ 2) * w ^ k"
+    },
+    {
+      "cast_targets": [
+        "Nat.cast : ℕ → ℝ"
+      ],
+      "kind": "def",
+      "name": "ChowRobbins.polyAnsatz",
+      "type": "Polynomial ℝ → ℕ → ℝ → ℝ",
+      "value": "fun (p : Polynomial ℝ) (m : ℕ) (S : ℝ) => Polynomial.eval (S / √↑m) p / √↑m",
+      "value_typed": "fun (p : Polynomial ℝ) (m : ℕ) (S : ℝ) => Polynomial.eval (S / √(↑m : ℝ)) p / √(↑m : ℝ)"
+    },
+    {
+      "kind": "def",
+      "name": "ChowRobbins.polyDiscreteDrift",
+      "type": "Polynomial ℝ → ℕ → ℝ → ℝ",
+      "value": "fun (p : Polynomial ℝ) (m : ℕ) (S : ℝ) =>\n  (ChowRobbins.polyAnsatz p (m + 1) (S + 1) + ChowRobbins.polyAnsatz p (m + 1) (S - 1)) / 2 -\n    ChowRobbins.polyAnsatz p m S"
+    },
+    {
+      "cast_targets": [
+        "Nat.cast : ℕ → ℝ"
+      ],
+      "equations": [
+        {
+          "cast_targets": [
+            "Nat.cast : ℕ → ℝ"
+          ],
+          "name": "ChowRobbins.psi3.eq_1",
+          "statement": "∀ (m : ℕ) (S : ℝ), ChowRobbins.psi3 m S = S / (3 * (↑m : ℝ)) + (S ^ 2 + 3 * (↑m : ℝ)) / √(27 * (↑m : ℝ) ^ 3)"
+        }
+      ],
+      "kind": "def",
+      "name": "ChowRobbins.psi3",
+      "type": "ℕ → ℝ → ℝ",
+      "value": "fun (m : ℕ) (S : ℝ) => S / (3 * ↑m) + (S ^ 2 + 3 * ↑m) / √(27 * ↑m ^ 3)",
+      "value_typed": "fun (m : ℕ) (S : ℝ) => S / (3 * (↑m : ℝ)) + (S ^ 2 + 3 * (↑m : ℝ)) / √(27 * (↑m : ℝ) ^ 3)"
+    },
+    {
+      "cast_targets": [
+        "Nat.cast : ℕ → ℝ"
+      ],
+      "equations": [
+        {
+          "cast_targets": [
+            "Nat.cast : ℕ → ℝ"
+          ],
+          "name": "ChowRobbins.psi4.eq_1",
+          "statement": "∀ (m : ℕ) (S : ℝ), ChowRobbins.psi4 m S = ((9 * S ^ 4 + 36 * (↑m : ℝ) * S ^ 2 + 92 * (↑m : ℝ) ^ 2) / ((↑m : ℝ) ^ 2 * √(↑m : ℝ)) + (16 * S ^ 3 + 48 * (↑m : ℝ) * S) / (↑m : ℝ) ^ 2) / 200"
+        }
+      ],
+      "kind": "def",
+      "name": "ChowRobbins.psi4",
+      "type": "ℕ → ℝ → ℝ",
+      "value": "fun (m : ℕ) (S : ℝ) =>\n  ((9 * S ^ 4 + 36 * ↑m * S ^ 2 + 92 * ↑m ^ 2) / (↑m ^ 2 * √↑m) + (16 * S ^ 3 + 48 * ↑m * S) / ↑m ^ 2) / 200",
+      "value_typed": "fun (m : ℕ) (S : ℝ) =>\n  ((9 * S ^ 4 + 36 * (↑m : ℝ) * S ^ 2 + 92 * (↑m : ℝ) ^ 2) / ((↑m : ℝ) ^ 2 * √(↑m : ℝ)) +\n      (16 * S ^ 3 + 48 * (↑m : ℝ) * S) / (↑m : ℝ) ^ 2) /\n    200"
+    },
+    {
+      "cast_targets": [
+        "Nat.cast : ℕ → ℝ"
+      ],
+      "equations": [
+        {
+          "cast_targets": [
+            "Nat.cast : ℕ → ℝ"
+          ],
+          "name": "ChowRobbins.psi6.eq_1",
+          "statement": "∀ (m : ℕ) (S : ℝ), ChowRobbins.psi6 m S = ((448 * S ^ 6 + 3223 * (↑m : ℝ) * S ^ 4 + 12501 * (↑m : ℝ) ^ 2 * S ^ 2 + 26019 * (↑m : ℝ) ^ 3) / ((↑m : ℝ) ^ 3 * √(↑m : ℝ)) + (1264 * S ^ 5 + 5360 * (↑m : ℝ) * S ^ 3 + 16092 * (↑m : ℝ) ^ 2 * S) / (↑m : ℝ) ^ 3) / 64000"
+        }
+      ],
+      "kind": "def",
+      "name": "ChowRobbins.psi6",
+      "type": "ℕ → ℝ → ℝ",
+      "value": "fun (m : ℕ) (S : ℝ) =>\n  ((448 * S ^ 6 + 3223 * ↑m * S ^ 4 + 12501 * ↑m ^ 2 * S ^ 2 + 26019 * ↑m ^ 3) / (↑m ^ 3 * √↑m) +\n      (1264 * S ^ 5 + 5360 * ↑m * S ^ 3 + 16092 * ↑m ^ 2 * S) / ↑m ^ 3) /\n    64000",
+      "value_typed": "fun (m : ℕ) (S : ℝ) =>\n  ((448 * S ^ 6 + 3223 * (↑m : ℝ) * S ^ 4 + 12501 * (↑m : ℝ) ^ 2 * S ^ 2 + 26019 * (↑m : ℝ) ^ 3) /\n        ((↑m : ℝ) ^ 3 * √(↑m : ℝ)) +\n      (1264 * S ^ 5 + 5360 * (↑m : ℝ) * S ^ 3 + 16092 * (↑m : ℝ) ^ 2 * S) / (↑m : ℝ) ^ 3) /\n    64000"
+    },
+    {
+      "kind": "def",
+      "name": "ChowRobbins.safeFloorSqrt",
+      "type": "ℕ → ℕ",
+      "value": "fun (n : ℕ) =>\n  have r := ChowRobbins.isqrtNewton n 40 (ChowRobbins.bitHalfGuess 260 n 1);\n  if 1 ≤ r ∧ r * r ≤ n then r else if 1 ≤ n then 1 else 0"
+    },
+    {
+      "cast_targets": [
+        "Nat.cast : ℕ → ℝ"
+      ],
+      "kind": "def",
+      "name": "ChowRobbins.sheppEvenPoly",
+      "type": "ℕ → Polynomial ℝ",
+      "value": "fun (K : ℕ) => ∑ j ∈ Finset.range (K + 1), Polynomial.C (1 / ↑(2 * j).doubleFactorial) * Polynomial.X ^ (2 * j)",
+      "value_typed": "fun (K : ℕ) =>\n  ∑ j ∈ Finset.range (K + 1),\n    (Polynomial.C : ℝ → Polynomial ℝ) (1 / (↑(2 * j).doubleFactorial : ℝ)) * Polynomial.X ^ (2 * j)"
+    },
+    {
+      "kind": "def",
+      "name": "ChowRobbins.sheppFn",
+      "type": "ℝ → ℝ",
+      "value": "fun (x : ℝ) => (1 - x ^ 2) * Real.exp (x ^ 2 / 2) * (√(Real.pi / 2) + ∫ (t : ℝ) in 0..x, Real.exp (-(t ^ 2 / 2))) - x"
+    },
+    {
+      "cast_targets": [
+        "Nat.cast : ℕ → ℝ"
+      ],
+      "kind": "def",
+      "name": "ChowRobbins.sheppOddPoly",
+      "type": "ℕ → Polynomial ℝ",
+      "value": "fun (K : ℕ) => ∑ j ∈ Finset.range (K + 1), Polynomial.C (1 / ↑(2 * j + 1).doubleFactorial) * Polynomial.X ^ (2 * j + 1)",
+      "value_typed": "fun (K : ℕ) =>\n  ∑ j ∈ Finset.range (K + 1),\n    (Polynomial.C : ℝ → Polynomial ℝ) (1 / (↑(2 * j + 1).doubleFactorial : ℝ)) * Polynomial.X ^ (2 * j + 1)"
+    },
+    {
+      "kind": "def",
+      "name": "ChowRobbins.sheppPolyOp",
+      "type": "Polynomial ℝ → Polynomial ℝ",
+      "value": "fun (p : Polynomial ℝ) => Polynomial.derivative (Polynomial.derivative p) - Polynomial.X * Polynomial.derivative p - p",
+      "value_typed": "fun (p : Polynomial ℝ) =>\n  (Polynomial.derivative : Polynomial ℝ → Polynomial ℝ) ((Polynomial.derivative : Polynomial ℝ → Polynomial ℝ) p) -\n      Polynomial.X * (Polynomial.derivative : Polynomial ℝ → Polynomial ℝ) p -\n    p"
+    },
+    {
+      "kind": "def",
+      "name": "ChowRobbins.shiftStoppingRule",
+      "type": "Bool → ChowRobbins.StoppingRule → ChowRobbins.StoppingRule",
+      "value": "fun (b : Bool) (σ : ChowRobbins.StoppingRule) (k : ℕ) (hist : Fin k → Bool) => σ (k + 1) (Fin.cons b hist)"
+    },
+    {
+      "equations": [
+        {
+          "cast_targets": [
+            "Nat.cast : ℕ → ℝ"
+          ],
+          "name": "ChowRobbins.stoppedPayoffSum.eq_1",
+          "statement": "∀ (x : ChowRobbins.StoppingRule) (x_1 x_2 : ℕ), ChowRobbins.stoppedPayoffSum x 0 x_1 x_2 = if x 0 Fin.elim0 = true then (↑x_1 : ℝ) / (↑x_2 : ℝ) else 0"
+        },
+        {
+          "cast_targets": [
+            "Nat.cast : ℕ → ℝ"
+          ],
+          "name": "ChowRobbins.stoppedPayoffSum.eq_2",
+          "statement": "∀ (x : ChowRobbins.StoppingRule) (x_1 x_2 K : ℕ), ChowRobbins.stoppedPayoffSum x K.succ x_1 x_2 = if x 0 Fin.elim0 = true then (↑x_1 : ℝ) / (↑x_2 : ℝ) else (ChowRobbins.stoppedPayoffSum (ChowRobbins.shiftStoppingRule true x) K (x_1 + 1) (x_2 + 1) + ChowRobbins.stoppedPayoffSum (ChowRobbins.shiftStoppingRule false x) K x_1 (x_2 + 1)) / 2"
+        }
+      ],
+      "kind": "def",
+      "name": "ChowRobbins.stoppedPayoffSum",
+      "type": "ChowRobbins.StoppingRule → ℕ → ℕ → ℕ → ℝ",
+      "value": "fun (x : ChowRobbins.StoppingRule) (x_1 x_2 x_3 : ℕ) =>\n  Nat.brecOn (motive := fun (x : ℕ) => ChowRobbins.StoppingRule → ℕ → ℕ → ℝ) x_1 ChowRobbins.stoppedPayoffSum._f x x_2\n    x_3"
+    },
+    {
+      "kind": "def",
+      "name": "ChowRobbins.swarKeepMask",
+      "type": "ℕ → ℕ",
+      "value": "fun (cnt : ℕ) => ChowRobbins.swarPack cnt fun (x : ℕ) => 2 ^ ChowRobbins.swarStride - 2"
+    },
+    {
+      "kind": "def",
+      "name": "ChowRobbins.swarMax",
+      "type": "ℕ → ℕ → ℕ → ℕ",
+      "value": "fun (cnt pa pb : ℕ) =>\n  have ones := ChowRobbins.swarOnes cnt;\n  have vmask := ChowRobbins.swarVmask cnt;\n  have diff := (pa ||| ones <<< ChowRobbins.swarValBits) - pb;\n  have geBits := diff >>> ChowRobbins.swarValBits &&& ones;\n  have sel := geBits <<< ChowRobbins.swarValBits - geBits;\n  pa &&& sel ||| pb &&& (vmask ^^^ sel)"
+    },
+    {
+      "kind": "def",
+      "name": "ChowRobbins.swarOnes",
+      "type": "ℕ → ℕ",
+      "value": "fun (cnt : ℕ) => ChowRobbins.swarPack cnt fun (x : ℕ) => 1"
+    },
+    {
+      "kind": "def",
+      "name": "ChowRobbins.swarPack",
+      "type": "ℕ → (ℕ → ℕ) → ℕ",
+      "value": "fun (cnt : ℕ) (f : ℕ → ℕ) => ∑ k ∈ Finset.range cnt, f k * 2 ^ (k * ChowRobbins.swarStride)"
+    },
+    {
+      "kind": "def",
+      "name": "ChowRobbins.swarSlot",
+      "type": "ℕ → ℕ → ℕ",
+      "value": "fun (p k : ℕ) => p >>> (k * ChowRobbins.swarStride) &&& ChowRobbins.swarSlotMask"
+    },
+    {
+      "kind": "def",
+      "name": "ChowRobbins.swarSlotKeepMask",
+      "type": "ℕ → ℕ",
+      "value": "fun (cnt : ℕ) => ChowRobbins.swarPack cnt fun (x : ℕ) => ChowRobbins.swarSlotMask - 1"
+    },
+    {
+      "kind": "def",
+      "name": "ChowRobbins.swarSlotMask",
+      "type": "ℕ",
+      "value": "2 ^ ChowRobbins.swarValBits - 1"
+    },
+    {
+      "kind": "def",
+      "name": "ChowRobbins.swarStride",
+      "type": "ℕ",
+      "value": "96"
+    },
+    {
+      "kind": "def",
+      "name": "ChowRobbins.swarValBits",
+      "type": "ℕ",
+      "value": "66"
+    },
+    {
+      "kind": "def",
+      "name": "ChowRobbins.swarVmask",
+      "type": "ℕ → ℕ",
+      "value": "fun (cnt : ℕ) => ChowRobbins.swarPack cnt fun (x : ℕ) => ChowRobbins.swarSlotMask"
+    },
+    {
+      "kind": "def",
+      "name": "ChowRobbins.terminalCand",
+      "type": "ChowRobbins.EnvelopeMode → ℕ → ℕ → ℕ",
+      "value": "fun (mode : ChowRobbins.EnvelopeMode) (N h : ℕ) =>\n  have w := (if N ≤ 2 * h then 2 * h - N else N - 2 * h) ^ 2;\n  match mode with\n  | ChowRobbins.EnvelopeMode.B2 =>\n    have rad := ChowRobbins.safeFloorSqrt (8 * N ^ 3 * ChowRobbins.dyadicQ ^ 2);\n    ChowRobbins.natCeilDiv (ChowRobbins.dyadicK * (rad + ChowRobbins.dyadicQ * (w + 2 * N))) (2 * rad)\n  | ChowRobbins.EnvelopeMode.B3 =>\n    have rad := ChowRobbins.safeFloorSqrt (27 * N ^ 3 * ChowRobbins.dyadicQ ^ 2);\n    ChowRobbins.natCeilDiv (ChowRobbins.dyadicK * (2 * rad * (h + N) + 3 * N * ChowRobbins.dyadicQ * (w + 3 * N)))\n      (6 * N * rad)\n  | ChowRobbins.EnvelopeMode.B4 =>\n    have sqQ := ChowRobbins.safeFloorSqrt (N * ChowRobbins.dyadicQ ^ 2);\n    have denEv := 400 * N ^ 2 * sqQ;\n    have denOd := 400 * N ^ 2;\n    have evHi :=\n      ChowRobbins.natCeilDiv (ChowRobbins.dyadicK * ChowRobbins.dyadicQ * (9 * w ^ 2 + 36 * N * w + 92 * N ^ 2)) denEv;\n    have odBase := 16 * w + 48 * N;\n    have odShiftNum :=\n      if N ≤ 2 * h then 400 * N ^ 3 + 200 * N ^ 2 + (2 * h - N) * odBase\n      else 400 * N ^ 3 + 200 * N ^ 2 - (N - 2 * h) * odBase;\n    evHi + ChowRobbins.natCeilDiv (ChowRobbins.dyadicK * odShiftNum) denOd - ChowRobbins.dyadicK * N\n  | ChowRobbins.EnvelopeMode.B6 =>\n    have sqQ := ChowRobbins.safeFloorSqrt (N * ChowRobbins.dyadicQ ^ 2);\n    have denEv := 128000 * N ^ 3 * sqQ;\n    have denOd := 128000 * N ^ 3;\n    have evHi :=\n      ChowRobbins.natCeilDiv\n        (ChowRobbins.dyadicK * ChowRobbins.dyadicQ *\n          (448 * w ^ 3 + 3223 * N * w ^ 2 + 12501 * N ^ 2 * w + 26019 * N ^ 3))\n        denEv;\n    have odBase := 1264 * w ^ 2 + 5360 * N * w + 16092 * N ^ 2;\n    have odShiftNum :=\n      if N ≤ 2 * h then 128000 * N ^ 5 + 64000 * N ^ 3 + (2 * h - N) * odBase\n      else 128000 * N ^ 5 + 64000 * N ^ 3 - (N - 2 * h) * odBase;\n    evHi + ChowRobbins.natCeilDiv (ChowRobbins.dyadicK * odShiftNum) denOd - ChowRobbins.dyadicK * N ^ 2"
+    },
+    {
+      "equations": [
+        {
+          "cast_targets": [
+            "Nat.cast : ℕ → ℝ"
+          ],
+          "name": "ChowRobbins.treePayoff.eq_1",
+          "statement": "∀ (x x_1 x_2 : ℕ), ChowRobbins.treePayoff ChowRobbins.StoppingTree.stop x_1 x_2 = (↑x_1 : ℝ) / (↑x_2 : ℝ)"
+        },
+        {
+          "name": "ChowRobbins.treePayoff.eq_2",
+          "statement": "∀ (x x_1 k : ℕ) (tH tT : ChowRobbins.StoppingTree k), ChowRobbins.treePayoff (tH.toss tT) x x_1 = (ChowRobbins.treePayoff tH (x + 1) (x_1 + 1) + ChowRobbins.treePayoff tT x (x_1 + 1)) / 2"
+        }
+      ],
+      "kind": "def",
+      "name": "ChowRobbins.treePayoff",
+      "type": "{k : ℕ} → ChowRobbins.StoppingTree k → ℕ → ℕ → ℝ",
+      "value": "fun (x : ℕ) (x_1 : ChowRobbins.StoppingTree x) (x_2 x_3 : ℕ) =>\n  ChowRobbins.StoppingTree.brecOn (motive := fun (x : ℕ) (x_4 : ChowRobbins.StoppingTree x) => ℕ → ℕ → ℝ) x_1\n    ChowRobbins.treePayoff._f x_2 x_3"
+    },
+    {
+      "equations": [
+        {
+          "name": "ChowRobbins.treeStoppedState.eq_1",
+          "statement": "∀ (x : ℕ) (x_1 : Fin x → Bool) (x_2 x_3 : ℕ), ChowRobbins.treeStoppedState ChowRobbins.StoppingTree.stop x_1 x_2 x_3 = (x_2, x_3)"
+        },
+        {
+          "name": "ChowRobbins.treeStoppedState.eq_2",
+          "statement": "∀ (x x_1 k : ℕ) (tH tT : ChowRobbins.StoppingTree k) (ω : Fin (k + 1) → Bool), ChowRobbins.treeStoppedState (tH.toss tT) ω x x_1 = if ω 0 = true then ChowRobbins.treeStoppedState tH (fun (i : Fin k) => ω i.succ) (x + 1) (x_1 + 1) else ChowRobbins.treeStoppedState tT (fun (i : Fin k) => ω i.succ) x (x_1 + 1)"
+        }
+      ],
+      "kind": "def",
+      "name": "ChowRobbins.treeStoppedState",
+      "type": "{k : ℕ} → ChowRobbins.StoppingTree k → (Fin k → Bool) → ℕ → ℕ → ℕ × ℕ",
+      "value": "fun (x : ℕ) (x_1 : ChowRobbins.StoppingTree x) (x_2 : Fin x → Bool) (x_3 x_4 : ℕ) =>\n  ChowRobbins.StoppingTree.brecOn (motive := fun (x : ℕ) (x_5 : ChowRobbins.StoppingTree x) =>\n    (Fin x → Bool) → ℕ → ℕ → ℕ × ℕ) x_1 ChowRobbins.treeStoppedState._f x_2 x_3 x_4"
+    },
+    {
+      "cast_targets": [
+        "Nat.cast : ℕ → ℝ"
+      ],
+      "equations": [
+        {
+          "cast_targets": [
+            "Nat.cast : ℕ → ℝ"
+          ],
+          "name": "ChowRobbins.uTail.eq_1",
+          "statement": "∀ (m : ℕ) (S : ℝ), ChowRobbins.uTail m S = 9 / 25 * (√(S ^ 2 + 5 * (↑m : ℝ)) + 19 / 20 * S) / (↑m : ℝ)"
+        }
+      ],
+      "kind": "def",
+      "name": "ChowRobbins.uTail",
+      "type": "ℕ → ℝ → ℝ",
+      "value": "fun (m : ℕ) (S : ℝ) => 9 / 25 * (√(S ^ 2 + 5 * ↑m) + 19 / 20 * S) / ↑m",
+      "value_typed": "fun (m : ℕ) (S : ℝ) => 9 / 25 * (√(S ^ 2 + 5 * (↑m : ℝ)) + 19 / 20 * S) / (↑m : ℝ)"
+    },
+    {
+      "kind": "def",
+      "name": "ChowRobbins.uTailProfile",
+      "type": "ℝ → ℝ",
+      "value": "fun (z : ℝ) => 9 / 25 * (√(z ^ 2 + 5) + 19 / 20 * z)"
+    },
+    {
+      "cast_targets": [
+        "Nat.cast : ℕ → ℝ"
+      ],
+      "kind": "def",
+      "name": "ChowRobbins.uncertainSet",
+      "type": "(ℕ → ℝ) → ℝ → ℝ → ℕ → Finset ℕ",
+      "value": "fun (hTilde : ℕ → ℝ) (C γ : ℝ) (X : ℕ) => {n ∈ Finset.Icc 2 X | ChowRobbins.distToInt (hTilde n) ≤ C * ↑n ^ (-γ)}",
+      "value_typed": "fun (hTilde : ℕ → ℝ) (C γ : ℝ) (X : ℕ) => {n ∈ Finset.Icc 2 X | ChowRobbins.distToInt (hTilde n) ≤ C * (↑n : ℝ) ^ (-γ)}"
+    },
+    {
+      "cast_targets": [
+        "Nat.cast : ℕ → ℝ"
+      ],
+      "kind": "def",
+      "name": "ChowRobbins.uncertainSetParity",
+      "type": "(ℕ → ℝ) → ℝ → ℝ → Fin 2 → ℕ → Finset ℕ",
+      "value": "fun (hTilde : ℕ → ℝ) (C γ : ℝ) (η : Fin 2) (X : ℕ) =>\n  {n ∈ Finset.Icc 2 X | n % 2 = ↑η ∧ ChowRobbins.distToInt (hTilde n) ≤ C * ↑n ^ (-γ)}",
+      "value_typed": "fun (hTilde : ℕ → ℝ) (C γ : ℝ) (η : Fin 2) (X : ℕ) =>\n  {n ∈ Finset.Icc 2 X | n % 2 = (↑η : ℕ) ∧ ChowRobbins.distToInt (hTilde n) ≤ C * (↑n : ℝ) ^ (-γ)}"
+    },
+    {
+      "kind": "def",
+      "name": "ChowRobbins.upperDP",
+      "type": "(ℕ → ℕ → ℝ) → ℕ → ℕ → ℕ → ℝ",
+      "value": "fun (uTerm : ℕ → ℕ → ℝ) (N n h : ℕ) => ChowRobbins.upperDPSteps uTerm N (N - n) n h"
+    },
+    {
+      "equations": [
+        {
+          "name": "ChowRobbins.upperDPSteps.eq_1",
+          "statement": "∀ (uTerm : ℕ → ℕ → ℝ) (N x x_1 : ℕ), ChowRobbins.upperDPSteps uTerm N 0 x x_1 = uTerm N x_1"
+        },
+        {
+          "name": "ChowRobbins.upperDPSteps.eq_2",
+          "statement": "∀ (uTerm : ℕ → ℕ → ℝ) (N x x_1 k : ℕ), ChowRobbins.upperDPSteps uTerm N k.succ x x_1 = ChowRobbins.backwardStep x (ChowRobbins.upperDPSteps uTerm N k (x + 1)) x_1"
+        }
+      ],
+      "kind": "def",
+      "name": "ChowRobbins.upperDPSteps",
+      "type": "(ℕ → ℕ → ℝ) → ℕ → ℕ → ℕ → ℕ → ℝ",
+      "value": "fun (uTerm : ℕ → ℕ → ℝ) (N x x_1 x_2 : ℕ) =>\n  Nat.brecOn (motive := fun (x : ℕ) => ℕ → ℕ → ℝ) x (ChowRobbins.upperDPSteps._f uTerm N) x_1 x_2"
+    },
+    {
+      "kind": "def",
+      "name": "ChowRobbins.valAt",
+      "type": "ℕ → ℕ → ℝ",
+      "value": "fun (h n : ℕ) => ⨆ (k : ℕ), ChowRobbins.valHoriz k h n"
+    },
+    {
+      "equations": [
+        {
+          "cast_targets": [
+            "Nat.cast : ℕ → ℝ"
+          ],
+          "name": "ChowRobbins.valHoriz.eq_1",
+          "statement": "∀ (x x_1 : ℕ), ChowRobbins.valHoriz 0 x x_1 = (↑x : ℝ) / (↑x_1 : ℝ)"
+        },
+        {
+          "cast_targets": [
+            "Nat.cast : ℕ → ℝ"
+          ],
+          "name": "ChowRobbins.valHoriz.eq_2",
+          "statement": "∀ (x x_1 k : ℕ), ChowRobbins.valHoriz k.succ x x_1 = max ((↑x : ℝ) / (↑x_1 : ℝ)) ((ChowRobbins.valHoriz k (x + 1) (x_1 + 1) + ChowRobbins.valHoriz k x (x_1 + 1)) / 2)"
+        }
+      ],
+      "kind": "def",
+      "name": "ChowRobbins.valHoriz",
+      "type": "ℕ → ℕ → ℕ → ℝ",
+      "value": "fun (x x_1 x_2 : ℕ) => Nat.brecOn (motive := fun (x : ℕ) => ℕ → ℕ → ℝ) x ChowRobbins.valHoriz._f x_1 x_2"
+    },
+    {
+      "cast_targets": [
+        "Nat.cast : ℕ → ℚ"
+      ],
+      "kind": "def",
+      "name": "ChowRobbins.wallisB",
+      "type": "ℕ → ℚ",
+      "value": "fun (m : ℕ) => 4 ^ (2 * m) / ((↑m + 1 / 4) * ↑((2 * m).choose m) ^ 2)",
+      "value_typed": "fun (m : ℕ) => 4 ^ (2 * m) / (((↑m : ℚ) + 1 / 4) * (↑((2 * m).choose m) : ℚ) ^ 2)"
+    },
+    {
+      "kind": "def",
+      "name": "ChowRobbins.weierstrassSin",
+      "type": "ℝ → ℝ",
+      "value": "fun (w : ℝ) => 2 * w / (1 + w ^ 2)"
+    }
+  ],
+  "footguns": [
+    {
+      "declaration": "ChowRobbins.JInt",
+      "details": [
+        "intervalIntegral"
+      ],
+      "kind": "junk_value_api"
+    },
+    {
+      "declaration": "ChowRobbins.JInt_lt_right_riemann_sum",
+      "details": [
+        "HDiv.hDiv",
+        "HDiv.hDiv at Real"
+      ],
+      "kind": "division_operator"
+    },
+    {
+      "declaration": "ChowRobbins.JInt_one_even",
+      "details": [
+        "HDiv.hDiv",
+        "HDiv.hDiv at Real"
+      ],
+      "kind": "division_operator"
+    },
+    {
+      "declaration": "ChowRobbins.JInt_one_even",
+      "details": [
+        "HSub.hSub at Nat"
+      ],
+      "kind": "nat_truncating_sub"
+    },
+    {
+      "declaration": "ChowRobbins.JInt_one_odd",
+      "details": [
+        "HDiv.hDiv",
+        "HDiv.hDiv at Real"
+      ],
+      "kind": "division_operator"
+    },
+    {
+      "declaration": "ChowRobbins.JInt_one_one",
+      "details": [
+        "Real.log"
+      ],
+      "kind": "junk_value_api"
+    },
+    {
+      "declaration": "ChowRobbins.JInt_parity_dichotomy",
+      "details": [
+        "HMod.hMod",
+        "HMod.hMod at Nat"
+      ],
+      "kind": "modulo_operator"
+    },
+    {
+      "declaration": "ChowRobbins.approxThreshold",
+      "details": [
+        "HDiv.hDiv",
+        "HDiv.hDiv at Real"
+      ],
+      "kind": "division_operator"
+    },
+    {
+      "declaration": "ChowRobbins.approxThreshold",
+      "details": [
+        "Real.sqrt"
+      ],
+      "kind": "junk_value_api"
+    },
+    {
+      "declaration": "ChowRobbins.backwardStep",
+      "details": [
+        "HDiv.hDiv",
+        "HDiv.hDiv at Real"
+      ],
+      "kind": "division_operator"
+    },
+    {
+      "declaration": "ChowRobbins.banded_row_update_sound",
+      "details": [
+        "HDiv.hDiv",
+        "HDiv.hDiv at Real"
+      ],
+      "kind": "division_operator"
+    },
+    {
+      "declaration": "ChowRobbins.certifies53Dyadic",
+      "details": [
+        "HSub.hSub at Nat"
+      ],
+      "kind": "nat_truncating_sub"
+    },
+    {
+      "declaration": "ChowRobbins.certifies53Dyadic_sound",
+      "details": [
+        "HDiv.hDiv",
+        "HDiv.hDiv at Real"
+      ],
+      "kind": "division_operator"
+    },
+    {
+      "declaration": "ChowRobbins.chowRobbinsVal",
+      "details": [
+        "HDiv.hDiv",
+        "HDiv.hDiv at Real"
+      ],
+      "kind": "division_operator"
+    },
+    {
+      "declaration": "ChowRobbins.chowRobbinsVal_bellman",
+      "details": [
+        "HDiv.hDiv",
+        "HDiv.hDiv at Real"
+      ],
+      "kind": "division_operator"
+    },
+    {
+      "declaration": "ChowRobbins.chowRobbinsVal_five_three_eq_five_eighths",
+      "details": [
+        "HDiv.hDiv",
+        "HDiv.hDiv at Real"
+      ],
+      "kind": "division_operator"
+    },
+    {
+      "declaration": "ChowRobbins.chowRobbinsVal_zero_zero",
+      "details": [
+        "HDiv.hDiv",
+        "HDiv.hDiv at Real"
+      ],
+      "kind": "division_operator"
+    },
+    {
+      "declaration": "ChowRobbins.closed_form_stop_quadratic",
+      "details": [
+        "HDiv.hDiv",
+        "HDiv.hDiv at Real"
+      ],
+      "kind": "division_operator"
+    },
+    {
+      "declaration": "ChowRobbins.closed_form_stop_quadratic",
+      "details": [
+        "Real.sqrt"
+      ],
+      "kind": "junk_value_api"
+    },
+    {
+      "declaration": "ChowRobbins.closed_form_stop_seven_eighths",
+      "details": [
+        "HDiv.hDiv",
+        "HDiv.hDiv at Real"
+      ],
+      "kind": "division_operator"
+    },
+    {
+      "declaration": "ChowRobbins.contAt",
+      "details": [
+        "HDiv.hDiv",
+        "HDiv.hDiv at Real"
+      ],
+      "kind": "division_operator"
+    },
+    {
+      "declaration": "ChowRobbins.contVal_five_three_lt_five_eighths",
+      "details": [
+        "HDiv.hDiv",
+        "HDiv.hDiv at Real"
+      ],
+      "kind": "division_operator"
+    },
+    {
+      "declaration": "ChowRobbins.crossing_pigeonhole_elton_17_24",
+      "details": [
+        "HDiv.hDiv",
+        "HDiv.hDiv at Real"
+      ],
+      "kind": "division_operator"
+    },
+    {
+      "declaration": "ChowRobbins.crossing_pigeonhole_tightness_both_parities",
+      "details": [
+        "HDiv.hDiv",
+        "HDiv.hDiv at Real"
+      ],
+      "kind": "division_operator"
+    },
+    {
+      "declaration": "ChowRobbins.crossing_pigeonhole_tightness_both_parities",
+      "details": [
+        "Real.sqrt"
+      ],
+      "kind": "junk_value_api"
+    },
+    {
+      "declaration": "ChowRobbins.crossing_pigeonhole_tightness_total",
+      "details": [
+        "HDiv.hDiv",
+        "HDiv.hDiv at Real"
+      ],
+      "kind": "division_operator"
+    },
+    {
+      "declaration": "ChowRobbins.crossing_pigeonhole_tightness_total",
+      "details": [
+        "Real.sqrt"
+      ],
+      "kind": "junk_value_api"
+    },
+    {
+      "declaration": "ChowRobbins.deg2_shepp_supermartingale_ge_sqrt2",
+      "details": [
+        "Real.sqrt"
+      ],
+      "kind": "junk_value_api"
+    },
+    {
+      "declaration": "ChowRobbins.e1PolySub",
+      "details": [
+        "HDiv.hDiv",
+        "HDiv.hDiv at Real"
+      ],
+      "kind": "division_operator"
+    },
+    {
+      "declaration": "ChowRobbins.e1PolySup",
+      "details": [
+        "HDiv.hDiv",
+        "HDiv.hDiv at Real"
+      ],
+      "kind": "division_operator"
+    },
+    {
+      "declaration": "ChowRobbins.e1_fixed_pad_33_div_10000_subset",
+      "details": [
+        "HDiv.hDiv",
+        "HDiv.hDiv at Real"
+      ],
+      "kind": "division_operator"
+    },
+    {
+      "declaration": "ChowRobbins.e1_fixed_pad_33_div_10000_subset",
+      "details": [
+        "Real.sqrt"
+      ],
+      "kind": "junk_value_api"
+    },
+    {
+      "declaration": "ChowRobbins.e1_taylor_shift_envelope_n95001",
+      "details": [
+        "HDiv.hDiv",
+        "HDiv.hDiv at Real"
+      ],
+      "kind": "division_operator"
+    },
+    {
+      "declaration": "ChowRobbins.e3_elton_n8_of_shepp_root_and_euler_maclaurin",
+      "details": [
+        "HDiv.hDiv",
+        "HDiv.hDiv at Real"
+      ],
+      "kind": "division_operator"
+    },
+    {
+      "declaration": "ChowRobbins.e3_elton_n8_of_shepp_root_and_euler_maclaurin",
+      "details": [
+        "Real.sqrt"
+      ],
+      "kind": "junk_value_api"
+    },
+    {
+      "declaration": "ChowRobbins.e3_zeta_and_c1_enclosure_of_euler_maclaurin",
+      "details": [
+        "HDiv.hDiv",
+        "HDiv.hDiv at Real"
+      ],
+      "kind": "division_operator"
+    },
+    {
+      "declaration": "ChowRobbins.e3_zeta_and_c1_enclosure_of_euler_maclaurin",
+      "details": [
+        "Real.sqrt"
+      ],
+      "kind": "junk_value_api"
+    },
+    {
+      "declaration": "ChowRobbins.eltonThreeTerm",
+      "details": [
+        "HDiv.hDiv",
+        "HDiv.hDiv at Real"
+      ],
+      "kind": "division_operator"
+    },
+    {
+      "declaration": "ChowRobbins.eltonThreeTerm",
+      "details": [
+        "Real.sqrt"
+      ],
+      "kind": "junk_value_api"
+    },
+    {
+      "declaration": "ChowRobbins.elton_five_ceilings_unconditional_of_shepp_and_zeta",
+      "details": [
+        "HDiv.hDiv",
+        "HDiv.hDiv at Complex",
+        "HDiv.hDiv at Real"
+      ],
+      "kind": "division_operator"
+    },
+    {
+      "declaration": "ChowRobbins.elton_five_ceilings_unconditional_of_shepp_and_zeta",
+      "details": [
+        "Real.sqrt"
+      ],
+      "kind": "junk_value_api"
+    },
+    {
+      "declaration": "ChowRobbins.elton_three_term_ceiling_counterexample_n8",
+      "details": [
+        "HDiv.hDiv",
+        "HDiv.hDiv at Real"
+      ],
+      "kind": "division_operator"
+    },
+    {
+      "declaration": "ChowRobbins.elton_three_term_ceilings_28_220_296_384",
+      "details": [
+        "HDiv.hDiv",
+        "HDiv.hDiv at Real"
+      ],
+      "kind": "division_operator"
+    },
+    {
+      "declaration": "ChowRobbins.first_passage_payoff_le_contAt",
+      "details": [
+        "HDiv.hDiv",
+        "HDiv.hDiv at Real"
+      ],
+      "kind": "division_operator"
+    },
+    {
+      "declaration": "ChowRobbins.gluedLowerVal",
+      "details": [
+        "HDiv.hDiv",
+        "HDiv.hDiv at Real"
+      ],
+      "kind": "division_operator"
+    },
+    {
+      "declaration": "ChowRobbins.gluedLowerVal",
+      "details": [
+        "Real.sqrt"
+      ],
+      "kind": "junk_value_api"
+    },
+    {
+      "declaration": "ChowRobbins.gluedLowerVal_le_valAt",
+      "details": [
+        "HDiv.hDiv",
+        "HDiv.hDiv at Real"
+      ],
+      "kind": "division_operator"
+    },
+    {
+      "declaration": "ChowRobbins.gluedLowerVal_le_valAt",
+      "details": [
+        "Real.sqrt"
+      ],
+      "kind": "junk_value_api"
+    },
+    {
+      "declaration": "ChowRobbins.gluedUpperVal",
+      "details": [
+        "HDiv.hDiv",
+        "HDiv.hDiv at Real"
+      ],
+      "kind": "division_operator"
+    },
+    {
+      "declaration": "ChowRobbins.gluedUpperVal",
+      "details": [
+        "Real.sqrt"
+      ],
+      "kind": "junk_value_api"
+    },
+    {
+      "declaration": "ChowRobbins.gluedUpperVal_ge_valAt",
+      "details": [
+        "HDiv.hDiv",
+        "HDiv.hDiv at Real"
+      ],
+      "kind": "division_operator"
+    },
+    {
+      "declaration": "ChowRobbins.gluedUpperVal_ge_valAt",
+      "details": [
+        "Real.sqrt"
+      ],
+      "kind": "junk_value_api"
+    },
+    {
+      "declaration": "ChowRobbins.half_le_contAt",
+      "details": [
+        "HDiv.hDiv",
+        "HDiv.hDiv at Real"
+      ],
+      "kind": "division_operator"
+    },
+    {
+      "declaration": "ChowRobbins.half_le_valAt",
+      "details": [
+        "HDiv.hDiv",
+        "HDiv.hDiv at Real"
+      ],
+      "kind": "division_operator"
+    },
+    {
+      "declaration": "ChowRobbins.horizontal_barrier_no_go_sqrt_two_div_pi",
+      "details": [
+        "HDiv.hDiv",
+        "HDiv.hDiv at Real"
+      ],
+      "kind": "division_operator"
+    },
+    {
+      "declaration": "ChowRobbins.horizontal_barrier_no_go_sqrt_two_div_pi",
+      "details": [
+        "Real.sqrt"
+      ],
+      "kind": "junk_value_api"
+    },
+    {
+      "declaration": "ChowRobbins.jIntegrand",
+      "details": [
+        "HSub.hSub at Nat"
+      ],
+      "kind": "nat_truncating_sub"
+    },
+    {
+      "declaration": "ChowRobbins.natCeilDiv",
+      "details": [
+        "HDiv.hDiv",
+        "HDiv.hDiv at Nat"
+      ],
+      "kind": "division_operator"
+    },
+    {
+      "declaration": "ChowRobbins.natCeilDiv",
+      "details": [
+        "HSub.hSub at Nat"
+      ],
+      "kind": "nat_truncating_sub"
+    },
+    {
+      "declaration": "ChowRobbins.nonneg_supermartingale_ost_rule",
+      "details": [
+        "HDiv.hDiv",
+        "HDiv.hDiv at Real"
+      ],
+      "kind": "division_operator"
+    },
+    {
+      "declaration": "ChowRobbins.nonneg_supermartingale_ost_upper",
+      "details": [
+        "HDiv.hDiv",
+        "HDiv.hDiv at Real"
+      ],
+      "kind": "division_operator"
+    },
+    {
+      "declaration": "ChowRobbins.optimal_threshold_n8_eq_5",
+      "details": [
+        "HDiv.hDiv",
+        "HDiv.hDiv at Real"
+      ],
+      "kind": "division_operator"
+    },
+    {
+      "declaration": "ChowRobbins.phiB",
+      "details": [
+        "HDiv.hDiv",
+        "HDiv.hDiv at Real"
+      ],
+      "kind": "division_operator"
+    },
+    {
+      "declaration": "ChowRobbins.phiB",
+      "details": [
+        "Real.sqrt"
+      ],
+      "kind": "junk_value_api"
+    },
+    {
+      "declaration": "ChowRobbins.phiB_majorizes",
+      "details": [
+        "HDiv.hDiv",
+        "HDiv.hDiv at Real"
+      ],
+      "kind": "division_operator"
+    },
+    {
+      "declaration": "ChowRobbins.phiB_strict_supermartingale",
+      "details": [
+        "HDiv.hDiv",
+        "HDiv.hDiv at Real"
+      ],
+      "kind": "division_operator"
+    },
+    {
+      "declaration": "ChowRobbins.phiHit",
+      "details": [
+        "intervalIntegral"
+      ],
+      "kind": "junk_value_api"
+    },
+    {
+      "declaration": "ChowRobbins.phiHitIntegrand",
+      "details": [
+        "HDiv.hDiv",
+        "HDiv.hDiv at Real"
+      ],
+      "kind": "division_operator"
+    },
+    {
+      "declaration": "ChowRobbins.phiHitIntegrand",
+      "details": [
+        "HSub.hSub at Nat"
+      ],
+      "kind": "nat_truncating_sub"
+    },
+    {
+      "declaration": "ChowRobbins.phiHit_eq_one_sub_mul_JInt",
+      "details": [
+        "HDiv.hDiv",
+        "HDiv.hDiv at Real"
+      ],
+      "kind": "division_operator"
+    },
+    {
+      "declaration": "ChowRobbins.phiHit_martingale",
+      "details": [
+        "HDiv.hDiv",
+        "HDiv.hDiv at Real"
+      ],
+      "kind": "division_operator"
+    },
+    {
+      "declaration": "ChowRobbins.phiHit_martingale",
+      "details": [
+        "HSub.hSub at Nat"
+      ],
+      "kind": "nat_truncating_sub"
+    },
+    {
+      "declaration": "ChowRobbins.pi_enclosure_14d",
+      "details": [
+        "HDiv.hDiv",
+        "HDiv.hDiv at Real"
+      ],
+      "kind": "division_operator"
+    },
+    {
+      "declaration": "ChowRobbins.polyAnsatz",
+      "details": [
+        "HDiv.hDiv",
+        "HDiv.hDiv at Real"
+      ],
+      "kind": "division_operator"
+    },
+    {
+      "declaration": "ChowRobbins.polyAnsatz",
+      "details": [
+        "Real.sqrt"
+      ],
+      "kind": "junk_value_api"
+    },
+    {
+      "declaration": "ChowRobbins.polyDiscreteDrift",
+      "details": [
+        "HDiv.hDiv",
+        "HDiv.hDiv at Real"
+      ],
+      "kind": "division_operator"
+    },
+    {
+      "declaration": "ChowRobbins.psi3",
+      "details": [
+        "HDiv.hDiv",
+        "HDiv.hDiv at Real"
+      ],
+      "kind": "division_operator"
+    },
+    {
+      "declaration": "ChowRobbins.psi3",
+      "details": [
+        "Real.sqrt"
+      ],
+      "kind": "junk_value_api"
+    },
+    {
+      "declaration": "ChowRobbins.psi3_majorizes",
+      "details": [
+        "HDiv.hDiv",
+        "HDiv.hDiv at Real"
+      ],
+      "kind": "division_operator"
+    },
+    {
+      "declaration": "ChowRobbins.psi3_strict_supermartingale",
+      "details": [
+        "HDiv.hDiv",
+        "HDiv.hDiv at Real"
+      ],
+      "kind": "division_operator"
+    },
+    {
+      "declaration": "ChowRobbins.psi4",
+      "details": [
+        "HDiv.hDiv",
+        "HDiv.hDiv at Real"
+      ],
+      "kind": "division_operator"
+    },
+    {
+      "declaration": "ChowRobbins.psi4",
+      "details": [
+        "Real.sqrt"
+      ],
+      "kind": "junk_value_api"
+    },
+    {
+      "declaration": "ChowRobbins.psi4_majorizes",
+      "details": [
+        "HDiv.hDiv",
+        "HDiv.hDiv at Real"
+      ],
+      "kind": "division_operator"
+    },
+    {
+      "declaration": "ChowRobbins.psi4_strict_supermartingale",
+      "details": [
+        "HDiv.hDiv",
+        "HDiv.hDiv at Real"
+      ],
+      "kind": "division_operator"
+    },
+    {
+      "declaration": "ChowRobbins.psi6",
+      "details": [
+        "HDiv.hDiv",
+        "HDiv.hDiv at Real"
+      ],
+      "kind": "division_operator"
+    },
+    {
+      "declaration": "ChowRobbins.psi6",
+      "details": [
+        "Real.sqrt"
+      ],
+      "kind": "junk_value_api"
+    },
+    {
+      "declaration": "ChowRobbins.psi6_majorizes",
+      "details": [
+        "HDiv.hDiv",
+        "HDiv.hDiv at Real"
+      ],
+      "kind": "division_operator"
+    },
+    {
+      "declaration": "ChowRobbins.psi6_strict_supermartingale",
+      "details": [
+        "HDiv.hDiv",
+        "HDiv.hDiv at Real"
+      ],
+      "kind": "division_operator"
+    },
+    {
+      "declaration": "ChowRobbins.psi6_tangent_seven_eighths",
+      "details": [
+        "HDiv.hDiv",
+        "HDiv.hDiv at Real"
+      ],
+      "kind": "division_operator"
+    },
+    {
+      "declaration": "ChowRobbins.psi6_tangent_seven_eighths",
+      "details": [
+        "Real.sqrt"
+      ],
+      "kind": "junk_value_api"
+    },
+    {
+      "declaration": "ChowRobbins.sheppEvenPoly",
+      "details": [
+        "HDiv.hDiv",
+        "HDiv.hDiv at Real"
+      ],
+      "kind": "division_operator"
+    },
+    {
+      "declaration": "ChowRobbins.sheppFn",
+      "details": [
+        "HDiv.hDiv",
+        "HDiv.hDiv at Real"
+      ],
+      "kind": "division_operator"
+    },
+    {
+      "declaration": "ChowRobbins.sheppFn",
+      "details": [
+        "Real.sqrt",
+        "intervalIntegral"
+      ],
+      "kind": "junk_value_api"
+    },
+    {
+      "declaration": "ChowRobbins.sheppOddPoly",
+      "details": [
+        "HDiv.hDiv",
+        "HDiv.hDiv at Real"
+      ],
+      "kind": "division_operator"
+    },
+    {
+      "declaration": "ChowRobbins.sheppPolyOp_even",
+      "details": [
+        "HDiv.hDiv",
+        "HDiv.hDiv at Real"
+      ],
+      "kind": "division_operator"
+    },
+    {
+      "declaration": "ChowRobbins.sheppPolyOp_odd",
+      "details": [
+        "HDiv.hDiv",
+        "HDiv.hDiv at Real"
+      ],
+      "kind": "division_operator"
+    },
+    {
+      "declaration": "ChowRobbins.shepp_root_enclosure_12d",
+      "details": [
+        "HDiv.hDiv",
+        "HDiv.hDiv at Real"
+      ],
+      "kind": "division_operator"
+    },
+    {
+      "declaration": "ChowRobbins.stop_of_real_supermartingale_tangent",
+      "details": [
+        "HDiv.hDiv",
+        "HDiv.hDiv at Real"
+      ],
+      "kind": "division_operator"
+    },
+    {
+      "declaration": "ChowRobbins.strict_toss_of_first_passage",
+      "details": [
+        "HDiv.hDiv",
+        "HDiv.hDiv at Real"
+      ],
+      "kind": "division_operator"
+    },
+    {
+      "declaration": "ChowRobbins.strict_toss_of_nonpos_excess",
+      "details": [
+        "HDiv.hDiv",
+        "HDiv.hDiv at Real"
+      ],
+      "kind": "division_operator"
+    },
+    {
+      "declaration": "ChowRobbins.sum_sqrt_Icc_2500_bounds",
+      "details": [
+        "HDiv.hDiv",
+        "HDiv.hDiv at Real"
+      ],
+      "kind": "division_operator"
+    },
+    {
+      "declaration": "ChowRobbins.sum_sqrt_Icc_2500_bounds",
+      "details": [
+        "Real.sqrt"
+      ],
+      "kind": "junk_value_api"
+    },
+    {
+      "declaration": "ChowRobbins.swarHalveCeil_eq",
+      "details": [
+        "HDiv.hDiv",
+        "HDiv.hDiv at Nat"
+      ],
+      "kind": "division_operator"
+    },
+    {
+      "declaration": "ChowRobbins.swarHalveCeil_slotMask_eq",
+      "details": [
+        "HDiv.hDiv",
+        "HDiv.hDiv at Nat"
+      ],
+      "kind": "division_operator"
+    },
+    {
+      "declaration": "ChowRobbins.swarHalveFloor_eq",
+      "details": [
+        "HDiv.hDiv",
+        "HDiv.hDiv at Nat"
+      ],
+      "kind": "division_operator"
+    },
+    {
+      "declaration": "ChowRobbins.swarHalveFloor_slotMask_eq",
+      "details": [
+        "HDiv.hDiv",
+        "HDiv.hDiv at Nat"
+      ],
+      "kind": "division_operator"
+    },
+    {
+      "declaration": "ChowRobbins.swarKeepMask",
+      "details": [
+        "HSub.hSub at Nat"
+      ],
+      "kind": "nat_truncating_sub"
+    },
+    {
+      "declaration": "ChowRobbins.swarMax",
+      "details": [
+        "HSub.hSub at Nat"
+      ],
+      "kind": "nat_truncating_sub"
+    },
+    {
+      "declaration": "ChowRobbins.swarRamp_sound",
+      "details": [
+        "HDiv.hDiv",
+        "HDiv.hDiv at Nat"
+      ],
+      "kind": "division_operator"
+    },
+    {
+      "declaration": "ChowRobbins.swarRamp_sound",
+      "details": [
+        "HSub.hSub at Nat"
+      ],
+      "kind": "nat_truncating_sub"
+    },
+    {
+      "declaration": "ChowRobbins.swarShiftHalve_and_edgeLanes_sound",
+      "details": [
+        "HDiv.hDiv",
+        "HDiv.hDiv at Nat"
+      ],
+      "kind": "division_operator"
+    },
+    {
+      "declaration": "ChowRobbins.swarShiftHalve_and_edgeLanes_sound",
+      "details": [
+        "HSub.hSub at Nat"
+      ],
+      "kind": "nat_truncating_sub"
+    },
+    {
+      "declaration": "ChowRobbins.swarSlotKeepMask",
+      "details": [
+        "HSub.hSub at Nat"
+      ],
+      "kind": "nat_truncating_sub"
+    },
+    {
+      "declaration": "ChowRobbins.swarSlotMask",
+      "details": [
+        "HSub.hSub at Nat"
+      ],
+      "kind": "nat_truncating_sub"
+    },
+    {
+      "declaration": "ChowRobbins.taylor_lagrange_discrete_drift",
+      "details": [
+        "HDiv.hDiv",
+        "HDiv.hDiv at Real"
+      ],
+      "kind": "division_operator"
+    },
+    {
+      "declaration": "ChowRobbins.taylor_lagrange_discrete_drift",
+      "details": [
+        "Real.sqrt"
+      ],
+      "kind": "junk_value_api"
+    },
+    {
+      "declaration": "ChowRobbins.terminalCand",
+      "details": [
+        "HSub.hSub at Nat"
+      ],
+      "kind": "nat_truncating_sub"
+    },
+    {
+      "declaration": "ChowRobbins.treePayoff_eq_uniform_avg",
+      "details": [
+        "HDiv.hDiv",
+        "HDiv.hDiv at Real"
+      ],
+      "kind": "division_operator"
+    },
+    {
+      "declaration": "ChowRobbins.uTail",
+      "details": [
+        "HDiv.hDiv",
+        "HDiv.hDiv at Real"
+      ],
+      "kind": "division_operator"
+    },
+    {
+      "declaration": "ChowRobbins.uTail",
+      "details": [
+        "Real.sqrt"
+      ],
+      "kind": "junk_value_api"
+    },
+    {
+      "declaration": "ChowRobbins.uTailProfile",
+      "details": [
+        "HDiv.hDiv",
+        "HDiv.hDiv at Real"
+      ],
+      "kind": "division_operator"
+    },
+    {
+      "declaration": "ChowRobbins.uTailProfile",
+      "details": [
+        "Real.sqrt"
+      ],
+      "kind": "junk_value_api"
+    },
+    {
+      "declaration": "ChowRobbins.uTail_drift_left_tail",
+      "details": [
+        "HDiv.hDiv",
+        "HDiv.hDiv at Real"
+      ],
+      "kind": "division_operator"
+    },
+    {
+      "declaration": "ChowRobbins.uTail_drift_left_tail",
+      "details": [
+        "Real.sqrt"
+      ],
+      "kind": "junk_value_api"
+    },
+    {
+      "declaration": "ChowRobbins.uTail_drift_nonneg",
+      "details": [
+        "HDiv.hDiv",
+        "HDiv.hDiv at Real"
+      ],
+      "kind": "division_operator"
+    },
+    {
+      "declaration": "ChowRobbins.uTail_majorizes",
+      "details": [
+        "HDiv.hDiv",
+        "HDiv.hDiv at Real"
+      ],
+      "kind": "division_operator"
+    },
+    {
+      "declaration": "ChowRobbins.uTail_majorizes",
+      "details": [
+        "Real.sqrt"
+      ],
+      "kind": "junk_value_api"
+    },
+    {
+      "declaration": "ChowRobbins.uncertainSetParity",
+      "details": [
+        "HMod.hMod",
+        "HMod.hMod at Nat"
+      ],
+      "kind": "modulo_operator"
+    },
+    {
+      "declaration": "ChowRobbins.unconditional_wallis_toss_ge_19",
+      "details": [
+        "HDiv.hDiv",
+        "HDiv.hDiv at Nat",
+        "HDiv.hDiv at Real"
+      ],
+      "kind": "division_operator"
+    },
+    {
+      "declaration": "ChowRobbins.unconditional_wallis_toss_ge_19",
+      "details": [
+        "Nat.sqrt"
+      ],
+      "kind": "junk_value_api"
+    },
+    {
+      "declaration": "ChowRobbins.upperDP",
+      "details": [
+        "HSub.hSub at Nat"
+      ],
+      "kind": "nat_truncating_sub"
+    },
+    {
+      "declaration": "ChowRobbins.upperDP_antitone_horizon",
+      "details": [
+        "HDiv.hDiv",
+        "HDiv.hDiv at Real"
+      ],
+      "kind": "division_operator"
+    },
+    {
+      "declaration": "ChowRobbins.valAt",
+      "details": [
+        "iSup"
+      ],
+      "kind": "junk_value_api"
+    },
+    {
+      "declaration": "ChowRobbins.valAt_bellman",
+      "details": [
+        "HDiv.hDiv",
+        "HDiv.hDiv at Real"
+      ],
+      "kind": "division_operator"
+    },
+    {
+      "declaration": "ChowRobbins.wallisB",
+      "details": [
+        "HDiv.hDiv",
+        "HDiv.hDiv at Rat"
+      ],
+      "kind": "division_operator"
+    },
+    {
+      "declaration": "ChowRobbins.wallisB_eight_gt_22_div_7",
+      "details": [
+        "HDiv.hDiv",
+        "HDiv.hDiv at Rat"
+      ],
+      "kind": "division_operator"
+    },
+    {
+      "declaration": "ChowRobbins.wallisB_nine_lt_22_div_7",
+      "details": [
+        "HDiv.hDiv",
+        "HDiv.hDiv at Rat"
+      ],
+      "kind": "division_operator"
+    },
+    {
+      "declaration": "ChowRobbins.wallisB_ratio",
+      "details": [
+        "HDiv.hDiv",
+        "HDiv.hDiv at Rat"
+      ],
+      "kind": "division_operator"
+    },
+    {
+      "declaration": "ChowRobbins.weierstrassSin",
+      "details": [
+        "HDiv.hDiv",
+        "HDiv.hDiv at Real"
+      ],
+      "kind": "division_operator"
+    }
+  ],
+  "kind": "fidelity-packet",
+  "schema_version": 1,
+  "spec_module": "Challenge",
+  "theorems": [
+    {
+      "cast_targets": [
+        "Nat.cast : ℕ → ℝ"
+      ],
+      "name": "ChowRobbins.JInt_lt_right_riemann_sum",
+      "statement": "∀ {r n G : ℕ}, 1 ≤ r → 1 ≤ n → 1 ≤ G → ChowRobbins.JInt r n < 1 / ↑G * ∑ k ∈ Finset.Icc 1 G, ChowRobbins.jIntegrand r n (↑k / ↑G)",
+      "statement_sha256": "9969f8354804a8fe8272b3374ba3b439a776d2dda3d8a8a48a1b22b872cac474",
+      "statement_typed": "∀ {r n G : ℕ}, 1 ≤ r → 1 ≤ n → 1 ≤ G → ChowRobbins.JInt r n < 1 / (↑G : ℝ) * ∑ k ∈ Finset.Icc 1 G, ChowRobbins.jIntegrand r n ((↑k : ℝ) / (↑G : ℝ))"
+    },
+    {
+      "cast_targets": [
+        "Nat.cast : ℕ → ℝ"
+      ],
+      "name": "ChowRobbins.JInt_one_even",
+      "statement": "∀ {m : ℕ}, 1 ≤ m → ChowRobbins.JInt 1 (2 * m) = ↑((2 * m - 2).choose (m - 1)) / 2 ^ (2 * m - 1) * Real.pi - 1 / (2 * ↑m - 1)",
+      "statement_sha256": "59399e74e92710fa107c38529271029978c359d7a82934ebcbe0aacec22e052e",
+      "statement_typed": "∀ {m : ℕ}, 1 ≤ m → ChowRobbins.JInt 1 (2 * m) = (↑((2 * m - 2).choose (m - 1)) : ℝ) / 2 ^ (2 * m - 1) * Real.pi - 1 / (2 * (↑m : ℝ) - 1)"
+    },
+    {
+      "cast_targets": [
+        "Nat.cast : ℕ → ℝ"
+      ],
+      "name": "ChowRobbins.JInt_one_odd",
+      "statement": "∀ {m : ℕ}, 1 ≤ m → ChowRobbins.JInt 1 (2 * m + 1) = 4 ^ m / (2 * ↑m * ↑((2 * m).choose m)) - 1 / (2 * ↑m)",
+      "statement_sha256": "83e3b2bed4c579c55a9fa98ca8ae19b22299ad704f21fe7260ba749744de918c",
+      "statement_typed": "∀ {m : ℕ}, 1 ≤ m → ChowRobbins.JInt 1 (2 * m + 1) = 4 ^ m / (2 * (↑m : ℝ) * (↑((2 * m).choose m) : ℝ)) - 1 / (2 * (↑m : ℝ))"
+    },
+    {
+      "name": "ChowRobbins.JInt_one_one",
+      "statement": "ChowRobbins.JInt 1 1 = Real.log 2",
+      "statement_sha256": "0bc78f47108e94b6736b7f39766f732656f1dbbeb7fce779492ec9a8e95b07c6"
+    },
+    {
+      "cast_targets": [
+        "Rat.cast : ℚ → ℝ"
+      ],
+      "name": "ChowRobbins.JInt_parity_dichotomy",
+      "statement": "∀ {r n : ℕ}, 1 ≤ r → r < n → (n % 2 = r % 2 → ∃ (q : ℚ), ChowRobbins.JInt r n = ↑q) ∧ (n % 2 ≠ r % 2 → (∃ (a : ℚ) (b : ℚ), 0 < b ∧ ChowRobbins.JInt r n = ↑a + ↑b * Real.pi) ∧ Irrational (ChowRobbins.JInt r n))",
+      "statement_sha256": "4cce31b6d484ce2153356bae40a9ff38bac827095ff9aaa932c08e18e9fc6001",
+      "statement_typed": "∀ {r n : ℕ}, 1 ≤ r → r < n → (n % 2 = r % 2 → ∃ (q : ℚ), ChowRobbins.JInt r n = (↑q : ℝ)) ∧ (n % 2 ≠ r % 2 → (∃ (a : ℚ) (b : ℚ), 0 < b ∧ ChowRobbins.JInt r n = (↑a : ℝ) + (↑b : ℝ) * Real.pi) ∧ Irrational (ChowRobbins.JInt r n))"
+    },
+    {
+      "cast_targets": [
+        "Nat.cast : ℕ → ℝ"
+      ],
+      "name": "ChowRobbins.JInt_two_term_recurrence",
+      "statement": "∀ {r n : ℕ}, 1 ≤ r → 1 ≤ n → ↑(n + r) * ChowRobbins.JInt r n - ↑n * ChowRobbins.JInt (r + 1) (n + 1) = 1",
+      "statement_sha256": "b57917286b98aa03a30eb2bd4871dae41384937320ef29d3e41f7c209ef74f6a",
+      "statement_typed": "∀ {r n : ℕ}, 1 ≤ r → 1 ≤ n → (↑(n + r) : ℝ) * ChowRobbins.JInt r n - (↑n : ℝ) * ChowRobbins.JInt (r + 1) (n + 1) = 1"
+    },
+    {
+      "name": "ChowRobbins.backward_upper_from_horizon",
+      "statement": "∀ {U : ℕ → ℕ → ℝ} {n₀ N : ℕ}, (∀ h ≤ N, ChowRobbins.valAt h N ≤ U N h) → (∀ (n : ℕ), n₀ ≤ n → n < N → ∀ h ≤ n, ChowRobbins.backwardStep n (U (n + 1)) h ≤ U n h) → ∀ {n h : ℕ}, n₀ ≤ n → n ≤ N → h ≤ n → ChowRobbins.valAt h n ≤ U n h",
+      "statement_sha256": "7a50151ce34a67d8ebafa3b5ce5d0d204db69de7d37a0cd043d5c0181b2ea076"
+    },
+    {
+      "cast_targets": [
+        "Nat.cast : ℕ → ℝ",
+        "Nat.cast : ℕ → ℤ"
+      ],
+      "name": "ChowRobbins.banded_row_update_sound",
+      "statement": "∀ {n hLo hLoPrev hLim : ℕ} {uLoPrev uHiPrev : ℕ → ℝ},\n  1 ≤ n →\n    hLoPrev ≤ hLim + 1 →\n      hLim ≤ n →\n        (∀ (h : ℕ), hLoPrev ≤ h → h ≤ hLim + 1 → uLoPrev h ≤ ChowRobbins.valAt h (n + 1) ∧ ChowRobbins.valAt h (n + 1) ≤ uHiPrev h) →\n          have extHi := fun (j : ℕ) => if j < hLoPrev then uHiPrev hLoPrev else uHiPrev j;\n          have extLo := fun (j : ℕ) => if j < hLoPrev then 1 / 2 else uLoPrev j;\n          (∀ (h : ℕ), hLo ≤ h → h ≤ hLim → (extLo (h + 1) + extLo h) / 2 ≤ ChowRobbins.contAt h n ∧ ChowRobbins.contAt h n ≤ (extHi (h + 1) + extHi h) / 2 ∧ max (↑h / ↑n) ((extLo (h + 1) + extLo h) / 2) ≤ ChowRobbins.valAt h n ∧ ChowRobbins.valAt h n ≤ max (↑h / ↑n) ((extHi (h + 1) + extHi h) / 2)) ∧ ∀ h ≤ n, 0 < 2 * ↑h - ↑n → 2 * ↑n + 1 ≤ (2 * ↑h - ↑n) ^ 2 → ChowRobbins.valAt h n = ↑h / ↑n",
+      "statement_sha256": "6fc28b51484672a8c48cdc622586b6584057005cb7e249ac0ca58bbda97e21fa",
+      "statement_typed": "∀ {n hLo hLoPrev hLim : ℕ} {uLoPrev uHiPrev : ℕ → ℝ},\n  1 ≤ n →\n    hLoPrev ≤ hLim + 1 →\n      hLim ≤ n →\n        (∀ (h : ℕ), hLoPrev ≤ h → h ≤ hLim + 1 → uLoPrev h ≤ ChowRobbins.valAt h (n + 1) ∧ ChowRobbins.valAt h (n + 1) ≤ uHiPrev h) →\n          have extHi := fun (j : ℕ) => if j < hLoPrev then uHiPrev hLoPrev else uHiPrev j;\n          have extLo := fun (j : ℕ) => if j < hLoPrev then 1 / 2 else uLoPrev j;\n          (∀ (h : ℕ), hLo ≤ h → h ≤ hLim → (extLo (h + 1) + extLo h) / 2 ≤ ChowRobbins.contAt h n ∧ ChowRobbins.contAt h n ≤ (extHi (h + 1) + extHi h) / 2 ∧ max ((↑h : ℝ) / (↑n : ℝ)) ((extLo (h + 1) + extLo h) / 2) ≤ ChowRobbins.valAt h n ∧ ChowRobbins.valAt h n ≤ max ((↑h : ℝ) / (↑n : ℝ)) ((extHi (h + 1) + extHi h) / 2)) ∧ ∀ h ≤ n, 0 < 2 * (↑h : ℤ) - (↑n : ℤ) → 2 * (↑n : ℤ) + 1 ≤ (2 * (↑h : ℤ) - (↑n : ℤ)) ^ 2 → ChowRobbins.valAt h n = (↑h : ℝ) / (↑n : ℝ)"
+    },
+    {
+      "name": "ChowRobbins.certifies53Dyadic_B2_317",
+      "statement": "ChowRobbins.certifies53Dyadic ChowRobbins.EnvelopeMode.B2 317 = false",
+      "statement_sha256": "d8cb219c53c142152d1278264cbb8a4c72af8c0b00639cfedb0d366bbd79722a"
+    },
+    {
+      "name": "ChowRobbins.certifies53Dyadic_B2_318",
+      "statement": "ChowRobbins.certifies53Dyadic ChowRobbins.EnvelopeMode.B2 318 = true",
+      "statement_sha256": "9a77bd31e60f9adc8a7069f061a4fecac6705490c7e36b49a6573c9171fc72a6"
+    },
+    {
+      "name": "ChowRobbins.certifies53Dyadic_B2_isLeast",
+      "statement": "IsLeast {N : ℕ | ChowRobbins.certifies53Dyadic ChowRobbins.EnvelopeMode.B2 N = true} 318",
+      "statement_sha256": "5b85fa5fbded195af9a4220f599a57c96a84e5159c42a66de54c8f4a6c52fff1"
+    },
+    {
+      "name": "ChowRobbins.certifies53Dyadic_B3_133",
+      "statement": "ChowRobbins.certifies53Dyadic ChowRobbins.EnvelopeMode.B3 133 = false",
+      "statement_sha256": "ae034b7ae1f7722cd0f8d7eaaebf807b7a6fa16ec36ad7412ca5babd540935d5"
+    },
+    {
+      "name": "ChowRobbins.certifies53Dyadic_B3_134",
+      "statement": "ChowRobbins.certifies53Dyadic ChowRobbins.EnvelopeMode.B3 134 = true",
+      "statement_sha256": "019fdc29589f63252be68be3766a173aaa14c9b7b27d956965fa8c5a3d532e27"
+    },
+    {
+      "name": "ChowRobbins.certifies53Dyadic_B3_isLeast",
+      "statement": "IsLeast {N : ℕ | ChowRobbins.certifies53Dyadic ChowRobbins.EnvelopeMode.B3 N = true} 134",
+      "statement_sha256": "0f6585fa7650e5c7f88690f76e34f1d578d6f4f7f2db24789d6dd28242ac3f60"
+    },
+    {
+      "name": "ChowRobbins.certifies53Dyadic_B4_61",
+      "statement": "ChowRobbins.certifies53Dyadic ChowRobbins.EnvelopeMode.B4 61 = false",
+      "statement_sha256": "57c9c7b94d14aaca8354424e17b62bf662bbd56ddde48c2c430b30f4387f1d03"
+    },
+    {
+      "name": "ChowRobbins.certifies53Dyadic_B4_62",
+      "statement": "ChowRobbins.certifies53Dyadic ChowRobbins.EnvelopeMode.B4 62 = true",
+      "statement_sha256": "3106d6198b00c7df6dd97282eb5d9711bb9cbfab2729fe1e65b7160a5c2112e2"
+    },
+    {
+      "name": "ChowRobbins.certifies53Dyadic_B4_isLeast",
+      "statement": "IsLeast {N : ℕ | ChowRobbins.certifies53Dyadic ChowRobbins.EnvelopeMode.B4 N = true} 62",
+      "statement_sha256": "ee90e0eebe8b80d2835e3c9a3d4144756b7f5767934a0cffec2c90176be5a6ab"
+    },
+    {
+      "name": "ChowRobbins.certifies53Dyadic_B6_26",
+      "statement": "ChowRobbins.certifies53Dyadic ChowRobbins.EnvelopeMode.B6 26 = false",
+      "statement_sha256": "d0d8d10c962279b2386af3d78bb11c92e869ad76ecf0e0d3b4b4fb4481798f04"
+    },
+    {
+      "name": "ChowRobbins.certifies53Dyadic_B6_27",
+      "statement": "ChowRobbins.certifies53Dyadic ChowRobbins.EnvelopeMode.B6 27 = true",
+      "statement_sha256": "0999099e30bc1f1befebeac1ca2f1a9703853587c0014a2c01aed65abe493231"
+    },
+    {
+      "name": "ChowRobbins.certifies53Dyadic_B6_isLeast",
+      "statement": "IsLeast {N : ℕ | ChowRobbins.certifies53Dyadic ChowRobbins.EnvelopeMode.B6 N = true} 27",
+      "statement_sha256": "45d61492a9ef577e2cd76c7f5aafd3af3db3424e1e2450f61d6878e71cbe4fb1"
+    },
+    {
+      "name": "ChowRobbins.certifies53Dyadic_sound",
+      "statement": "∀ {mode : ChowRobbins.EnvelopeMode} {N : ℕ}, ChowRobbins.certifies53Dyadic mode N = true → ChowRobbins.contVal 5 3 < 5 / 8",
+      "statement_sha256": "35e9ef7bdb88043cb78e93f5d3be924e64885108bafe4faad01dad2a0cb31177"
+    },
+    {
+      "name": "ChowRobbins.certifies53Dyadic_step_mono",
+      "statement": "∀ {mode : ChowRobbins.EnvelopeMode} {N : ℕ}, 9 ≤ N → (∀ h ≤ N, ChowRobbins.terminalCand mode (N + 1) h + ChowRobbins.terminalCand mode (N + 1) (h + 1) ≤ 2 * ChowRobbins.terminalCand mode N h) → ChowRobbins.certifies53Dyadic mode N = true → ChowRobbins.certifies53Dyadic mode (N + 1) = true",
+      "statement_sha256": "631358eaef989db3dcfe5d8d94185b49c5b066d969fb6e22d1388cb03e20ccd6"
+    },
+    {
+      "cast_targets": [
+        "Nat.cast : ℕ → ℝ"
+      ],
+      "name": "ChowRobbins.chowRobbinsVal_bellman",
+      "statement": "∀ {h t : ℕ}, 1 ≤ h + t → ChowRobbins.chowRobbinsVal h t = max (↑h / ↑(h + t)) (ChowRobbins.contVal h t)",
+      "statement_sha256": "ad9b070943be2852c89e8fceb7320df7693fa09e0554c9ccb1734cc7242802bf",
+      "statement_typed": "∀ {h t : ℕ}, 1 ≤ h + t → ChowRobbins.chowRobbinsVal h t = max ((↑h : ℝ) / (↑(h + t) : ℝ)) (ChowRobbins.contVal h t)"
+    },
+    {
+      "name": "ChowRobbins.chowRobbinsVal_five_three_eq_five_eighths",
+      "statement": "ChowRobbins.chowRobbinsVal 5 3 = 5 / 8",
+      "statement_sha256": "b5dfd32c61befde8e0498de130523db8fced4670f582425d27dc2aaa2b9aafbe"
+    },
+    {
+      "name": "ChowRobbins.chowRobbinsVal_mono_heads",
+      "statement": "∀ (h t : ℕ), ChowRobbins.chowRobbinsVal h (t + 1) ≤ ChowRobbins.chowRobbinsVal (h + 1) t",
+      "statement_sha256": "2838773b53f5a1f042bf57c204e40ef0dc9b0ce5707971125d793e6a2ee36b33"
+    },
+    {
+      "name": "ChowRobbins.chowRobbinsVal_zero_zero",
+      "statement": "ChowRobbins.chowRobbinsVal 0 0 = (1 + ChowRobbins.chowRobbinsVal 0 1) / 2",
+      "statement_sha256": "6f0361d14f6d667064b491de22a73cc3510ec0813e96301a0bd8baaf09e48a9f"
+    },
+    {
+      "cast_targets": [
+        "Nat.cast : ℕ → ℝ",
+        "Nat.cast : ℕ → ℤ"
+      ],
+      "name": "ChowRobbins.closed_form_stop_quadratic",
+      "statement": "∀ {h n : ℕ}, 1 ≤ n → h ≤ n → 0 < 2 * ↑h - ↑n → 2 * ↑n + 1 ≤ (2 * ↑h - ↑n) ^ 2 → ChowRobbins.contAt h n ≤ 1 / 2 + √((2 * ↑h - ↑n) ^ 2 + 1) / (2 * (↑n + 1)) ∧ ChowRobbins.contAt h n < ↑h / ↑n ∧ ChowRobbins.valAt h n = ↑h / ↑n",
+      "statement_sha256": "6a504e5f75076225ee51a3b11875a95690fe9c3e79d08dd81ee824a30d05636e",
+      "statement_typed": "∀ {h n : ℕ}, 1 ≤ n → h ≤ n → 0 < 2 * (↑h : ℤ) - (↑n : ℤ) → 2 * (↑n : ℤ) + 1 ≤ (2 * (↑h : ℤ) - (↑n : ℤ)) ^ 2 → ChowRobbins.contAt h n ≤ 1 / 2 + √((2 * (↑h : ℝ) - (↑n : ℝ)) ^ 2 + 1) / (2 * ((↑n : ℝ) + 1)) ∧ ChowRobbins.contAt h n < (↑h : ℝ) / (↑n : ℝ) ∧ ChowRobbins.valAt h n = (↑h : ℝ) / (↑n : ℝ)"
+    },
+    {
+      "cast_targets": [
+        "Nat.cast : ℕ → ℝ",
+        "Nat.cast : ℕ → ℤ"
+      ],
+      "name": "ChowRobbins.closed_form_stop_seven_eighths",
+      "statement": "∀ {h n : ℕ}, 1 ≤ n → h ≤ n → 0 < 2 * ↑h - ↑n → 49 * ↑n ≤ 64 * (2 * ↑h - ↑n) ^ 2 → ChowRobbins.contAt h n < ↑h / ↑n ∧ ChowRobbins.valAt h n = ↑h / ↑n",
+      "statement_sha256": "e952832441092b53cbab4fba08cec1c5872c861b3e09ce86e073e51558f87b06",
+      "statement_typed": "∀ {h n : ℕ}, 1 ≤ n → h ≤ n → 0 < 2 * (↑h : ℤ) - (↑n : ℤ) → 49 * (↑n : ℤ) ≤ 64 * (2 * (↑h : ℤ) - (↑n : ℤ)) ^ 2 → ChowRobbins.contAt h n < (↑h : ℝ) / (↑n : ℝ) ∧ ChowRobbins.valAt h n = (↑h : ℝ) / (↑n : ℝ)"
+    },
+    {
+      "name": "ChowRobbins.contVal_five_three_lt_five_eighths",
+      "statement": "ChowRobbins.contVal 5 3 < 5 / 8",
+      "statement_sha256": "6f80067185a6e0bf88edc3f64855f133345a8af131b154279c75f65816e3e76c"
+    },
+    {
+      "cast_targets": [
+        "Nat.cast : ℕ → ℝ"
+      ],
+      "name": "ChowRobbins.crossing_pigeonhole_elton_17_24",
+      "statement": "∀ {α c₁ C : ℝ}, 0 < α → 0 < C → (∃ (cLo : ℝ) (cHi : ℝ) (X₀ : ℕ), 0 < cLo ∧ 0 < cHi ∧ ∀ (η : Fin 2) (X : ℕ), X₀ ≤ X → cLo * ↑X ^ (17 / 24) ≤ ↑(ChowRobbins.uncertainSetParity (ChowRobbins.eltonThreeTerm α c₁) C (7 / 24) η X).card ∧ ↑(ChowRobbins.uncertainSetParity (ChowRobbins.eltonThreeTerm α c₁) C (7 / 24) η X).card ≤ cHi * ↑X ^ (17 / 24)) ∧ ∃ (cLo : ℝ) (cHi : ℝ) (X₀ : ℕ), 0 < cLo ∧ 0 < cHi ∧ ∀ (X : ℕ), X₀ ≤ X → cLo * ↑X ^ (17 / 24) ≤ ↑(ChowRobbins.uncertainSet (ChowRobbins.eltonThreeTerm α c₁) C (7 / 24) X).card ∧ ↑(ChowRobbins.uncertainSet (ChowRobbins.eltonThreeTerm α c₁) C (7 / 24) X).card ≤ cHi * ↑X ^ (17 / 24)",
+      "statement_sha256": "4bfc8beed6d487ba1118be2b19310691eefd3ac21147ebbe565b14c2b4562c51",
+      "statement_typed": "∀ {α c₁ C : ℝ}, 0 < α → 0 < C → (∃ (cLo : ℝ) (cHi : ℝ) (X₀ : ℕ), 0 < cLo ∧ 0 < cHi ∧ ∀ (η : Fin 2) (X : ℕ), X₀ ≤ X → cLo * (↑X : ℝ) ^ (17 / 24) ≤ (↑(ChowRobbins.uncertainSetParity (ChowRobbins.eltonThreeTerm α c₁) C (7 / 24) η X).card : ℝ) ∧ (↑(ChowRobbins.uncertainSetParity (ChowRobbins.eltonThreeTerm α c₁) C (7 / 24) η X).card : ℝ) ≤ cHi * (↑X : ℝ) ^ (17 / 24)) ∧ ∃ (cLo : ℝ) (cHi : ℝ) (X₀ : ℕ), 0 < cLo ∧ 0 < cHi ∧ ∀ (X : ℕ), X₀ ≤ X → cLo * (↑X : ℝ) ^ (17 / 24) ≤ (↑(ChowRobbins.uncertainSet (ChowRobbins.eltonThreeTerm α c₁) C (7 / 24) X).card : ℝ) ∧ (↑(ChowRobbins.uncertainSet (ChowRobbins.eltonThreeTerm α c₁) C (7 / 24) X).card : ℝ) ≤ cHi * (↑X : ℝ) ^ (17 / 24)"
+    },
+    {
+      "cast_targets": [
+        "Nat.cast : ℕ → ℝ"
+      ],
+      "name": "ChowRobbins.crossing_pigeonhole_tightness_both_parities",
+      "statement": "∀ {α γ C : ℝ} {R R' : ℝ → ℝ}, 0 < α → 0 < γ → γ < 1 / 2 → 0 < C → (∃ (t₀ : ℝ), 0 < t₀ ∧ (∀ t ≥ t₀, HasDerivAt R (R' t) t) ∧ Filter.Tendsto (fun (t : ℝ) => √t * R' t) Filter.atTop (nhds 0)) → ∃ (cLo : ℝ) (cHi : ℝ) (X₀ : ℕ), 0 < cLo ∧ 0 < cHi ∧ ∀ (η : Fin 2) (X : ℕ), X₀ ≤ X → cLo * ↑X ^ (1 - γ) ≤ ↑(ChowRobbins.uncertainSetParity (ChowRobbins.approxThreshold α R) C γ η X).card ∧ ↑(ChowRobbins.uncertainSetParity (ChowRobbins.approxThreshold α R) C γ η X).card ≤ cHi * ↑X ^ (1 - γ)",
+      "statement_sha256": "a602d9ab4ba8480f5a0d971ee13b60d90304b7c6994c4bfb641b7d2989a9ac99",
+      "statement_typed": "∀ {α γ C : ℝ} {R R' : ℝ → ℝ}, 0 < α → 0 < γ → γ < 1 / 2 → 0 < C → (∃ (t₀ : ℝ), 0 < t₀ ∧ (∀ t ≥ t₀, HasDerivAt R (R' t) t) ∧ Filter.Tendsto (fun (t : ℝ) => √t * R' t) Filter.atTop (nhds 0)) → ∃ (cLo : ℝ) (cHi : ℝ) (X₀ : ℕ), 0 < cLo ∧ 0 < cHi ∧ ∀ (η : Fin 2) (X : ℕ), X₀ ≤ X → cLo * (↑X : ℝ) ^ (1 - γ) ≤ (↑(ChowRobbins.uncertainSetParity (ChowRobbins.approxThreshold α R) C γ η X).card : ℝ) ∧ (↑(ChowRobbins.uncertainSetParity (ChowRobbins.approxThreshold α R) C γ η X).card : ℝ) ≤ cHi * (↑X : ℝ) ^ (1 - γ)"
+    },
+    {
+      "cast_targets": [
+        "Nat.cast : ℕ → ℝ"
+      ],
+      "name": "ChowRobbins.crossing_pigeonhole_tightness_total",
+      "statement": "∀ {α γ C : ℝ} {R R' : ℝ → ℝ}, 0 < α → 0 < γ → γ < 1 / 2 → 0 < C → (∃ (t₀ : ℝ), 0 < t₀ ∧ (∀ t ≥ t₀, HasDerivAt R (R' t) t) ∧ Filter.Tendsto (fun (t : ℝ) => √t * R' t) Filter.atTop (nhds 0)) → ∃ (cLo : ℝ) (cHi : ℝ) (X₀ : ℕ), 0 < cLo ∧ 0 < cHi ∧ ∀ (X : ℕ), X₀ ≤ X → cLo * ↑X ^ (1 - γ) ≤ ↑(ChowRobbins.uncertainSet (ChowRobbins.approxThreshold α R) C γ X).card ∧ ↑(ChowRobbins.uncertainSet (ChowRobbins.approxThreshold α R) C γ X).card ≤ cHi * ↑X ^ (1 - γ)",
+      "statement_sha256": "0667b59b4f3ae3eff8b221b8e62680dc8ecf13387c4c5cdc3e062004ed4ba868",
+      "statement_typed": "∀ {α γ C : ℝ} {R R' : ℝ → ℝ}, 0 < α → 0 < γ → γ < 1 / 2 → 0 < C → (∃ (t₀ : ℝ), 0 < t₀ ∧ (∀ t ≥ t₀, HasDerivAt R (R' t) t) ∧ Filter.Tendsto (fun (t : ℝ) => √t * R' t) Filter.atTop (nhds 0)) → ∃ (cLo : ℝ) (cHi : ℝ) (X₀ : ℕ), 0 < cLo ∧ 0 < cHi ∧ ∀ (X : ℕ), X₀ ≤ X → cLo * (↑X : ℝ) ^ (1 - γ) ≤ (↑(ChowRobbins.uncertainSet (ChowRobbins.approxThreshold α R) C γ X).card : ℝ) ∧ (↑(ChowRobbins.uncertainSet (ChowRobbins.approxThreshold α R) C γ X).card : ℝ) ≤ cHi * (↑X : ℝ) ^ (1 - γ)"
+    },
+    {
+      "name": "ChowRobbins.deg2_shepp_supermartingale_ge_sqrt2",
+      "statement": "∀ {a₂ a₁ a₀ t₀ : ℝ}, 0 < t₀ → (∀ (t : ℝ), t ≤ a₂ * t ^ 2 + a₁ * t + a₀) → a₂ * t₀ ^ 2 + a₁ * t₀ + a₀ = t₀ → (∀ (t : ℝ), 2 * a₂ - t * (2 * a₂ * t + a₁) - (a₂ * t ^ 2 + a₁ * t + a₀) ≤ 0) → 2 ≤ t₀ ^ 2 ∧ √2 ≤ t₀",
+      "statement_sha256": "ca9139fc05f110e27873156ed543b348e7778597ca89f4351eb2b5ef91c29016"
+    },
+    {
+      "cast_targets": [
+        "Nat.cast : ℕ → ℝ"
+      ],
+      "name": "ChowRobbins.e1_fixed_pad_33_div_10000_subset",
+      "statement": "∀ {N₀ : ℕ}, 95001 ≤ N₀ → 1 / √(↑N₀ + 1) < 33 / 10000 ∧ Set.Icc (-(33 / 10) - 1 / √(↑N₀ + 1)) (3 / 2 + 1 / √(↑N₀ + 1)) ⊆ Set.Icc (-(33 / 10) - 33 / 10000) (3 / 2 + 33 / 10000) ∧ Set.Icc (-(31 / 10) - 1 / √(↑N₀ + 1)) (21 / 25 + 1 / √(↑N₀ + 1)) ⊆ Set.Icc (-(31 / 10) - 33 / 10000) (17 / 20 + 33 / 10000)",
+      "statement_sha256": "a004f08fce7108f66eba0e369e4a88d502776eec7b033af78c3682701b85dd27",
+      "statement_typed": "∀ {N₀ : ℕ}, 95001 ≤ N₀ → 1 / √((↑N₀ : ℝ) + 1) < 33 / 10000 ∧ Set.Icc (-(33 / 10) - 1 / √((↑N₀ : ℝ) + 1)) (3 / 2 + 1 / √((↑N₀ : ℝ) + 1)) ⊆ Set.Icc (-(33 / 10) - 33 / 10000) (3 / 2 + 33 / 10000) ∧ Set.Icc (-(31 / 10) - 1 / √((↑N₀ : ℝ) + 1)) (21 / 25 + 1 / √((↑N₀ : ℝ) + 1)) ⊆ Set.Icc (-(31 / 10) - 33 / 10000) (17 / 20 + 33 / 10000)"
+    },
+    {
+      "name": "ChowRobbins.e1_taylor_shift_envelope_n95001",
+      "statement": "(∀ z ∈ Set.Icc (-(16 / 5)) (-3), Polynomial.eval z ChowRobbins.e1PolySub < 0) ∧ (∃ (M4 : ℝ) (Mtime : ℝ) (Mshift : ℝ), (∀ ξ ∈ Set.Icc (-(31 / 10) - 33 / 10000) (17 / 20 + 33 / 10000), |Polynomial.eval ξ ((⇑Polynomial.derivative)^[4] ChowRobbins.e1PolySub)| ≤ M4) ∧ (∀ ζ ∈ Set.Icc (-(31 / 10)) (17 / 20), |3 * Polynomial.eval ζ ChowRobbins.e1PolySub + 5 * ζ * Polynomial.eval ζ (Polynomial.derivative ChowRobbins.e1PolySub) + ζ ^ 2 * Polynomial.eval ζ ((⇑Polynomial.derivative)^[2] ChowRobbins.e1PolySub)| ≤ Mtime) ∧ (∀ ζ ∈ Set.Icc (-(31 / 10)) (17 / 20), |3 * Polynomial.eval ζ ((⇑Polynomial.derivative)^[2] ChowRobbins.e1PolySub) + ζ * Polynomial.eval ζ ((⇑Polynomial.derivative)^[3] ChowRobbins.e1PolySub)| ≤ Mshift) ∧ (M4 + 3 * Mtime + 6 * Mshift) / (12 * 95001) ≤ 102974 / 10 ^ 9 ∧ ∀ z ∈ Set.Icc (-(31 / 10)) (17 / 20), 6 / 10000 ≤ Polynomial.eval z (ChowRobbins.sheppPolyOp ChowRobbins.e1PolySub)) ∧ (∃ (M4 : ℝ) (Mtime : ℝ) (Mshift : ℝ), (∀ ξ ∈ Set.Icc (-(33 / 10) - 33 / 10000) (3 / 2 + 33 / 10000), |Polynomial.eval ξ ((⇑Polynomial.derivative)^[4] ChowRobbins.e1PolySup)| ≤ M4) ∧ (∀ ζ ∈ Set.Icc (-(33 / 10)) (3 / 2), |3 * Polynomial.eval ζ ChowRobbins.e1PolySup + 5 * ζ * Polynomial.eval ζ (Polynomial.derivative ChowRobbins.e1PolySup) + ζ ^ 2 * Polynomial.eval ζ ((⇑Polynomial.derivative)^[2] ChowRobbins.e1PolySup)| ≤ Mtime) ∧ (∀ ζ ∈ Set.Icc (-(33 / 10)) (3 / 2), |3 * Polynomial.eval ζ ((⇑Polynomial.derivative)^[2] ChowRobbins.e1PolySup) + ζ * Polynomial.eval ζ ((⇑Polynomial.derivative)^[3] ChowRobbins.e1PolySup)| ≤ Mshift) ∧ (M4 + 3 * Mtime + 6 * Mshift) / (12 * 95001) ≤ 437948 / 10 ^ 9 ∧ ∀ z ∈ Set.Icc (-(33 / 10)) (3 / 2), 8 / 10000 ≤ -Polynomial.eval z (ChowRobbins.sheppPolyOp ChowRobbins.e1PolySup)) ∧ (∀ z ∈ Set.Icc (21 / 25) (17 / 20), Polynomial.eval z ChowRobbins.e1PolySub < z) ∧ (∀ z ∈ Set.Icc (-(33 / 10)) (3 / 2), z < Polynomial.eval z ChowRobbins.e1PolySup) ∧ (∀ z ∈ Set.Icc (-(33 / 10)) (-(31 / 10)), ChowRobbins.uTailProfile z < Polynomial.eval z ChowRobbins.e1PolySup) ∧ (∀ z ∈ Set.Icc (-(21 / 10)) (1 / 10), Polynomial.eval z ChowRobbins.e1PolySup < ChowRobbins.uTailProfile z) ∧ ∀ {m h : ℕ}, 95001 ≤ m → h ≤ m → ChowRobbins.gluedLowerVal ChowRobbins.e1PolySub m h ≤ ChowRobbins.valAt h m ∧ ChowRobbins.valAt h m ≤ ChowRobbins.gluedUpperVal ChowRobbins.e1PolySup m h",
+      "statement_sha256": "82e24579925102a46c4e483835675f30c1de1dd68714c7f7dc7a8d534a38adb4",
+      "statement_typed": "(∀ z ∈ Set.Icc (-(16 / 5)) (-3), Polynomial.eval z ChowRobbins.e1PolySub < 0) ∧ (∃ (M4 : ℝ) (Mtime : ℝ) (Mshift : ℝ), (∀ ξ ∈ Set.Icc (-(31 / 10) - 33 / 10000) (17 / 20 + 33 / 10000), |Polynomial.eval ξ ((⇑Polynomial.derivative : Polynomial ℝ → Polynomial ℝ)^[4] ChowRobbins.e1PolySub)| ≤ M4) ∧ (∀ ζ ∈ Set.Icc (-(31 / 10)) (17 / 20), |3 * Polynomial.eval ζ ChowRobbins.e1PolySub + 5 * ζ * Polynomial.eval ζ ((Polynomial.derivative : Polynomial ℝ → Polynomial ℝ) ChowRobbins.e1PolySub) + ζ ^ 2 * Polynomial.eval ζ ((⇑Polynomial.derivative : Polynomial ℝ → Polynomial ℝ)^[2] ChowRobbins.e1PolySub)| ≤ Mtime) ∧ (∀ ζ ∈ Set.Icc (-(31 / 10)) (17 / 20), |3 * Polynomial.eval ζ ((⇑Polynomial.derivative : Polynomial ℝ → Polynomial ℝ)^[2] ChowRobbins.e1PolySub) + ζ * Polynomial.eval ζ ((⇑Polynomial.derivative : Polynomial ℝ → Polynomial ℝ)^[3] ChowRobbins.e1PolySub)| ≤ Mshift) ∧ (M4 + 3 * Mtime + 6 * Mshift) / (12 * 95001) ≤ 102974 / 10 ^ 9 ∧ ∀ z ∈ Set.Icc (-(31 / 10)) (17 / 20), 6 / 10000 ≤ Polynomial.eval z (ChowRobbins.sheppPolyOp ChowRobbins.e1PolySub)) ∧ (∃ (M4 : ℝ) (Mtime : ℝ) (Mshift : ℝ), (∀ ξ ∈ Set.Icc (-(33 / 10) - 33 / 10000) (3 / 2 + 33 / 10000), |Polynomial.eval ξ ((⇑Polynomial.derivative : Polynomial ℝ → Polynomial ℝ)^[4] ChowRobbins.e1PolySup)| ≤ M4) ∧ (∀ ζ ∈ Set.Icc (-(33 / 10)) (3 / 2), |3 * Polynomial.eval ζ ChowRobbins.e1PolySup + 5 * ζ * Polynomial.eval ζ ((Polynomial.derivative : Polynomial ℝ → Polynomial ℝ) ChowRobbins.e1PolySup) + ζ ^ 2 * Polynomial.eval ζ ((⇑Polynomial.derivative : Polynomial ℝ → Polynomial ℝ)^[2] ChowRobbins.e1PolySup)| ≤ Mtime) ∧ (∀ ζ ∈ Set.Icc (-(33 / 10)) (3 / 2), |3 * Polynomial.eval ζ ((⇑Polynomial.derivative : Polynomial ℝ → Polynomial ℝ)^[2] ChowRobbins.e1PolySup) + ζ * Polynomial.eval ζ ((⇑Polynomial.derivative : Polynomial ℝ → Polynomial ℝ)^[3] ChowRobbins.e1PolySup)| ≤ Mshift) ∧ (M4 + 3 * Mtime + 6 * Mshift) / (12 * 95001) ≤ 437948 / 10 ^ 9 ∧ ∀ z ∈ Set.Icc (-(33 / 10)) (3 / 2), 8 / 10000 ≤ -Polynomial.eval z (ChowRobbins.sheppPolyOp ChowRobbins.e1PolySup)) ∧ (∀ z ∈ Set.Icc (21 / 25) (17 / 20), Polynomial.eval z ChowRobbins.e1PolySub < z) ∧ (∀ z ∈ Set.Icc (-(33 / 10)) (3 / 2), z < Polynomial.eval z ChowRobbins.e1PolySup) ∧ (∀ z ∈ Set.Icc (-(33 / 10)) (-(31 / 10)), ChowRobbins.uTailProfile z < Polynomial.eval z ChowRobbins.e1PolySup) ∧ (∀ z ∈ Set.Icc (-(21 / 10)) (1 / 10), Polynomial.eval z ChowRobbins.e1PolySup < ChowRobbins.uTailProfile z) ∧ ∀ {m h : ℕ}, 95001 ≤ m → h ≤ m → ChowRobbins.gluedLowerVal ChowRobbins.e1PolySub m h ≤ ChowRobbins.valAt h m ∧ ChowRobbins.valAt h m ≤ ChowRobbins.gluedUpperVal ChowRobbins.e1PolySup m h"
+    },
+    {
+      "cast_targets": [
+        "Nat.cast : ℕ → ℝ"
+      ],
+      "name": "ChowRobbins.e3_elton_n8_of_shepp_root_and_euler_maclaurin",
+      "statement": "∀ {z α : ℝ},\n  |z - (∑ k ∈ Finset.Icc 1 2500, √↑k - (2 * 50 ^ 3 / 3 + 25 + 1 / 1200 - 1 / (1920 * 50 ^ 5)))| ≤ 1 / (9216 * 50 ^ 9) →\n    0 ≤ α →\n      ChowRobbins.sheppFn α = 0 →\n        have c₁ := -2 * z * √(α / Real.pi);\n        (839923675692 / 10 ^ 12 < α ∧ α < 839923675693 / 10 ^ 12) ∧ (-207886224977355 / 10 ^ 15 ≤ z ∧ z ≤ -207886224977354 / 10 ^ 15) ∧ (214981299571 / 10 ^ 12 ≤ c₁ ∧ c₁ ≤ 214981299572 / 10 ^ 12) ∧ ⌈ChowRobbins.eltonThreeTerm α c₁ 8⌉₊ = 6",
+      "statement_sha256": "390877178e771f663e952b6edcd7e8fd45e199709831e881b219d7408921b6d2",
+      "statement_typed": "∀ {z α : ℝ},\n  |z - (∑ k ∈ Finset.Icc 1 2500, √(↑k : ℝ) - (2 * 50 ^ 3 / 3 + 25 + 1 / 1200 - 1 / (1920 * 50 ^ 5)))| ≤ 1 / (9216 * 50 ^ 9) →\n    0 ≤ α →\n      ChowRobbins.sheppFn α = 0 →\n        have c₁ := -2 * z * √(α / Real.pi);\n        (839923675692 / 10 ^ 12 < α ∧ α < 839923675693 / 10 ^ 12) ∧ (-207886224977355 / 10 ^ 15 ≤ z ∧ z ≤ -207886224977354 / 10 ^ 15) ∧ (214981299571 / 10 ^ 12 ≤ c₁ ∧ c₁ ≤ 214981299572 / 10 ^ 12) ∧ ⌈ChowRobbins.eltonThreeTerm α c₁ 8⌉₊ = 6"
+    },
+    {
+      "cast_targets": [
+        "Nat.cast : ℕ → ℝ"
+      ],
+      "name": "ChowRobbins.e3_zeta_and_c1_enclosure_of_euler_maclaurin",
+      "statement": "∀ {z α : ℝ},\n  |z - (∑ k ∈ Finset.Icc 1 2500, √↑k - (2 * 50 ^ 3 / 3 + 25 + 1 / 1200 - 1 / (1920 * 50 ^ 5)))| ≤ 1 / (9216 * 50 ^ 9) →\n    839923675692 / 10 ^ 12 ≤ α →\n      α ≤ 839923675693 / 10 ^ 12 →\n        have c₁ := -2 * z * √(α / Real.pi);\n        (-207886224977355 / 10 ^ 15 ≤ z ∧ z ≤ -207886224977354 / 10 ^ 15) ∧ (214981299571 / 10 ^ 12 ≤ c₁ ∧ c₁ ≤ 214981299572 / 10 ^ 12) ∧ ⌈ChowRobbins.eltonThreeTerm α c₁ 8⌉₊ = 6",
+      "statement_sha256": "9a5068a1b9dcfeabb73d0714e652545a0bdfdef8d638009b77133afbf0bb2416",
+      "statement_typed": "∀ {z α : ℝ},\n  |z - (∑ k ∈ Finset.Icc 1 2500, √(↑k : ℝ) - (2 * 50 ^ 3 / 3 + 25 + 1 / 1200 - 1 / (1920 * 50 ^ 5)))| ≤ 1 / (9216 * 50 ^ 9) →\n    839923675692 / 10 ^ 12 ≤ α →\n      α ≤ 839923675693 / 10 ^ 12 →\n        have c₁ := -2 * z * √(α / Real.pi);\n        (-207886224977355 / 10 ^ 15 ≤ z ∧ z ≤ -207886224977354 / 10 ^ 15) ∧ (214981299571 / 10 ^ 12 ≤ c₁ ∧ c₁ ≤ 214981299572 / 10 ^ 12) ∧ ⌈ChowRobbins.eltonThreeTerm α c₁ 8⌉₊ = 6"
+    },
+    {
+      "name": "ChowRobbins.elton_five_ceilings_unconditional_of_shepp_and_zeta",
+      "statement": "∀ {α : ℝ},\n  0 ≤ α →\n    ChowRobbins.sheppFn α = 0 →\n      have z := (riemannZeta (-1 / 2)).re;\n      have c₁ := -2 * z * √(α / Real.pi);\n      riemannZeta (-1 / 2) = ↑z ∧ (-2078865 / 10 ^ 7 ≤ z ∧ z ≤ -2078856 / 10 ^ 7) ∧ (214980 / 10 ^ 6 ≤ c₁ ∧ c₁ ≤ 214982 / 10 ^ 6) ∧ (5 < ChowRobbins.eltonThreeTerm α c₁ 8 ∧ ChowRobbins.eltonThreeTerm α c₁ 8 ≤ 6 ∧ ⌈ChowRobbins.eltonThreeTerm α c₁ 8⌉₊ = 6 ∧ ⌈ChowRobbins.eltonThreeTerm α c₁ 8⌉ = 6 ∧ ⌈ChowRobbins.eltonThreeTerm α c₁ 8⌉₊ ≠ 5) ∧ (16 < ChowRobbins.eltonThreeTerm α c₁ 28 ∧ ChowRobbins.eltonThreeTerm α c₁ 28 ≤ 17 ∧ ⌈ChowRobbins.eltonThreeTerm α c₁ 28⌉₊ = 17 ∧ ⌈ChowRobbins.eltonThreeTerm α c₁ 28⌉ = 17) ∧ (116 < ChowRobbins.eltonThreeTerm α c₁ 220 ∧ ChowRobbins.eltonThreeTerm α c₁ 220 ≤ 117 ∧ ⌈ChowRobbins.eltonThreeTerm α c₁ 220⌉₊ = 117 ∧ ⌈ChowRobbins.eltonThreeTerm α c₁ 220⌉ = 117) ∧ (155 < ChowRobbins.eltonThreeTerm α c₁ 296 ∧ ChowRobbins.eltonThreeTerm α c₁ 296 ≤ 156 ∧ ⌈ChowRobbins.eltonThreeTerm α c₁ 296⌉₊ = 156 ∧ ⌈ChowRobbins.eltonThreeTerm α c₁ 296⌉ = 156) ∧ 200 < ChowRobbins.eltonThreeTerm α c₁ 384 ∧ ChowRobbins.eltonThreeTerm α c₁ 384 ≤ 201 ∧ ⌈ChowRobbins.eltonThreeTerm α c₁ 384⌉₊ = 201 ∧ ⌈ChowRobbins.eltonThreeTerm α c₁ 384⌉ = 201",
+      "statement_sha256": "dfdfb7c13429c6c7fe009fc1e322e836f71facb115eb606cc2325440319fe744",
+      "statement_typed": "∀ {α : ℝ},\n  0 ≤ α →\n    ChowRobbins.sheppFn α = 0 →\n      have z := (riemannZeta (-1 / 2)).re;\n      have c₁ := -2 * z * √(α / Real.pi);\n      riemannZeta (-1 / 2) = (↑z : ℂ) ∧ (-2078865 / 10 ^ 7 ≤ z ∧ z ≤ -2078856 / 10 ^ 7) ∧ (214980 / 10 ^ 6 ≤ c₁ ∧ c₁ ≤ 214982 / 10 ^ 6) ∧ (5 < ChowRobbins.eltonThreeTerm α c₁ 8 ∧ ChowRobbins.eltonThreeTerm α c₁ 8 ≤ 6 ∧ ⌈ChowRobbins.eltonThreeTerm α c₁ 8⌉₊ = 6 ∧ ⌈ChowRobbins.eltonThreeTerm α c₁ 8⌉ = 6 ∧ ⌈ChowRobbins.eltonThreeTerm α c₁ 8⌉₊ ≠ 5) ∧ (16 < ChowRobbins.eltonThreeTerm α c₁ 28 ∧ ChowRobbins.eltonThreeTerm α c₁ 28 ≤ 17 ∧ ⌈ChowRobbins.eltonThreeTerm α c₁ 28⌉₊ = 17 ∧ ⌈ChowRobbins.eltonThreeTerm α c₁ 28⌉ = 17) ∧ (116 < ChowRobbins.eltonThreeTerm α c₁ 220 ∧ ChowRobbins.eltonThreeTerm α c₁ 220 ≤ 117 ∧ ⌈ChowRobbins.eltonThreeTerm α c₁ 220⌉₊ = 117 ∧ ⌈ChowRobbins.eltonThreeTerm α c₁ 220⌉ = 117) ∧ (155 < ChowRobbins.eltonThreeTerm α c₁ 296 ∧ ChowRobbins.eltonThreeTerm α c₁ 296 ≤ 156 ∧ ⌈ChowRobbins.eltonThreeTerm α c₁ 296⌉₊ = 156 ∧ ⌈ChowRobbins.eltonThreeTerm α c₁ 296⌉ = 156) ∧ 200 < ChowRobbins.eltonThreeTerm α c₁ 384 ∧ ChowRobbins.eltonThreeTerm α c₁ 384 ≤ 201 ∧ ⌈ChowRobbins.eltonThreeTerm α c₁ 384⌉₊ = 201 ∧ ⌈ChowRobbins.eltonThreeTerm α c₁ 384⌉ = 201"
+    },
+    {
+      "name": "ChowRobbins.elton_three_term_ceiling_counterexample_n8",
+      "statement": "∀ {α c₁ : ℝ}, 839923675692 / 10 ^ 12 ≤ α → α ≤ 839923675693 / 10 ^ 12 → 214981299571 / 10 ^ 12 ≤ c₁ → c₁ ≤ 214981299574 / 10 ^ 12 → 5 < ChowRobbins.eltonThreeTerm α c₁ 8 ∧ ChowRobbins.eltonThreeTerm α c₁ 8 ≤ 6 ∧ ⌈ChowRobbins.eltonThreeTerm α c₁ 8⌉₊ = 6 ∧ ⌈ChowRobbins.eltonThreeTerm α c₁ 8⌉ = 6 ∧ ⌈ChowRobbins.eltonThreeTerm α c₁ 8⌉₊ ≠ 5",
+      "statement_sha256": "9633680c16bd40535a1ba5275fb083c9c9137af13ca472f42de89cb657786419"
+    },
+    {
+      "name": "ChowRobbins.elton_three_term_ceilings_28_220_296_384",
+      "statement": "∀ {α c₁ : ℝ}, 839923675692 / 10 ^ 12 ≤ α → α ≤ 839923675693 / 10 ^ 12 → 214981299571 / 10 ^ 12 ≤ c₁ → c₁ ≤ 214981299574 / 10 ^ 12 → (16 < ChowRobbins.eltonThreeTerm α c₁ 28 ∧ ChowRobbins.eltonThreeTerm α c₁ 28 ≤ 17 ∧ ⌈ChowRobbins.eltonThreeTerm α c₁ 28⌉₊ = 17 ∧ ⌈ChowRobbins.eltonThreeTerm α c₁ 28⌉ = 17) ∧ (116 < ChowRobbins.eltonThreeTerm α c₁ 220 ∧ ChowRobbins.eltonThreeTerm α c₁ 220 ≤ 117 ∧ ⌈ChowRobbins.eltonThreeTerm α c₁ 220⌉₊ = 117 ∧ ⌈ChowRobbins.eltonThreeTerm α c₁ 220⌉ = 117) ∧ (155 < ChowRobbins.eltonThreeTerm α c₁ 296 ∧ ChowRobbins.eltonThreeTerm α c₁ 296 ≤ 156 ∧ ⌈ChowRobbins.eltonThreeTerm α c₁ 296⌉₊ = 156 ∧ ⌈ChowRobbins.eltonThreeTerm α c₁ 296⌉ = 156) ∧ 200 < ChowRobbins.eltonThreeTerm α c₁ 384 ∧ ChowRobbins.eltonThreeTerm α c₁ 384 ≤ 201 ∧ ⌈ChowRobbins.eltonThreeTerm α c₁ 384⌉₊ = 201 ∧ ⌈ChowRobbins.eltonThreeTerm α c₁ 384⌉ = 201",
+      "statement_sha256": "5cacbdc415d21fd49faf1ccdb570b88e7bd5913d551f0fbef5f39832195f1f3c"
+    },
+    {
+      "cast_targets": [
+        "Int.cast : ℤ → ℝ",
+        "Nat.cast : ℕ → ℝ",
+        "Nat.cast : ℕ → ℤ"
+      ],
+      "name": "ChowRobbins.first_passage_payoff_le_contAt",
+      "statement": "∀ {h n r : ℕ}, 1 ≤ n → h ≤ n → 1 ≤ r → ↑h / ↑n + ↑r / (2 * ↑n) * (1 - ↑(2 * ↑h - ↑n + ↑r) * ChowRobbins.JInt r n) ≤ ChowRobbins.contAt h n",
+      "statement_sha256": "1a8225ad488e44bf43175180278103dbbdc852f7906c7ce92631195528b665cb",
+      "statement_typed": "∀ {h n r : ℕ}, 1 ≤ n → h ≤ n → 1 ≤ r → (↑h : ℝ) / (↑n : ℝ) + (↑r : ℝ) / (2 * (↑n : ℝ)) * (1 - (↑(2 * (↑h : ℤ) - (↑n : ℤ) + (↑r : ℤ)) : ℝ) * ChowRobbins.JInt r n) ≤ ChowRobbins.contAt h n"
+    },
+    {
+      "cast_targets": [
+        "Nat.cast : ℕ → ℝ"
+      ],
+      "name": "ChowRobbins.gluedLowerVal_le_valAt",
+      "statement": "∀ (pSub : Polynomial ℝ) {N₀ : ℕ} {M4 Mtime Mshift : ℝ}, 10000 ≤ N₀ → (∀ ξ ∈ Set.Icc (-(31 / 10) - 1 / √(↑N₀ + 1)) (21 / 25 + 1 / √(↑N₀ + 1)), |Polynomial.eval ξ ((⇑Polynomial.derivative)^[4] pSub)| ≤ M4) → (∀ ζ ∈ Set.Icc (-(31 / 10)) (21 / 25), |3 * Polynomial.eval ζ pSub + 5 * ζ * Polynomial.eval ζ (Polynomial.derivative pSub) + ζ ^ 2 * Polynomial.eval ζ ((⇑Polynomial.derivative)^[2] pSub)| ≤ Mtime) → (∀ ζ ∈ Set.Icc (-(31 / 10)) (21 / 25), |3 * Polynomial.eval ζ ((⇑Polynomial.derivative)^[2] pSub) + ζ * Polynomial.eval ζ ((⇑Polynomial.derivative)^[3] pSub)| ≤ Mshift) → (∀ z ∈ Set.Icc (-(31 / 10)) (21 / 25), 0 ≤ Polynomial.eval z (ChowRobbins.sheppPolyOp pSub) - (M4 + 3 * Mtime + 6 * Mshift) / (12 * ↑N₀)) → (∀ z ∈ Set.Icc (-(16 / 5)) (-3), Polynomial.eval z pSub ≤ 0) → (∀ z ∈ Set.Icc (21 / 25) (17 / 20), Polynomial.eval z pSub ≤ z) → ∀ {m h : ℕ}, N₀ ≤ m → h ≤ m → ChowRobbins.gluedLowerVal pSub m h ≤ ChowRobbins.valAt h m",
+      "statement_sha256": "bed861eb75935f6d5b3f731a68b0df75051cf3f3f658f0c6d7e08e891de86ec6",
+      "statement_typed": "∀ (pSub : Polynomial ℝ) {N₀ : ℕ} {M4 Mtime Mshift : ℝ}, 10000 ≤ N₀ → (∀ ξ ∈ Set.Icc (-(31 / 10) - 1 / √((↑N₀ : ℝ) + 1)) (21 / 25 + 1 / √((↑N₀ : ℝ) + 1)), |Polynomial.eval ξ ((⇑Polynomial.derivative : Polynomial ℝ → Polynomial ℝ)^[4] pSub)| ≤ M4) → (∀ ζ ∈ Set.Icc (-(31 / 10)) (21 / 25), |3 * Polynomial.eval ζ pSub + 5 * ζ * Polynomial.eval ζ ((Polynomial.derivative : Polynomial ℝ → Polynomial ℝ) pSub) + ζ ^ 2 * Polynomial.eval ζ ((⇑Polynomial.derivative : Polynomial ℝ → Polynomial ℝ)^[2] pSub)| ≤ Mtime) → (∀ ζ ∈ Set.Icc (-(31 / 10)) (21 / 25), |3 * Polynomial.eval ζ ((⇑Polynomial.derivative : Polynomial ℝ → Polynomial ℝ)^[2] pSub) + ζ * Polynomial.eval ζ ((⇑Polynomial.derivative : Polynomial ℝ → Polynomial ℝ)^[3] pSub)| ≤ Mshift) → (∀ z ∈ Set.Icc (-(31 / 10)) (21 / 25), 0 ≤ Polynomial.eval z (ChowRobbins.sheppPolyOp pSub) - (M4 + 3 * Mtime + 6 * Mshift) / (12 * (↑N₀ : ℝ))) → (∀ z ∈ Set.Icc (-(16 / 5)) (-3), Polynomial.eval z pSub ≤ 0) → (∀ z ∈ Set.Icc (21 / 25) (17 / 20), Polynomial.eval z pSub ≤ z) → ∀ {m h : ℕ}, N₀ ≤ m → h ≤ m → ChowRobbins.gluedLowerVal pSub m h ≤ ChowRobbins.valAt h m"
+    },
+    {
+      "cast_targets": [
+        "Nat.cast : ℕ → ℝ"
+      ],
+      "name": "ChowRobbins.gluedUpperVal_ge_valAt",
+      "statement": "∀ (pSup : Polynomial ℝ) {N₀ : ℕ} {M4 Mtime Mshift : ℝ}, 10000 ≤ N₀ → (∀ ξ ∈ Set.Icc (-(33 / 10) - 1 / √(↑N₀ + 1)) (3 / 2 + 1 / √(↑N₀ + 1)), |Polynomial.eval ξ ((⇑Polynomial.derivative)^[4] pSup)| ≤ M4) → (∀ ζ ∈ Set.Icc (-(33 / 10)) (3 / 2), |3 * Polynomial.eval ζ pSup + 5 * ζ * Polynomial.eval ζ (Polynomial.derivative pSup) + ζ ^ 2 * Polynomial.eval ζ ((⇑Polynomial.derivative)^[2] pSup)| ≤ Mtime) → (∀ ζ ∈ Set.Icc (-(33 / 10)) (3 / 2), |3 * Polynomial.eval ζ ((⇑Polynomial.derivative)^[2] pSup) + ζ * Polynomial.eval ζ ((⇑Polynomial.derivative)^[3] pSup)| ≤ Mshift) → (∀ z ∈ Set.Icc (-(33 / 10)) (3 / 2), Polynomial.eval z (ChowRobbins.sheppPolyOp pSup) + (M4 + 3 * Mtime + 6 * Mshift) / (12 * ↑N₀) ≤ 0) → (∀ z ∈ Set.Icc (-(33 / 10)) (3 / 2), z ≤ Polynomial.eval z pSup) → (∀ z ∈ Set.Icc (-(33 / 10)) (-(31 / 10)), ChowRobbins.uTailProfile z ≤ Polynomial.eval z pSup) → (∀ z ∈ Set.Icc (-2) 0, Polynomial.eval z pSup ≤ ChowRobbins.uTailProfile z) → ∀ {m h : ℕ}, N₀ ≤ m → h ≤ m → ChowRobbins.valAt h m ≤ ChowRobbins.gluedUpperVal pSup m h",
+      "statement_sha256": "8ea909afa09a07abdcfbe6bda7b09c4528700e63722dc455df81a732d1ff488b",
+      "statement_typed": "∀ (pSup : Polynomial ℝ) {N₀ : ℕ} {M4 Mtime Mshift : ℝ}, 10000 ≤ N₀ → (∀ ξ ∈ Set.Icc (-(33 / 10) - 1 / √((↑N₀ : ℝ) + 1)) (3 / 2 + 1 / √((↑N₀ : ℝ) + 1)), |Polynomial.eval ξ ((⇑Polynomial.derivative : Polynomial ℝ → Polynomial ℝ)^[4] pSup)| ≤ M4) → (∀ ζ ∈ Set.Icc (-(33 / 10)) (3 / 2), |3 * Polynomial.eval ζ pSup + 5 * ζ * Polynomial.eval ζ ((Polynomial.derivative : Polynomial ℝ → Polynomial ℝ) pSup) + ζ ^ 2 * Polynomial.eval ζ ((⇑Polynomial.derivative : Polynomial ℝ → Polynomial ℝ)^[2] pSup)| ≤ Mtime) → (∀ ζ ∈ Set.Icc (-(33 / 10)) (3 / 2), |3 * Polynomial.eval ζ ((⇑Polynomial.derivative : Polynomial ℝ → Polynomial ℝ)^[2] pSup) + ζ * Polynomial.eval ζ ((⇑Polynomial.derivative : Polynomial ℝ → Polynomial ℝ)^[3] pSup)| ≤ Mshift) → (∀ z ∈ Set.Icc (-(33 / 10)) (3 / 2), Polynomial.eval z (ChowRobbins.sheppPolyOp pSup) + (M4 + 3 * Mtime + 6 * Mshift) / (12 * (↑N₀ : ℝ)) ≤ 0) → (∀ z ∈ Set.Icc (-(33 / 10)) (3 / 2), z ≤ Polynomial.eval z pSup) → (∀ z ∈ Set.Icc (-(33 / 10)) (-(31 / 10)), ChowRobbins.uTailProfile z ≤ Polynomial.eval z pSup) → (∀ z ∈ Set.Icc (-2) 0, Polynomial.eval z pSup ≤ ChowRobbins.uTailProfile z) → ∀ {m h : ℕ}, N₀ ≤ m → h ≤ m → ChowRobbins.valAt h m ≤ ChowRobbins.gluedUpperVal pSup m h"
+    },
+    {
+      "name": "ChowRobbins.half_le_contAt",
+      "statement": "∀ {h n : ℕ}, h ≤ n → 1 / 2 ≤ ChowRobbins.contAt h n",
+      "statement_sha256": "52d1f8a1ca0564c4053cbbd51849236fccaf062d642af28abee5276d5f75bdef"
+    },
+    {
+      "name": "ChowRobbins.half_le_valAt",
+      "statement": "∀ {h n : ℕ}, 1 ≤ n → h ≤ n → 1 / 2 ≤ ChowRobbins.valAt h n",
+      "statement_sha256": "e5df6049153116aeaa0fa6aebe2ba09f4e22d64d32249d93029bb39863dee456"
+    },
+    {
+      "cast_targets": [
+        "Nat.cast : ℕ → ℝ"
+      ],
+      "name": "ChowRobbins.horizontal_barrier_no_go_sqrt_two_div_pi",
+      "statement": "∀ {r n : ℕ} {s : ℝ}, 1 ≤ r → 1 ≤ n → √(2 / Real.pi * ↑n) ≤ s → 1 < (s + ↑r) * ChowRobbins.JInt r n",
+      "statement_sha256": "4a242f8cec7697f2ec4a43d6704ed02104af75fe8c034ebd00288530f3969d18",
+      "statement_typed": "∀ {r n : ℕ} {s : ℝ}, 1 ≤ r → 1 ≤ n → √(2 / Real.pi * (↑n : ℝ)) ≤ s → 1 < (s + (↑r : ℝ)) * ChowRobbins.JInt r n"
+    },
+    {
+      "cast_targets": [
+        "Nat.cast : ℕ → ℝ",
+        "Nat.cast : ℕ → ℤ"
+      ],
+      "name": "ChowRobbins.nonneg_supermartingale_ost_rule",
+      "statement": "∀ {M_proc : ℕ → ℤ → ℝ} {N : ℕ}, (∀ m ≥ N, ∀ (S : ℤ), 0 ≤ M_proc m S) → (∀ m ≥ N, ∀ h ≤ m, ↑h / ↑m ≤ M_proc m (2 * ↑h - ↑m)) → (∀ m ≥ N, ∀ (S : ℤ), (M_proc (m + 1) (S + 1) + M_proc (m + 1) (S - 1)) / 2 ≤ M_proc m S) → ∀ (K : ℕ) (σ : ChowRobbins.StoppingRule) {h m : ℕ}, N ≤ m → h ≤ m → ChowRobbins.stoppedPayoffSum σ K h m ≤ M_proc m (2 * ↑h - ↑m)",
+      "statement_sha256": "b485cdaf43864c55c10dd0c33fb0e839f6ed34ba2bb3bf70b75681dd17d9f42b",
+      "statement_typed": "∀ {M_proc : ℕ → ℤ → ℝ} {N : ℕ}, (∀ m ≥ N, ∀ (S : ℤ), 0 ≤ M_proc m S) → (∀ m ≥ N, ∀ h ≤ m, (↑h : ℝ) / (↑m : ℝ) ≤ M_proc m (2 * (↑h : ℤ) - (↑m : ℤ))) → (∀ m ≥ N, ∀ (S : ℤ), (M_proc (m + 1) (S + 1) + M_proc (m + 1) (S - 1)) / 2 ≤ M_proc m S) → ∀ (K : ℕ) (σ : ChowRobbins.StoppingRule) {h m : ℕ}, N ≤ m → h ≤ m → ChowRobbins.stoppedPayoffSum σ K h m ≤ M_proc m (2 * (↑h : ℤ) - (↑m : ℤ))"
+    },
+    {
+      "cast_targets": [
+        "Nat.cast : ℕ → ℝ",
+        "Nat.cast : ℕ → ℤ"
+      ],
+      "name": "ChowRobbins.nonneg_supermartingale_ost_upper",
+      "statement": "∀ {M_proc : ℕ → ℤ → ℝ} {N h : ℕ}, h ≤ N → (∀ m ≥ N, ∀ (S : ℤ), 0 ≤ M_proc m S) → (∀ m ≥ N, ∀ h' ≤ m, ↑h' / ↑m ≤ M_proc m (2 * ↑h' - ↑m)) → (∀ m ≥ N, ∀ (S : ℤ), (M_proc (m + 1) (S + 1) + M_proc (m + 1) (S - 1)) / 2 ≤ M_proc m S) → 0 ≤ M_proc N (2 * ↑h - ↑N) ∧ ChowRobbins.valAt h N ≤ min 1 (M_proc N (2 * ↑h - ↑N))",
+      "statement_sha256": "c7f7218372636b8b43c36fe8d5736ef4712631a1eaf563a5dc6a4b0d0be5fb60",
+      "statement_typed": "∀ {M_proc : ℕ → ℤ → ℝ} {N h : ℕ}, h ≤ N → (∀ m ≥ N, ∀ (S : ℤ), 0 ≤ M_proc m S) → (∀ m ≥ N, ∀ h' ≤ m, (↑h' : ℝ) / (↑m : ℝ) ≤ M_proc m (2 * (↑h' : ℤ) - (↑m : ℤ))) → (∀ m ≥ N, ∀ (S : ℤ), (M_proc (m + 1) (S + 1) + M_proc (m + 1) (S - 1)) / 2 ≤ M_proc m S) → 0 ≤ M_proc N (2 * (↑h : ℤ) - (↑N : ℤ)) ∧ ChowRobbins.valAt h N ≤ min 1 (M_proc N (2 * (↑h : ℤ) - (↑N : ℤ)))"
+    },
+    {
+      "cast_targets": [
+        "Nat.cast : ℕ → ℝ"
+      ],
+      "name": "ChowRobbins.optimal_threshold_n8_eq_5",
+      "statement": "ChowRobbins.contVal 5 3 < 5 / 8 ∧ 4 / 8 < ChowRobbins.contVal 4 4 ∧ (∀ h ≤ 4, ↑h / 8 < ChowRobbins.contAt h 8) ∧ (∀ (h : ℕ), 5 ≤ h → h ≤ 8 → ChowRobbins.contAt h 8 < ↑h / 8) ∧ IsLeast {h : ℕ | h ≤ 8 ∧ ChowRobbins.contAt h 8 ≤ ↑h / 8} 5",
+      "statement_sha256": "1df2009df2d9a830d3b93d84440a0c0393b07b18ac3c2691879e601b8c49c67c",
+      "statement_typed": "ChowRobbins.contVal 5 3 < 5 / 8 ∧ 4 / 8 < ChowRobbins.contVal 4 4 ∧ (∀ h ≤ 4, (↑h : ℝ) / 8 < ChowRobbins.contAt h 8) ∧ (∀ (h : ℕ), 5 ≤ h → h ≤ 8 → ChowRobbins.contAt h 8 < (↑h : ℝ) / 8) ∧ IsLeast {h : ℕ | h ≤ 8 ∧ ChowRobbins.contAt h 8 ≤ (↑h : ℝ) / 8} 5"
+    },
+    {
+      "cast_targets": [
+        "Nat.cast : ℕ → ℝ"
+      ],
+      "name": "ChowRobbins.phiB_majorizes",
+      "statement": "∀ {b : ℝ} {m : ℕ}, 2 ≤ b → 1 ≤ m → ∀ (S : ℝ), S / ↑m ≤ ChowRobbins.phiB b m S",
+      "statement_sha256": "95106b3c8aca33ad69690b784ce0fae37ff6b52a6f10a062bf11bca0d2b668f1",
+      "statement_typed": "∀ {b : ℝ} {m : ℕ}, 2 ≤ b → 1 ≤ m → ∀ (S : ℝ), S / (↑m : ℝ) ≤ ChowRobbins.phiB b m S"
+    },
+    {
+      "name": "ChowRobbins.phiB_pos",
+      "statement": "∀ {b : ℝ} {m : ℕ}, 2 ≤ b → 1 ≤ m → ∀ (S : ℝ), 0 < ChowRobbins.phiB b m S",
+      "statement_sha256": "0b35ac7ea56cced2abf3aebd416dbef41e4737c6e025b69d35a3692c8c9b840c"
+    },
+    {
+      "name": "ChowRobbins.phiB_strict_supermartingale",
+      "statement": "∀ {b : ℝ} {m : ℕ}, 2 ≤ b → 1 ≤ m → ∀ (S : ℝ), (ChowRobbins.phiB b (m + 1) (S + 1) + ChowRobbins.phiB b (m + 1) (S - 1)) / 2 < ChowRobbins.phiB b m S",
+      "statement_sha256": "462eb978286c7762d065af1ccd88a0cbbe1d39b18a55fb77c09c2a71e40ba83c"
+    },
+    {
+      "cast_targets": [
+        "Nat.cast : ℕ → ℝ"
+      ],
+      "name": "ChowRobbins.phiHit_eq_one_sub_mul_JInt",
+      "statement": "∀ {r n : ℕ}, 1 ≤ r → 1 ≤ n → ChowRobbins.phiHit n r = (1 - ↑r * ChowRobbins.JInt r n) / ↑n",
+      "statement_sha256": "054f1d684a3c199e88c982430db121ef540b74634be286d03e4e18ee25f05dcf",
+      "statement_typed": "∀ {r n : ℕ}, 1 ≤ r → 1 ≤ n → ChowRobbins.phiHit n r = (1 - (↑r : ℝ) * ChowRobbins.JInt r n) / (↑n : ℝ)"
+    },
+    {
+      "name": "ChowRobbins.phiHit_martingale",
+      "statement": "∀ {m k : ℕ}, 1 ≤ m → 1 ≤ k → (ChowRobbins.phiHit (m + 1) (k - 1) + ChowRobbins.phiHit (m + 1) (k + 1)) / 2 = ChowRobbins.phiHit m k",
+      "statement_sha256": "9ac0b43da63f8729194c9b453190922ac2a0684d4ee4833796eedf736dc3439e"
+    },
+    {
+      "name": "ChowRobbins.pi_enclosure_14d",
+      "statement": "314159265358979 / 10 ^ 14 ≤ Real.pi ∧ Real.pi ≤ 314159265358980 / 10 ^ 14",
+      "statement_sha256": "86f616cae93dec587e1c918262711d8b16b20d8312d2aeabcadf45f1dcf58c5c"
+    },
+    {
+      "cast_targets": [
+        "Nat.cast : ℕ → ℝ"
+      ],
+      "name": "ChowRobbins.psi3_majorizes",
+      "statement": "∀ {m : ℕ}, 1 ≤ m → ∀ (S : ℝ), S / ↑m ≤ ChowRobbins.psi3 m S",
+      "statement_sha256": "583cbdb378acb8973c420e095798a9032cd27ba42ee59a6dc3ac3ed6d156e783",
+      "statement_typed": "∀ {m : ℕ}, 1 ≤ m → ∀ (S : ℝ), S / (↑m : ℝ) ≤ ChowRobbins.psi3 m S"
+    },
+    {
+      "name": "ChowRobbins.psi3_pos",
+      "statement": "∀ {m : ℕ}, 1 ≤ m → ∀ (S : ℝ), 0 < ChowRobbins.psi3 m S",
+      "statement_sha256": "6012d08eb8b35c89fb24e4dc7f6a4b2dd9c0278e59e82392091babef7a01702d"
+    },
+    {
+      "name": "ChowRobbins.psi3_strict_supermartingale",
+      "statement": "∀ {m : ℕ}, 1 ≤ m → ∀ (S : ℝ), (ChowRobbins.psi3 (m + 1) (S + 1) + ChowRobbins.psi3 (m + 1) (S - 1)) / 2 < ChowRobbins.psi3 m S",
+      "statement_sha256": "ec2ed9996002aa89cdfd8145929b6e26298c17a2b05c0ce83ca9325d3a5fc8c1"
+    },
+    {
+      "cast_targets": [
+        "Nat.cast : ℕ → ℝ"
+      ],
+      "name": "ChowRobbins.psi4_majorizes",
+      "statement": "∀ {m : ℕ}, 1 ≤ m → ∀ (S : ℝ), S / ↑m ≤ ChowRobbins.psi4 m S",
+      "statement_sha256": "ff92b998ec3328145eacacc67861a59172249e50e62b7e6bdae3cc0bc3157460",
+      "statement_typed": "∀ {m : ℕ}, 1 ≤ m → ∀ (S : ℝ), S / (↑m : ℝ) ≤ ChowRobbins.psi4 m S"
+    },
+    {
+      "name": "ChowRobbins.psi4_pos",
+      "statement": "∀ {m : ℕ}, 1 ≤ m → ∀ (S : ℝ), 0 < ChowRobbins.psi4 m S",
+      "statement_sha256": "5025a52707f759cc68e24f2c2ac687402395100ec70997ebeea2bf6e4beea0b3"
+    },
+    {
+      "name": "ChowRobbins.psi4_strict_supermartingale",
+      "statement": "∀ {m : ℕ}, 1 ≤ m → ∀ (S : ℝ), (ChowRobbins.psi4 (m + 1) (S + 1) + ChowRobbins.psi4 (m + 1) (S - 1)) / 2 < ChowRobbins.psi4 m S",
+      "statement_sha256": "5736c5e2b6eca004a959d830e491cfaa7f0d1525a6cf9cf6f1731156ec437df6"
+    },
+    {
+      "cast_targets": [
+        "Nat.cast : ℕ → ℝ"
+      ],
+      "name": "ChowRobbins.psi6_majorizes",
+      "statement": "∀ {m : ℕ}, 1 ≤ m → ∀ (S : ℝ), S / ↑m ≤ ChowRobbins.psi6 m S",
+      "statement_sha256": "e931147d2ded5f7dc8bfa10c5ca71b87ee61bc5d51ce114b4a150a1f4db9f757",
+      "statement_typed": "∀ {m : ℕ}, 1 ≤ m → ∀ (S : ℝ), S / (↑m : ℝ) ≤ ChowRobbins.psi6 m S"
+    },
+    {
+      "name": "ChowRobbins.psi6_pos",
+      "statement": "∀ {m : ℕ}, 1 ≤ m → ∀ (S : ℝ), 0 < ChowRobbins.psi6 m S",
+      "statement_sha256": "f82152a8da54eae9b7a7382b59f392a723823cb6900f11b90f2fcb56c6f945b8"
+    },
+    {
+      "name": "ChowRobbins.psi6_strict_supermartingale",
+      "statement": "∀ {m : ℕ}, 1 ≤ m → ∀ (S : ℝ), (ChowRobbins.psi6 (m + 1) (S + 1) + ChowRobbins.psi6 (m + 1) (S - 1)) / 2 < ChowRobbins.psi6 m S",
+      "statement_sha256": "a755e782a80962813beb665c0a55caf029f48735db9c7b7a7f646a4a24eb7d68"
+    },
+    {
+      "cast_targets": [
+        "Nat.cast : ℕ → ℝ"
+      ],
+      "name": "ChowRobbins.psi6_tangent_seven_eighths",
+      "statement": "∀ {m : ℕ}, 1 ≤ m → ChowRobbins.psi6 m (7 / 8 * √↑m) = 7 / 8 * √↑m / ↑m",
+      "statement_sha256": "13e5c0c8bfefea782e953af7ab5e09ee7a5099790f066025d75dcef8ec6ef200",
+      "statement_typed": "∀ {m : ℕ}, 1 ≤ m → ChowRobbins.psi6 m (7 / 8 * √(↑m : ℝ)) = 7 / 8 * √(↑m : ℝ) / (↑m : ℝ)"
+    },
+    {
+      "cast_targets": [
+        "Nat.cast : ℕ → ℝ"
+      ],
+      "name": "ChowRobbins.sheppPolyOp_even",
+      "statement": "∀ (K : ℕ), ChowRobbins.sheppPolyOp (ChowRobbins.sheppEvenPoly K) = -Polynomial.C (↑(2 * K + 1) / ↑(2 * K).doubleFactorial) * Polynomial.X ^ (2 * K)",
+      "statement_sha256": "144425600f41f2014d5452706d8a5773f9b6425bb4431205147c850f54216483",
+      "statement_typed": "∀ (K : ℕ), ChowRobbins.sheppPolyOp (ChowRobbins.sheppEvenPoly K) = -(Polynomial.C : ℝ → Polynomial ℝ) ((↑(2 * K + 1) : ℝ) / (↑(2 * K).doubleFactorial : ℝ)) * Polynomial.X ^ (2 * K)"
+    },
+    {
+      "name": "ChowRobbins.sheppPolyOp_even_eval_nonpos",
+      "statement": "∀ (K : ℕ) (z : ℝ), Polynomial.eval z (ChowRobbins.sheppPolyOp (ChowRobbins.sheppEvenPoly K)) ≤ 0",
+      "statement_sha256": "6031d7c6b19f6d8a6955e6af5000996a0ef74ca4f0248a7be47f08be6397ed02"
+    },
+    {
+      "cast_targets": [
+        "Nat.cast : ℕ → ℝ"
+      ],
+      "name": "ChowRobbins.sheppPolyOp_odd",
+      "statement": "∀ (K : ℕ), ChowRobbins.sheppPolyOp (ChowRobbins.sheppOddPoly K) = -Polynomial.C (↑(2 * K + 2) / ↑(2 * K + 1).doubleFactorial) * Polynomial.X ^ (2 * K + 1)",
+      "statement_sha256": "23abcb8b49df52f43e11f44e7a2109c5e844361d43901107db57d1f8db73aa43",
+      "statement_typed": "∀ (K : ℕ), ChowRobbins.sheppPolyOp (ChowRobbins.sheppOddPoly K) = -(Polynomial.C : ℝ → Polynomial ℝ) ((↑(2 * K + 2) : ℝ) / (↑(2 * K + 1).doubleFactorial : ℝ)) * Polynomial.X ^ (2 * K + 1)"
+    },
+    {
+      "name": "ChowRobbins.shepp_root_enclosure_12d",
+      "statement": "StrictAntiOn ChowRobbins.sheppFn (Set.Ici 0) ∧ 0 < ChowRobbins.sheppFn (839923675692 / 10 ^ 12) ∧ ChowRobbins.sheppFn (839923675693 / 10 ^ 12) < 0 ∧ (∃! α : ℝ, 0 ≤ α ∧ ChowRobbins.sheppFn α = 0) ∧ ∀ (α : ℝ), 0 ≤ α → ChowRobbins.sheppFn α = 0 → 839923675692 / 10 ^ 12 < α ∧ α < 839923675693 / 10 ^ 12",
+      "statement_sha256": "489c38b74959ea4bec8fe3d6f3846acc2d90f6dd3fc4dedbc36cb00fa73a88e5"
+    },
+    {
+      "cast_targets": [
+        "Nat.cast : ℕ → ℝ"
+      ],
+      "name": "ChowRobbins.stop_of_real_supermartingale_tangent",
+      "statement": "∀ {ψ : ℕ → ℝ → ℝ} {n h : ℕ} {s₀ : ℝ}, 1 ≤ n → h ≤ n → s₀ ≤ 2 * ↑h - ↑n → (∀ m ≥ n + 1, ∀ (S : ℝ), S / ↑m ≤ ψ m S) → (∀ m ≥ n + 1, ∀ (S : ℝ), (ψ (m + 1) (S + 1) + ψ (m + 1) (S - 1)) / 2 ≤ ψ m S) → ψ n s₀ ≤ s₀ / ↑n → (ψ (n + 1) (s₀ + 1) + ψ (n + 1) (s₀ - 1)) / 2 < ψ n s₀ → ChowRobbins.contAt h n < ↑h / ↑n ∧ ChowRobbins.valAt h n = ↑h / ↑n",
+      "statement_sha256": "624430690f1dab02695199d409d3825866c6a169e6200ea34fb456b59a2fb768",
+      "statement_typed": "∀ {ψ : ℕ → ℝ → ℝ} {n h : ℕ} {s₀ : ℝ}, 1 ≤ n → h ≤ n → s₀ ≤ 2 * (↑h : ℝ) - (↑n : ℝ) → (∀ m ≥ n + 1, ∀ (S : ℝ), S / (↑m : ℝ) ≤ ψ m S) → (∀ m ≥ n + 1, ∀ (S : ℝ), (ψ (m + 1) (S + 1) + ψ (m + 1) (S - 1)) / 2 ≤ ψ m S) → ψ n s₀ ≤ s₀ / (↑n : ℝ) → (ψ (n + 1) (s₀ + 1) + ψ (n + 1) (s₀ - 1)) / 2 < ψ n s₀ → ChowRobbins.contAt h n < (↑h : ℝ) / (↑n : ℝ) ∧ ChowRobbins.valAt h n = (↑h : ℝ) / (↑n : ℝ)"
+    },
+    {
+      "name": "ChowRobbins.strictMonoOn_jIntegrand",
+      "statement": "∀ {r n : ℕ}, 1 ≤ r → 1 ≤ n → StrictMonoOn (ChowRobbins.jIntegrand r n) (Set.Icc 0 1)",
+      "statement_sha256": "8d1d49f7ef80b5eb12af4ce13b488e0f75335597dc817945437a0cdb9295b902"
+    },
+    {
+      "cast_targets": [
+        "Int.cast : ℤ → ℝ",
+        "Nat.cast : ℕ → ℝ",
+        "Nat.cast : ℕ → ℤ"
+      ],
+      "name": "ChowRobbins.strict_toss_of_first_passage",
+      "statement": "∀ {h n r : ℕ}, 1 ≤ n → h ≤ n → 1 ≤ r → ↑(2 * ↑h - ↑n + ↑r) * ChowRobbins.JInt r n < 1 → ↑h / ↑n < ChowRobbins.contAt h n ∧ ChowRobbins.valAt h n = ChowRobbins.contAt h n",
+      "statement_sha256": "96b609caa27f7075aeb4013f3064a9aab6cb116662f62cabaa5fc6ef5decddbd",
+      "statement_typed": "∀ {h n r : ℕ}, 1 ≤ n → h ≤ n → 1 ≤ r → (↑(2 * (↑h : ℤ) - (↑n : ℤ) + (↑r : ℤ)) : ℝ) * ChowRobbins.JInt r n < 1 → (↑h : ℝ) / (↑n : ℝ) < ChowRobbins.contAt h n ∧ ChowRobbins.valAt h n = ChowRobbins.contAt h n"
+    },
+    {
+      "cast_targets": [
+        "Nat.cast : ℕ → ℝ"
+      ],
+      "name": "ChowRobbins.strict_toss_of_nonpos_excess",
+      "statement": "∀ {h n : ℕ}, 1 ≤ n → 2 * h ≤ n → ↑h / ↑n < ChowRobbins.contAt h n ∧ ChowRobbins.valAt h n = ChowRobbins.contAt h n",
+      "statement_sha256": "0e7905a48adecb435c403e9bc7b79ec1d5a3f1b9a8b1691705d2b6b715e02bbb",
+      "statement_typed": "∀ {h n : ℕ}, 1 ≤ n → 2 * h ≤ n → (↑h : ℝ) / (↑n : ℝ) < ChowRobbins.contAt h n ∧ ChowRobbins.valAt h n = ChowRobbins.contAt h n"
+    },
+    {
+      "cast_targets": [
+        "Nat.cast : ℕ → ℝ"
+      ],
+      "name": "ChowRobbins.sum_sqrt_Icc_2500_bounds",
+      "statement": "8335812628044168764543403824882465849525 / 10 ^ 35 ≤ ∑ k ∈ Finset.Icc 1 2500, √↑k ∧ ∑ k ∈ Finset.Icc 1 2500, √↑k ≤ 8335812628044168764543403824882465851975 / 10 ^ 35",
+      "statement_sha256": "c12938e0d5e739f57b0830cf8ae939cf73e2bc25a0d5af38dc4dd89169aa8ee2",
+      "statement_typed": "8335812628044168764543403824882465849525 / 10 ^ 35 ≤ ∑ k ∈ Finset.Icc 1 2500, √(↑k : ℝ) ∧ ∑ k ∈ Finset.Icc 1 2500, √(↑k : ℝ) ≤ 8335812628044168764543403824882465851975 / 10 ^ 35"
+    },
+    {
+      "name": "ChowRobbins.swarHalveCeil_eq",
+      "statement": "∀ {cnt : ℕ} {u v : ℕ → ℕ}, (∀ k < cnt, u k ≤ 2 ^ 64) → (∀ k < cnt, v k ≤ 2 ^ 64) → (ChowRobbins.swarPack cnt u + ChowRobbins.swarPack cnt v + ChowRobbins.swarOnes cnt &&& ChowRobbins.swarKeepMask cnt) >>> 1 = ChowRobbins.swarPack cnt fun (k : ℕ) => (u k + v k + 1) / 2",
+      "statement_sha256": "cf706783c3ca5b8d99a38f58d4ef6a15d6fcffdad319cb7a4472c49cd9ad5078"
+    },
+    {
+      "name": "ChowRobbins.swarHalveCeil_slotMask_eq",
+      "statement": "∀ {cnt : ℕ} {u v : ℕ → ℕ}, (∀ k < cnt, u k ≤ 2 ^ 64) → (∀ k < cnt, v k ≤ 2 ^ 64) → (ChowRobbins.swarPack cnt u + ChowRobbins.swarPack cnt v + ChowRobbins.swarOnes cnt &&& ChowRobbins.swarSlotKeepMask cnt) >>> 1 = ChowRobbins.swarPack cnt fun (k : ℕ) => (u k + v k + 1) / 2",
+      "statement_sha256": "a794719e24a18fbe4438e07c82f3b26ca4a10fd629be7ccbd75214556e8ed9ab"
+    },
+    {
+      "name": "ChowRobbins.swarHalveFloor_eq",
+      "statement": "∀ {cnt : ℕ} {u v : ℕ → ℕ}, (∀ k < cnt, u k ≤ 2 ^ 64) → (∀ k < cnt, v k ≤ 2 ^ 64) → (ChowRobbins.swarPack cnt u + ChowRobbins.swarPack cnt v &&& ChowRobbins.swarKeepMask cnt) >>> 1 = ChowRobbins.swarPack cnt fun (k : ℕ) => (u k + v k) / 2",
+      "statement_sha256": "d424d699145ce8178dc8fa5c188f3a3a3fda07d68822ac7fc7311c2f5f1a6c06"
+    },
+    {
+      "name": "ChowRobbins.swarHalveFloor_slotMask_eq",
+      "statement": "∀ {cnt : ℕ} {u v : ℕ → ℕ}, (∀ k < cnt, u k ≤ 2 ^ 64) → (∀ k < cnt, v k ≤ 2 ^ 64) → (ChowRobbins.swarPack cnt u + ChowRobbins.swarPack cnt v &&& ChowRobbins.swarSlotKeepMask cnt) >>> 1 = ChowRobbins.swarPack cnt fun (k : ℕ) => (u k + v k) / 2",
+      "statement_sha256": "f3e6b93a5d535c9c095019cbfab141063586ee63e6dad9b59a0aaae701a83fe2"
+    },
+    {
+      "name": "ChowRobbins.swarMax_eq_pack_max",
+      "statement": "∀ {cnt : ℕ} {a b : ℕ → ℕ}, (∀ k < cnt, a k < 2 ^ ChowRobbins.swarValBits) → (∀ k < cnt, b k < 2 ^ ChowRobbins.swarValBits) → ChowRobbins.swarMax cnt (ChowRobbins.swarPack cnt a) (ChowRobbins.swarPack cnt b) = ChowRobbins.swarPack cnt fun (k : ℕ) => max (a k) (b k)",
+      "statement_sha256": "c1eadf1543a2ac66a1a7f0c80bd7388195899acfd377065987dcd821007d8731"
+    },
+    {
+      "name": "ChowRobbins.swarMax_slot_eq",
+      "statement": "∀ {cnt k : ℕ} {a b : ℕ → ℕ}, k < cnt → (∀ j < cnt, a j < 2 ^ ChowRobbins.swarValBits) → (∀ j < cnt, b j < 2 ^ ChowRobbins.swarValBits) → ChowRobbins.swarSlot (ChowRobbins.swarMax cnt (ChowRobbins.swarPack cnt a) (ChowRobbins.swarPack cnt b)) k = max (a k) (b k)",
+      "statement_sha256": "161fe69aafb08b8260ae9d2f895d4c384798e87e5ce07ccf7e5674c6dca796bf"
+    },
+    {
+      "name": "ChowRobbins.swarRamp_sound",
+      "statement": "∀ {n h₀ k : ℕ}, 1 ≤ n → ChowRobbins.natCeilDiv (2 ^ 64 * (h₀ + k)) n ≤ (ChowRobbins.natCeilDiv (2 ^ 80 * h₀) n + (2 ^ 16 - 1) + k * ChowRobbins.natCeilDiv (2 ^ 80) n) / 2 ^ 16 ∧ (2 ^ 80 * h₀ / n + k * (2 ^ 80 / n)) / 2 ^ 16 ≤ 2 ^ 64 * (h₀ + k) / n",
+      "statement_sha256": "2d6f8413058587fa398cd46bbc84cb6d5d375b3f1cdecd720acc54f2f30282dc"
+    },
+    {
+      "name": "ChowRobbins.swarShiftHalve_and_edgeLanes_sound",
+      "statement": "∀ {cnt numAct d edge : ℕ} {f : ℕ → ℕ}, (∀ k < cnt, f k ≤ 2 ^ 64) → numAct + 1 ≤ cnt → edge ≤ 2 ^ 64 → ((ChowRobbins.swarPack cnt f + ChowRobbins.swarPack cnt f >>> ChowRobbins.swarStride &&& ChowRobbins.swarSlotKeepMask numAct) >>> 1 = ChowRobbins.swarPack numAct fun (k : ℕ) => (f k + f (k + 1)) / 2) ∧ ((ChowRobbins.swarPack cnt f + ChowRobbins.swarPack cnt f >>> ChowRobbins.swarStride + ChowRobbins.swarOnes numAct &&& ChowRobbins.swarSlotKeepMask numAct) >>> 1 = ChowRobbins.swarPack numAct fun (k : ℕ) => (f k + f (k + 1) + 1) / 2) ∧ (∀ k < numAct, (f k + f (k + 1) + 1) / 2 ≤ 2 ^ 64) ∧ (ChowRobbins.swarPack cnt f <<< (d * ChowRobbins.swarStride) ||| ChowRobbins.swarOnes d * edge = ChowRobbins.swarPack (d + cnt) fun (k : ℕ) => if k < d then edge else f (k - d)) ∧ (∀ k < d + cnt, (if k < d then edge else f (k - d)) ≤ 2 ^ 64) ∧ ChowRobbins.swarPack cnt f >>> (d * ChowRobbins.swarStride) = ChowRobbins.swarPack (cnt - d) fun (k : ℕ) => f (k + d)",
+      "statement_sha256": "dd3ffc9d0abdf7a5eb4437b90efa20c5672ec6736c182bdaa922a14ce97bd643"
+    },
+    {
+      "name": "ChowRobbins.swarSlotKeepMask_eq_keepMask_on_sums",
+      "statement": "∀ {cnt : ℕ} {f : ℕ → ℕ}, (∀ k < cnt, f k < 2 ^ ChowRobbins.swarValBits) → ChowRobbins.swarPack cnt f &&& ChowRobbins.swarSlotKeepMask cnt = ChowRobbins.swarPack cnt f &&& ChowRobbins.swarKeepMask cnt",
+      "statement_sha256": "cb668c574aebc2990e8608c4747fcb8ab4f84bbd5f38c4b7d95e6c0e0f86c476"
+    },
+    {
+      "cast_targets": [
+        "Nat.cast : ℕ → ℝ"
+      ],
+      "name": "ChowRobbins.taylor_lagrange_discrete_drift",
+      "statement": "∀ (p : Polynomial ℝ) {N m : ℕ} {zMin zMax S M4 Mtime Mshift : ℝ}, 1 ≤ N → N ≤ m → zMin < 0 → 0 < zMax → S / √↑m ∈ Set.Icc zMin zMax → (∀ ξ ∈ Set.Icc (zMin - 1 / √(↑N + 1)) (zMax + 1 / √(↑N + 1)), |Polynomial.eval ξ ((⇑Polynomial.derivative)^[4] p)| ≤ M4) → (∀ ζ ∈ Set.Icc zMin zMax, |3 * Polynomial.eval ζ p + 5 * ζ * Polynomial.eval ζ (Polynomial.derivative p) + ζ ^ 2 * Polynomial.eval ζ ((⇑Polynomial.derivative)^[2] p)| ≤ Mtime) → (∀ ζ ∈ Set.Icc zMin zMax, |3 * Polynomial.eval ζ ((⇑Polynomial.derivative)^[2] p) + ζ * Polynomial.eval ζ ((⇑Polynomial.derivative)^[3] p)| ≤ Mshift) → |2 * ↑m * √↑m * ChowRobbins.polyDiscreteDrift p m S - Polynomial.eval (S / √↑m) (ChowRobbins.sheppPolyOp p)| ≤ (M4 + 3 * Mtime + 6 * Mshift) / (12 * ↑N)",
+      "statement_sha256": "5bdc2ab263f53b0814e58a8a011912818fd6586e50af9ba73ebf16cd5795b891",
+      "statement_typed": "∀ (p : Polynomial ℝ) {N m : ℕ} {zMin zMax S M4 Mtime Mshift : ℝ}, 1 ≤ N → N ≤ m → zMin < 0 → 0 < zMax → S / √(↑m : ℝ) ∈ Set.Icc zMin zMax → (∀ ξ ∈ Set.Icc (zMin - 1 / √((↑N : ℝ) + 1)) (zMax + 1 / √((↑N : ℝ) + 1)), |Polynomial.eval ξ ((⇑Polynomial.derivative : Polynomial ℝ → Polynomial ℝ)^[4] p)| ≤ M4) → (∀ ζ ∈ Set.Icc zMin zMax, |3 * Polynomial.eval ζ p + 5 * ζ * Polynomial.eval ζ ((Polynomial.derivative : Polynomial ℝ → Polynomial ℝ) p) + ζ ^ 2 * Polynomial.eval ζ ((⇑Polynomial.derivative : Polynomial ℝ → Polynomial ℝ)^[2] p)| ≤ Mtime) → (∀ ζ ∈ Set.Icc zMin zMax, |3 * Polynomial.eval ζ ((⇑Polynomial.derivative : Polynomial ℝ → Polynomial ℝ)^[2] p) + ζ * Polynomial.eval ζ ((⇑Polynomial.derivative : Polynomial ℝ → Polynomial ℝ)^[3] p)| ≤ Mshift) → |2 * (↑m : ℝ) * √(↑m : ℝ) * ChowRobbins.polyDiscreteDrift p m S - Polynomial.eval (S / √(↑m : ℝ)) (ChowRobbins.sheppPolyOp p)| ≤ (M4 + 3 * Mtime + 6 * Mshift) / (12 * (↑N : ℝ))"
+    },
+    {
+      "cast_targets": [
+        "Nat.cast : ℕ → ℝ"
+      ],
+      "name": "ChowRobbins.treePayoff_eq_uniform_avg",
+      "statement": "∀ {k : ℕ} (τ : ChowRobbins.StoppingTree k) (h n : ℕ), ChowRobbins.treePayoff τ h n = 1 / 2 ^ k * ∑ ω : Fin k → Bool, ↑(ChowRobbins.treeStoppedState τ ω h n).1 / ↑(ChowRobbins.treeStoppedState τ ω h n).2",
+      "statement_sha256": "6bfd465643faee80b686a9d1fa0ba17d33b9599adbe997110230e9a5a80ab721",
+      "statement_typed": "∀ {k : ℕ} (τ : ChowRobbins.StoppingTree k) (h n : ℕ), ChowRobbins.treePayoff τ h n = 1 / 2 ^ k * ∑ ω : Fin k → Bool, (↑(ChowRobbins.treeStoppedState τ ω h n).1 : ℝ) / (↑(ChowRobbins.treeStoppedState τ ω h n).2 : ℝ)"
+    },
+    {
+      "name": "ChowRobbins.treePayoff_le_valHoriz",
+      "statement": "∀ {k : ℕ} (τ : ChowRobbins.StoppingTree k) (h n : ℕ), ChowRobbins.treePayoff τ h n ≤ ChowRobbins.valHoriz k h n",
+      "statement_sha256": "91d2c0b8b7b365052f5667b8a10460546fa86b54f7d82a72c19b19c2d7d57c5b"
+    },
+    {
+      "name": "ChowRobbins.treePayoff_optTree",
+      "statement": "∀ (k h n : ℕ), ChowRobbins.treePayoff (ChowRobbins.optTree k h n) h n = ChowRobbins.valHoriz k h n",
+      "statement_sha256": "35b7723ccf06ec87da86eda87d97e437b9a29f02908d8397ed5c64ad05a55b79"
+    },
+    {
+      "cast_targets": [
+        "Nat.cast : ℕ → ℝ"
+      ],
+      "name": "ChowRobbins.uTail_drift_left_tail",
+      "statement": "∀ {m : ℕ} {S : ℝ}, 1 ≤ m → S ≤ -2 * √↑m → (ChowRobbins.uTail (m + 1) (S + 1) + ChowRobbins.uTail (m + 1) (S - 1)) / 2 < ChowRobbins.uTail m S",
+      "statement_sha256": "c0726b0d00e8a93ec4613d109dd2d0c615f8d61c380f107280aeaa815baf6b66",
+      "statement_typed": "∀ {m : ℕ} {S : ℝ}, 1 ≤ m → S ≤ -2 * √(↑m : ℝ) → (ChowRobbins.uTail (m + 1) (S + 1) + ChowRobbins.uTail (m + 1) (S - 1)) / 2 < ChowRobbins.uTail m S"
+    },
+    {
+      "name": "ChowRobbins.uTail_drift_nonneg",
+      "statement": "∀ {m : ℕ} {S : ℝ}, 1 ≤ m → 0 ≤ S → (ChowRobbins.uTail (m + 1) (S + 1) + ChowRobbins.uTail (m + 1) (S - 1)) / 2 < ChowRobbins.uTail m S",
+      "statement_sha256": "f832e4ea1949454b01d8924423513e0fd3f0423fe6fe4526701900c0797a392d"
+    },
+    {
+      "cast_targets": [
+        "Nat.cast : ℕ → ℝ"
+      ],
+      "name": "ChowRobbins.uTail_majorizes",
+      "statement": "∀ {m : ℕ} {S : ℝ}, 1000 ≤ m → S ≤ √(2 * ↑m + 1) → S / ↑m ≤ ChowRobbins.uTail m S",
+      "statement_sha256": "58ac28e7d31b4109d7e0ba210a25b31c88af1394070feaf4ddfc0cde42416e2f",
+      "statement_typed": "∀ {m : ℕ} {S : ℝ}, 1000 ≤ m → S ≤ √(2 * (↑m : ℝ) + 1) → S / (↑m : ℝ) ≤ ChowRobbins.uTail m S"
+    },
+    {
+      "name": "ChowRobbins.uTail_pos",
+      "statement": "∀ {m : ℕ}, 1 ≤ m → ∀ (S : ℝ), 0 < ChowRobbins.uTail m S",
+      "statement_sha256": "4b438ef2fecbbbd7e43807152181db5178951414e9dcbfdc7c60b1d6b55723a3"
+    },
+    {
+      "cast_targets": [
+        "Nat.cast : ℕ → ℝ",
+        "Nat.cast : ℕ → ℤ"
+      ],
+      "name": "ChowRobbins.unconditional_wallis_toss_ge_19",
+      "statement": "∀ {h n : ℕ}, 19 ≤ n → h ≤ n → 2 * ↑h - ↑n ≤ ↑(7 * n / 11).sqrt - 2 → ↑h / ↑n < ChowRobbins.contAt h n ∧ ChowRobbins.valAt h n = ChowRobbins.contAt h n",
+      "statement_sha256": "9d821aa99da13a1c7b35cf9fed093841308a1b17702383e548cafe0a19931fdf",
+      "statement_typed": "∀ {h n : ℕ}, 19 ≤ n → h ≤ n → 2 * (↑h : ℤ) - (↑n : ℤ) ≤ (↑(7 * n / 11).sqrt : ℤ) - 2 → (↑h : ℝ) / (↑n : ℝ) < ChowRobbins.contAt h n ∧ ChowRobbins.valAt h n = ChowRobbins.contAt h n"
+    },
+    {
+      "cast_targets": [
+        "Nat.cast : ℕ → ℝ",
+        "Nat.cast : ℕ → ℤ"
+      ],
+      "name": "ChowRobbins.upperDP_antitone_horizon",
+      "statement": "∀ {M_proc : ℕ → ℤ → ℝ} {n₀ N : ℕ},\n  1 ≤ n₀ →\n    n₀ ≤ N →\n      (∀ m ≥ N, ∀ (S : ℤ), 0 ≤ M_proc m S) →\n        (∀ m ≥ N, ∀ h ≤ m, ↑h / ↑m ≤ M_proc m (2 * ↑h - ↑m)) →\n          (∀ m ≥ N, ∀ (S : ℤ), (M_proc (m + 1) (S + 1) + M_proc (m + 1) (S - 1)) / 2 ≤ M_proc m S) →\n            have uTerm := fun (m h : ℕ) => min 1 (M_proc m (2 * ↑h - ↑m));\n            ∀ {n h : ℕ}, n₀ ≤ n → n ≤ N → h ≤ n → ChowRobbins.valAt h n ≤ ChowRobbins.upperDP uTerm N n h ∧ ChowRobbins.upperDP uTerm (N + 1) n h ≤ ChowRobbins.upperDP uTerm N n h",
+      "statement_sha256": "6555d37c1a9e176bbd7c481afe66896981fcb21f5d5fe82dd4d2f916fba8baf4",
+      "statement_typed": "∀ {M_proc : ℕ → ℤ → ℝ} {n₀ N : ℕ},\n  1 ≤ n₀ →\n    n₀ ≤ N →\n      (∀ m ≥ N, ∀ (S : ℤ), 0 ≤ M_proc m S) →\n        (∀ m ≥ N, ∀ h ≤ m, (↑h : ℝ) / (↑m : ℝ) ≤ M_proc m (2 * (↑h : ℤ) - (↑m : ℤ))) →\n          (∀ m ≥ N, ∀ (S : ℤ), (M_proc (m + 1) (S + 1) + M_proc (m + 1) (S - 1)) / 2 ≤ M_proc m S) →\n            have uTerm := fun (m h : ℕ) => min 1 (M_proc m (2 * (↑h : ℤ) - (↑m : ℤ)));\n            ∀ {n h : ℕ}, n₀ ≤ n → n ≤ N → h ≤ n → ChowRobbins.valAt h n ≤ ChowRobbins.upperDP uTerm N n h ∧ ChowRobbins.upperDP uTerm (N + 1) n h ≤ ChowRobbins.upperDP uTerm N n h"
+    },
+    {
+      "cast_targets": [
+        "Nat.cast : ℕ → ℝ"
+      ],
+      "name": "ChowRobbins.valAt_bellman",
+      "statement": "∀ {h n : ℕ}, h ≤ n → ChowRobbins.valAt h n = max (↑h / ↑n) (ChowRobbins.contAt h n)",
+      "statement_sha256": "cb7b945c4389b33200cf18b7fe42e0d2a341a79db54a2abb41a156473373ab09",
+      "statement_typed": "∀ {h n : ℕ}, h ≤ n → ChowRobbins.valAt h n = max ((↑h : ℝ) / (↑n : ℝ)) (ChowRobbins.contAt h n)"
+    },
+    {
+      "name": "ChowRobbins.wallisB_eight_gt_22_div_7",
+      "statement": "ChowRobbins.wallisB 8 = 4294967296 / 1366504425 ∧ 22 / 7 < ChowRobbins.wallisB 8",
+      "statement_sha256": "3d0a4a03837fa19c75c1986c2b45913e5dfd7bc1ca6082082fe963d9da08fcb7"
+    },
+    {
+      "name": "ChowRobbins.wallisB_nine_lt_22_div_7",
+      "statement": "ChowRobbins.wallisB 9 = 17179869184 / 5466528925 ∧ ChowRobbins.wallisB 9 < 22 / 7",
+      "statement_sha256": "05ebf1d5defe730241a9d0ae57176d6d06cddc19d68d85556535ae339f667961"
+    },
+    {
+      "cast_targets": [
+        "Nat.cast : ℕ → ℚ"
+      ],
+      "name": "ChowRobbins.wallisB_ratio",
+      "statement": "∀ (m : ℕ), ChowRobbins.wallisB (m + 1) / ChowRobbins.wallisB m = (16 * ↑m ^ 3 + 36 * ↑m ^ 2 + 24 * ↑m + 4) / (16 * ↑m ^ 3 + 36 * ↑m ^ 2 + 24 * ↑m + 5) ∧ ChowRobbins.wallisB (m + 1) < ChowRobbins.wallisB m",
+      "statement_sha256": "320b3aecced3adbd197a111e7a5a6c082eef188bb6b6fbe2ed49c3354f457454",
+      "statement_typed": "∀ (m : ℕ), ChowRobbins.wallisB (m + 1) / ChowRobbins.wallisB m = (16 * (↑m : ℚ) ^ 3 + 36 * (↑m : ℚ) ^ 2 + 24 * (↑m : ℚ) + 4) / (16 * (↑m : ℚ) ^ 3 + 36 * (↑m : ℚ) ^ 2 + 24 * (↑m : ℚ) + 5) ∧ ChowRobbins.wallisB (m + 1) < ChowRobbins.wallisB m"
+    }
+  ]
+}
