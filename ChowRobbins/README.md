@@ -1,6 +1,6 @@
 # `ChowRobbins`: Pure-Kernel Lean 4 Formalization of the Chow–Robbins Coin Game
 
-Pure-kernel Lean 4 (`v4.35.0` + Mathlib `v4.35.0`) formalization for `chow-robbins-coin-game` (`sources/claims.md`), packaged for Palomar Comparator verification (`Challenge.lean`, `Solution.lean`, `comparator.json`, **97 compared theorems**, `97 / 98 = 99.0%` exact claim coverage, 492 library declarations + 202 `ChowRobbins.Sanity` declarations across 19 `.lean` files in `Verify.lean`).
+Pure-kernel Lean 4 (`v4.35.0` + Mathlib `v4.35.0`) formalization for `chow-robbins-coin-game` (`https://mathdiscoveries.org/results/chow-robbins-coin-game`), packaged for Palomar Comparator verification (`Challenge.lean`, `Solution.lean`, `comparator.json`, **97 compared theorems**, `97 / 98 = 99.0%` exact claim coverage, 492 library declarations + 202 `ChowRobbins.Sanity` declarations across 19 `.lean` files in `Verify.lean`).
 
 Generated and checked by AI systems. No human mathematician has yet refereed the proof.
 
