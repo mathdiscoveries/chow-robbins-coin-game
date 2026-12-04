@@ -17,6 +17,13 @@ This package proves 97 compared theorems (`97 / 98 = 99.0%` exact claim coverage
 lake build
 ```
 
+## Prior Work and Antecedents
+
+- **Y. S. Chow and Herbert Robbins**, *"On optimal stopping rules for S_n/n"* (`doi:10.1215/ijm/1256068146`) — Formulates the fair coin-tossing S_n/n optimal stopping problem and proves monotonicity of the stopping boundary; Bellman optimality and head monotonicity are proved in pure-kernel Lean 4 as valAt_bellman and chowRobbinsVal_mono_heads.
+- **Aryeh Dvoretzky**, *"Existence and properties of certain optimal stopping rules"* (Proc. Fifth Berkeley Symp. Math. Statist. Probab. 1 (1967), 441-452) — Establishes continuous-initial-heads shift monotonicity; formalized in Lean via library lemma valHorizReal_add_le and compared theorem stop_of_real_supermartingale_tangent.
+- **Olle Häggström and Johan Wästlund**, *"Rigorous computer analysis of the Chow-Robbins game"* (`doi:10.4169/amer.math.monthly.120.10.893`) — First proved stopping is optimal at (5, 3) with V(5, 3) = 5/8 via horizon-truncation backward induction; independently proved unconditionally inside the Lean 4 kernel as contVal_five_three_lt_five_eighths and chowRobbinsVal_five_three_eq_five_eighths.
+- **John H. Elton**, *"Exact solution to the Chow-Robbins game for almost all n"* (`doi:10.1017/apr.2025.6`) — Proves the 3-term asymptotic expansion with O(n^(-7/24)) remainder and O(X^(17/24)) upper bound on undecided integers; crossing_pigeonhole_tightness_both_parities (for alpha, C > 0, 0 < gamma < 1/2, differentiable R with sqrt(t) R'(t) -> 0) and...
+
 ## Provenance and Review Status
 
 Generated and checked by AI systems. No human mathematician has yet refereed the proof. Independent mechanical Lean checking and automated editorial review are performed through the Palomar submission pipeline.
