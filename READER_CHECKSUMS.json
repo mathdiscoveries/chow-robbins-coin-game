@@ -14,9 +14,9 @@
       "path": "ChowRobbins/receipt.json",
       "source_sha256": "98e6b91fceaa55dc02d5a41dd272cf14441c67caa16b48af8516c2fc1fc7f6c9",
       "source_lines": 10876,
-      "reader_sha256": "9c8724e7a63f3166fdbee796e3b046113808643b2188a33396fed716362c0a5f",
-      "reader_lines": 10861,
-      "summary": "12 internal workflow fields removed"
+      "reader_sha256": "c1866021635f52b8cf760f5a07bfae3268440d69fad720e497ba30cf067d03df",
+      "reader_lines": 10859,
+      "summary": "14 internal workflow fields removed"
     },
     {
       "path": "README.md",

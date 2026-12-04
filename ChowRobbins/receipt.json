@@ -10640,8 +10640,6 @@
     "lakefile.toml": "369bae06b7dae03b18c5f2f2013f2f02c488b3b05e8881c4b688257f5b3fb0e9"
   },
   "allow_native_decide": false,
-  "fidelity_mode": true,
-  "fidelity_graded": true,
   "audit": {
     "ok": true
   },
