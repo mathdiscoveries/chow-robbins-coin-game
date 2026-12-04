@@ -18,12 +18,12 @@ sources:
   - title: "Chow-Robbins Coin Game: Polynomial SOS Supermartingales, Unconditional V(5, 3) = 5/8, Catalan-Wallis TOSS Family, Crossing-Pigeonhole Barrier, and Small-n Elton Formula Mismatches"
     authors:
       - "Tyler B. Hughes"
-    id: "https://mathdiscoveries.org/results/chow-robbins-coin-game"
+    id: "https://doi.org/10.5281/zenodo.24811409"
     type: paper
-    location: "https://mathdiscoveries.org/results/chow-robbins-coin-game"
+    location: "https://doi.org/10.5281/zenodo.24811409"
     relationship: formalizes
     author_endorsement: participated
-    note: "Companion catalog page and verification archive. Generated and checked by AI systems. No human mathematician has yet refereed the proof."
+    note: "Companion catalog page and verification archive. Generated and checked by AI systems. No human mathematician has yet refereed the proof. Companion page: https://mathdiscoveries.org/results/chow-robbins-coin-game."
   - title: "On optimal stopping rules for S_n/n"
     authors:
       - "Y. S. Chow"

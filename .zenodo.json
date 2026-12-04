@@ -23,6 +23,11 @@
   ],
   "related_identifiers": [
     {
+      "identifier": "https://doi.org/10.5281/zenodo.24811409",
+      "relation": "isSupplementTo",
+      "resource_type": "publication-preprint"
+    },
+    {
       "identifier": "https://mathdiscoveries.org/results/chow-robbins-coin-game",
       "relation": "isSupplementTo",
       "resource_type": "other"
