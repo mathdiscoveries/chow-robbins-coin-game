@@ -62,6 +62,17 @@ sources:
     relationship: background
     author_endorsement: not-contacted
     note: "Proves the 3-term asymptotic expansion with O(n^(-7/24)) remainder and O(X^(17/24)) upper bound on undecided integers; crossing_pigeonhole_tightness_both_parities (for alpha, C > 0, 0 < gamma < 1/2, differentiable R with sqrt(t) R'(t) -> 0) and crossing_pigeonhole_elton_17_24 prove matching Theta(X^(1-gamma)) / Theta(X^(17/24)) bounds on both parity classes of the approximant-defined uncertain set U(X) without Diophantine hypotheses, while elton_five_ceilings_unconditional_of_shepp_and_zeta unconditionally evaluates the 3-term ceiling formula at the five small-n exception indices n in {8, 28, 220, 296, 384} (including ceil = 6 != 5 = h*(8)) directly from Mathlib's riemannZeta (-1/2) and the unique non-negative root of sheppFn."
+  - title: "Corrected random walk approximations to free boundary problems in optimal stopping"
+    authors:
+      - "T. L. Lai"
+      - "Y.-C. Yao"
+      - "F. AitSahlia"
+    id: "doi:10.1239/aap/1189518637"
+    type: paper
+    location: "Advances in Applied Probability 39 (2007), no. 3, 753-775"
+    relationship: background
+    author_endorsement: not-contacted
+    note: "Establishes the -1/2 second-order corrected random-walk free-boundary approximation whose 12 small-n mismatches against exact stopping thresholds for 1 <= n <= 512 are recorded by the external SWAR atlas (E2 in ChowRobbins/BARRIERS.md)."
 
 related_formalizations: []
 
@@ -76,14 +87,14 @@ automation:
     - method: agent
       models: []
       framework: "AI systems"
-      tool_setup: "Human-directed automated research and Lean 4 formalization workflow using AI systems paired with the Lean 4 kernel (lake build, ChowRobbins/Verify.lean) and Palomar Comparator; individual AI model versions and session logs are unrecorded in this archive."
+      tool_setup: "Human-directed automated research and Lean 4 formalization workflow using AI systems paired with local Lean 4 kernel checking (lake build, ChowRobbins/Verify.lean) and local Comparator checks; individual AI model versions and session logs are unrecorded in this archive."
       cost:
         wall_time: "not tracked"
         spend_usd: "not tracked"
         hardware: "cloud build VM"
-      prompting_notes: "The human author (Tyler B. Hughes) selected the problem scope, built and operated the automated workflow, and curated the published repository; automated AI systems carried out mathematical discovery, proof drafting, Lean 4 formalization, and statement-fidelity checks, while mechanical verification was performed by the Lean 4 kernel and Palomar Comparator."
+      prompting_notes: "The human author (Tyler B. Hughes) selected the problem scope, built and operated the automated workflow, and curated the published repository; automated AI systems carried out mathematical discovery, proof drafting, Lean 4 formalization, and statement-fidelity checks, while local mechanical checking was performed by the Lean 4 kernel and local Comparator checks (Palomar submission-pipeline checking is pending submission)."
   spend_usd: "not tracked"
-  notes: "Generated and checked by AI systems. Role split: the human author (Tyler B. Hughes) defined the problem scope, operated the automated workflow, and curated the release without manually authoring or refereeing the proofs; automated AI systems handled mathematical discovery, Lean 4 formalization, and statement-fidelity checks, while the Lean 4 kernel (lake build and ChowRobbins/Verify.lean axiom checks) and Palomar Comparator performed mechanical proof checking. Specific AI model names, versions, and prompt transcripts are unrecorded in this repository (models: []). No human mathematician has yet refereed the proof."
+  notes: "Generated and checked by AI systems. Role split: the human author (Tyler B. Hughes) defined the problem scope, operated the automated workflow, and curated the release without manually authoring or refereeing the proofs; automated AI systems handled mathematical discovery, Lean 4 formalization, and statement-fidelity checks, while the Lean 4 kernel (lake build and ChowRobbins/Verify.lean axiom checks) and local Comparator checks performed local mechanical proof checking (Palomar submission-pipeline checking is pending submission). Specific AI model names, versions, and prompt transcripts are unrecorded in this repository (models: []). No human mathematician has yet refereed the proof."
 
 fidelity:
   divergences: "All 97 compared theorems match their formal statements in Challenge.lean and the companion claim ledger at https://mathdiscoveries.org/results/chow-robbins-coin-game. Both former barriers E1 and E3 are retired unconditionally in pure-kernel Lean 4: the degree-56/55 Hermite-Shepp terminal envelope audit for all m >= 95,001 is closed in e1_taylor_shift_envelope_n95001 (C96), and the riemannZeta (-1/2) enclosure, Elton constant c_1 enclosure, and all five small-n Elton 3-term formula ceilings {6, 17, 117, 156, 201} at n in {8, 28, 220, 296, 384} (with 6 != 5 = h*(8) from optimal_threshold_n8_eq_5) are proved unconditionally from Mathlib's riemannZeta and the unique non-negative root of sheppFn in elton_five_ceilings_unconditional_of_shepp_and_zeta (C97). Only one external item (the N = 95,001 1 <= n <= 512 SWAR atlas loop, E2) remains in ChowRobbins/BARRIERS.md."
@@ -92,7 +103,7 @@ review:
   status: agent-reviewed
   reviewers:
     - "AI systems (automated statement-fidelity assessment)"
-  notes: "Mechanically verified via full-kernel Lean 4.35 build of ChowRobbins/Verify.lean (694 verified declarations; 97 compared theorems in comparator.json; 202 Sanity theorems including 74 non-vacuity witnesses, 65 positive tests, and 63 negative tests; zero sorry, zero native_decide, standard axioms {propext, Classical.choice, Quot.sound} only) and Palomar Comparator. Beyond mechanical Lean and axiom checking, an automated statement-fidelity assessment examined the 97 formal theorem statements, definitions, non-vacuity witnesses, domain and quantifier guards, and 179 footgun sign-offs by mapping and comparing them against their informal mathematical statements across 97 of 98 claims (with 1 external compute barrier E2 documented in ChowRobbins/BARRIERS.md); the pinned ChowRobbins/fidelity.json records the claim-mapping ledger, witness references, and sign-offs (internal auditor session entries and raw verdicts are omitted from the public export). Independent mechanical replay in the Palomar submission pipeline is pending submission. No human mathematician has yet refereed the proof."
+  notes: "Locally verified via full-kernel Lean 4.35 build of ChowRobbins/Verify.lean (694 verified declarations explicitly listed in ChowRobbins/Verify.lean; 97 compared theorems in comparator.json; 202 Sanity theorems including 74 non-vacuity witnesses, 65 positive tests, and 63 negative tests; zero sorry in Solution.lean and library modules [Challenge.lean intentionally holds 97 sorry placeholders per the Palomar Comparator interface], zero native_decide, standard axioms {propext, Classical.choice, Quot.sound} only) and local Comparator checking. Beyond local Lean and axiom checking, an automated statement-fidelity assessment examined the 97 formal theorem statements, definitions, non-vacuity witnesses, domain and quantifier guards, and 179 footgun sign-offs by mapping and comparing them against their informal mathematical statements across 97 of 98 claims (with 1 external compute barrier E2 documented in ChowRobbins/BARRIERS.md); the pinned ChowRobbins/fidelity.json records the claim-mapping ledger, witness references, and sign-offs (internal auditor session entries and raw verdicts are omitted from the public export). Mechanical replay and editorial review in the Palomar submission pipeline are pending submission. No human mathematician has yet refereed the proof."
 
 alignment:
   namespace: "ChowRobbins"

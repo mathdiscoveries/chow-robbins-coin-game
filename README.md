@@ -23,6 +23,7 @@ lake build
 - **Aryeh Dvoretzky**, *"Existence and properties of certain optimal stopping rules"* (Proc. Fifth Berkeley Symp. Math. Statist. Probab. 1 (1967), 441-452) — Establishes continuous-initial-heads shift monotonicity; formalized in Lean via library lemma valHorizReal_add_le and compared theorem stop_of_real_supermartingale_tangent.
 - **Olle Häggström and Johan Wästlund**, *"Rigorous computer analysis of the Chow-Robbins game"* (`doi:10.4169/amer.math.monthly.120.10.893`) — First proved stopping is optimal at (5, 3) with V(5, 3) = 5/8 via horizon-truncation backward induction; independently proved unconditionally inside the Lean 4 kernel as contVal_five_three_lt_five_eighths and chowRobbinsVal_five_three_eq_five_eighths.
 - **John H. Elton**, *"Exact solution to the Chow-Robbins game for almost all n"* (`doi:10.1017/apr.2025.6`) — Proves the 3-term asymptotic expansion with O(n^(-7/24)) remainder and O(X^(17/24)) upper bound on undecided integers; crossing_pigeonhole_tightness_both_parities (for alpha, C > 0, 0 < gamma < 1/2, differentiable R with sqrt(t) R'(t) -> 0) and...
+- **T. L. Lai, Y.-C. Yao, and F. AitSahlia**, *"Corrected random walk approximations to free boundary problems in optimal stopping"* (`doi:10.1239/aap/1189518637`) — Establishes the -1/2 second-order corrected random-walk free-boundary approximation whose 12 small-n mismatches against exact stopping thresholds for 1 <= n <= 512 are recorded by the external SWAR atlas (E2 in ChowRobbins/BARRIERS.md).
 
 ## Provenance and Review Status
 
