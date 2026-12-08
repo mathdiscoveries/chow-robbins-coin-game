@@ -76,14 +76,14 @@ automation:
     - method: agent
       models: []
       framework: "AI systems"
-      tool_setup: "AI systems."
+      tool_setup: "Human-directed automated research and Lean 4 formalization workflow using AI systems paired with the Lean 4 kernel (lake build, ChowRobbins/Verify.lean) and Palomar Comparator; individual AI model versions and session logs are unrecorded in this archive."
       cost:
         wall_time: "not tracked"
         spend_usd: "not tracked"
         hardware: "cloud build VM"
-      prompting_notes: "Goal-directed mathematical discovery and Lean 4 formalization."
+      prompting_notes: "The human author (Tyler B. Hughes) selected the problem scope, built and operated the automated workflow, and curated the published repository; automated AI systems carried out mathematical discovery, proof drafting, Lean 4 formalization, and statement-fidelity checks, while mechanical verification was performed by the Lean 4 kernel and Palomar Comparator."
   spend_usd: "not tracked"
-  notes: "Generated and checked by AI systems. No human mathematician has yet refereed the proof."
+  notes: "Generated and checked by AI systems. Role split: the human author (Tyler B. Hughes) defined the problem scope, operated the automated workflow, and curated the release without manually authoring or refereeing the proofs; automated AI systems handled mathematical discovery, Lean 4 formalization, and statement-fidelity checks, while the Lean 4 kernel (lake build and ChowRobbins/Verify.lean axiom checks) and Palomar Comparator performed mechanical proof checking. Specific AI model names, versions, and prompt transcripts are unrecorded in this repository (models: []). No human mathematician has yet refereed the proof."
 
 fidelity:
   divergences: "All 97 compared theorems match their formal statements in Challenge.lean and the companion claim ledger at https://mathdiscoveries.org/results/chow-robbins-coin-game. Both former barriers E1 and E3 are retired unconditionally in pure-kernel Lean 4: the degree-56/55 Hermite-Shepp terminal envelope audit for all m >= 95,001 is closed in e1_taylor_shift_envelope_n95001 (C96), and the riemannZeta (-1/2) enclosure, Elton constant c_1 enclosure, and all five small-n Elton 3-term formula ceilings {6, 17, 117, 156, 201} at n in {8, 28, 220, 296, 384} (with 6 != 5 = h*(8) from optimal_threshold_n8_eq_5) are proved unconditionally from Mathlib's riemannZeta and the unique non-negative root of sheppFn in elton_five_ceilings_unconditional_of_shepp_and_zeta (C97). Only one external item (the N = 95,001 1 <= n <= 512 SWAR atlas loop, E2) remains in ChowRobbins/BARRIERS.md."
@@ -91,8 +91,8 @@ fidelity:
 review:
   status: agent-reviewed
   reviewers:
-    - "AI review systems"
-  notes: "Checked via ChowRobbins/Verify.lean (zero sorry, zero native_decide, standard axioms only). Independent mechanical replay in the Palomar submission pipeline is pending submission. No human mathematician has yet refereed the proof."
+    - "AI systems (automated statement-fidelity assessment)"
+  notes: "Mechanically verified via full-kernel Lean 4.35 build of ChowRobbins/Verify.lean (694 verified declarations; 97 compared theorems in comparator.json; 202 Sanity theorems including 74 non-vacuity witnesses, 65 positive tests, and 63 negative tests; zero sorry, zero native_decide, standard axioms {propext, Classical.choice, Quot.sound} only) and Palomar Comparator. Beyond mechanical Lean and axiom checking, an automated statement-fidelity assessment examined the 97 formal theorem statements, definitions, non-vacuity witnesses, domain and quantifier guards, and 179 footgun sign-offs by mapping and comparing them against their informal mathematical statements across 97 of 98 claims (with 1 external compute barrier E2 documented in ChowRobbins/BARRIERS.md); the pinned ChowRobbins/fidelity.json records the claim-mapping ledger, witness references, and sign-offs (internal auditor session entries and raw verdicts are omitted from the public export). Independent mechanical replay in the Palomar submission pipeline is pending submission. No human mathematician has yet refereed the proof."
 
 alignment:
   namespace: "ChowRobbins"

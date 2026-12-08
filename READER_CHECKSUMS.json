@@ -6,24 +6,24 @@
       "path": "ChowRobbins/fidelity.json",
       "source_sha256": "b2685dc21f3605e21aa37961146a3548c5a0b4d68e2a6ecf0d1d93fb58bcd5f1",
       "source_lines": 2002,
-      "reader_sha256": "1f200a17a6ca6140c0c98f999ef528c8c2672e008aea3497f954f26d8aa1bd4d",
-      "reader_lines": 1895,
-      "summary": "7 internal workflow fields removed; 1 text field normalized"
+      "reader_sha256": "21496aa62caf6c97d05e48e2d48d779e6f4e14883c2123b958b3d1b27d1405b5",
+      "reader_lines": 1886,
+      "summary": "standalone reader metadata export; reader prose normalized"
     },
     {
       "path": "ChowRobbins/receipt.json",
       "source_sha256": "98e6b91fceaa55dc02d5a41dd272cf14441c67caa16b48af8516c2fc1fc7f6c9",
       "source_lines": 10876,
-      "reader_sha256": "c1866021635f52b8cf760f5a07bfae3268440d69fad720e497ba30cf067d03df",
-      "reader_lines": 10859,
-      "summary": "14 internal workflow fields removed"
+      "reader_sha256": "0bf938b68f8552445414d6829efda2d28f67a72f3df1b8848c7ff3b1d20b4de5",
+      "reader_lines": 10858,
+      "summary": "standalone reader metadata export"
     },
     {
       "path": "README.md",
-      "source_sha256": "aa1b30a18f0e055af92e8ddabffacf86afa6ed00ac8b4038ed6dafc2a9c58420",
-      "source_lines": 22,
-      "reader_sha256": "7759ebf93b81bf26c6c63c9112c5b6b667c964a4a95285cf5f3169b79696409e",
-      "reader_lines": 24,
+      "source_sha256": "882440c322d4030c27e5a60165e9783bd103dd21d4d691017e0965e6a6741606",
+      "source_lines": 29,
+      "reader_sha256": "91143a42d9514b32e605a87e8a107ed954134b60d2882ab61cdc89af21f47418",
+      "reader_lines": 31,
       "summary": "reader checksum note added"
     },
     {
@@ -32,7 +32,7 @@
       "source_lines": 96,
       "reader_sha256": "84ca54cc48d570ee07d40096d36a99af156cad47277b911b7c97738a950847f3",
       "reader_lines": 117,
-      "summary": "1 internal workflow field removed"
+      "summary": "standalone reader metadata export"
     }
   ]
 }

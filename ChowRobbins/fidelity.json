@@ -2,15 +2,6 @@
   "schema_version": 2,
   "target": "ChowRobbins",
   "sources_sha256": "53ca97c3143758c1b66102d2548bb0d110b3d1e02468e218f5882f324b20618e",
-  "auditors": [
-    {
-      "verdict": "PASS",
-      "blocking_reds": 0,
-      "exact_claims": 97,
-      "total_claims": 98,
-      "unformalized_claims": 1
-    }
-  ],
   "claims": [
     {
       "claim_id": "C01",
