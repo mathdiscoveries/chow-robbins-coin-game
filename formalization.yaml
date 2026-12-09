@@ -77,7 +77,7 @@ sources:
 related_formalizations: []
 
 status:
-  scope: "Lean 4 + Mathlib formalization (492 library declarations plus 202 Sanity declarations in ChowRobbins/Verify.lean across 19 .lean files, 97 compared theorems, 97/98 = 99.0% claim coverage, zero sorry, zero native_decide, standard axioms only). All 97 compared theorems are proved unconditionally in the Lean 4 kernel: including exact IsLeast minimal certifying dyadic horizons 27, 62, 134, and 318, conditional one-step dyadic horizon propagation, and supermartingale-backed real backward-DP horizon monotonicity; complete pure-kernel degree-56/55 Hermite-Shepp terminal envelope audit and global bracket gluedLowerVal e1PolySub m h <= valAt h m <= gluedUpperVal e1PolySup m h for all m >= 95,001 and h <= m (e1_taylor_shift_envelope_n95001, retiring former barrier E1), banded row-update soundness, and 2^66 - 2 SWAR mask and edge-lane isolation; and unconditional pure-kernel enclosures of riemannZeta (-1/2) and Elton's c_1 from Mathlib's functional equation, Dirichlet series, 14-digit Dalzell pi (C83), and strict 12-digit Shepp root enclosure (shepp_root_enclosure_12d, C92), certifying all five small-n Elton 3-term formula ceilings {6, 17, 117, 156, 201} at n in {8, 28, 220, 296, 384} (elton_five_ceilings_unconditional_of_shepp_and_zeta, retiring former barrier E3). Only one remaining external item — the N = 95,001 1 <= n <= 512 SWAR atlas loop (E2) — is documented in ChowRobbins/BARRIERS.md."
+  scope: "Lean 4 + Mathlib formalization (492 library declarations plus 202 Sanity declarations in ChowRobbins/Verify.lean across 19 .lean files, 97 compared theorems, 97/98 = 99.0% claim coverage, zero sorry and zero native_decide in Solution.lean and the library modules, standard axioms only; Challenge.lean holds the 97 statements as intentional sorry placeholders for the Palomar Comparator). All 97 compared theorems are proved unconditionally in the Lean 4 kernel: including exact IsLeast minimal certifying dyadic horizons 27, 62, 134, and 318, conditional one-step dyadic horizon propagation, and supermartingale-backed real backward-DP horizon monotonicity; complete pure-kernel degree-56/55 Hermite-Shepp terminal envelope audit and global bracket gluedLowerVal e1PolySub m h <= valAt h m <= gluedUpperVal e1PolySup m h for all m >= 95,001 and h <= m (e1_taylor_shift_envelope_n95001, retiring former barrier E1), banded row-update soundness, and 2^66 - 2 SWAR mask and edge-lane isolation; and unconditional pure-kernel enclosures of riemannZeta (-1/2) and Elton's c_1 from Mathlib's functional equation, Dirichlet series, 14-digit Dalzell pi (C83), and strict 12-digit Shepp root enclosure (shepp_root_enclosure_12d, C92), certifying all five small-n Elton 3-term formula ceilings {6, 17, 117, 156, 201} at n in {8, 28, 220, 296, 384} (elton_five_ceilings_unconditional_of_shepp_and_zeta, retiring former barrier E3). Only one remaining external item — the N = 95,001 1 <= n <= 512 SWAR atlas loop (E2) — is documented in ChowRobbins/BARRIERS.md."
   sorry_count: 0
   sorry_in_definitions: 0
   axioms: ["propext", "Quot.sound", "Classical.choice"]
@@ -131,7 +131,7 @@ alignment:
     - name: "nonneg_supermartingale_ost_upper"
       informal: "C11: Non-negative supermartingale upper bound valAt h N <= min 1 (M_proc N (2h - N))."
     - name: "stop_of_real_supermartingale_tangent"
-      informal: "C12: Dvoretzky continuous-state tangency stopping reduction yielding contAt h n < h / n and valAt h n = h / n."
+      informal: "C12: Dvoretzky continuous-state tangency stopping reduction: a real-state function majorizing the payoff S / m and satisfying the supermartingale inequality at every real state for all times m >= n + 1, tangent at (n, s0) with strictly negative drift there, yields contAt h n < h / n and valAt h n = h / n whenever 2h - n >= s0."
     - name: "backward_upper_from_horizon"
       informal: "C13: Soundness of outward-rounded finite backward dynamic programming upper envelopes from horizon N."
     - name: "phiB_pos"
@@ -237,7 +237,7 @@ alignment:
     - name: "sheppPolyOp_odd"
       informal: "C64: Exact Shepp operator identity L(O_K) = -((2K + 2) / (2K + 1)!!) X^(2K + 1) for all K >= 0."
     - name: "taylor_lagrange_discrete_drift"
-      informal: "C65: Exact discrete-to-continuous Taylor-Lagrange drift error bound (M4 + 3 Mtime + 6 Mshift) / (12 N)."
+      informal: "C65: Exact discrete-to-continuous Taylor-Lagrange drift error bound (M4 + 3 Mtime + 6 Mshift) / (12 N), given that M4 bounds the fourth derivative on the enlarged interval and Mtime, Mshift bound the two mixed derivative expressions on [zMin, zMax]."
     - name: "crossing_pigeonhole_tightness_both_parities"
       informal: "C66: Matching Theta(X^(1-gamma)) bounds on both parity classes eta in {0, 1} for alpha, C > 0, 0 < gamma < 1/2, and differentiable remainder R with sqrt(t) R'(t) -> 0 (no Diophantine hypothesis on alpha)."
     - name: "crossing_pigeonhole_tightness_total"

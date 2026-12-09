@@ -149,7 +149,7 @@ theorem nonneg_supermartingale_ost_upper
     (hsuper : ∀ m ≥ N, ∀ S : ℤ,
       (M_proc (m + 1) (S + 1) + M_proc (m + 1) (S - 1)) / 2 ≤ M_proc m S) :
     0 ≤ M_proc N (2 * (h : ℤ) - N) ∧ valAt h N ≤ min 1 (M_proc N (2 * (h : ℤ) - N)) := by sorry
-/-- Dvoretzky continuous-tangency stopping lemma: If a real-state supermartingale `ψ` has strictly negative drift at `(n, s₀)` and is tangent to `s₀ / n` at `(n, s₀)`, then every integer state `(h, n)` with `2*h - n ≥ s₀` satisfies `contAt h n < h / n` and `valAt h n = h / n`. -/
+/-- Dvoretzky continuous-tangency stopping lemma: If a real-state function `ψ` majorizes the payoff (`S / m ≤ ψ m S` for every real `S` and every time `m ≥ n + 1`), is a supermartingale at every time `m ≥ n + 1` (`(ψ (m + 1) (S + 1) + ψ (m + 1) (S - 1)) / 2 ≤ ψ m S`), has strictly negative drift at `(n, s₀)`, and is tangent to `s₀ / n` at `(n, s₀)` (`ψ n s₀ ≤ s₀ / n`), then every integer state `(h, n)` with `2*h - n ≥ s₀` satisfies `contAt h n < h / n` and `valAt h n = h / n`. -/
 theorem stop_of_real_supermartingale_tangent
     {ψ : ℕ → ℝ → ℝ} {n h : ℕ} {s₀ : ℝ}
     (hn : 1 ≤ n) (hle : h ≤ n)
@@ -520,7 +520,7 @@ noncomputable def polyAnsatz (p : Polynomial ℝ) (m : ℕ) (S : ℝ) : ℝ :=
 /-- One-step discrete drift `Δ u_p(m, S) = (u_p(m+1, S+1) + u_p(m+1, S-1))/2 - u_p(m, S)`. -/
 noncomputable def polyDiscreteDrift (p : Polynomial ℝ) (m : ℕ) (S : ℝ) : ℝ :=
   (polyAnsatz p (m + 1) (S + 1) + polyAnsatz p (m + 1) (S - 1)) / 2 - polyAnsatz p m S
-/-- Exact Discrete-to-Continuous Taylor–Lagrange Drift Bound: For any polynomial `p`, horizon `N ≥ 1`, `m ≥ N`, and `z := S / √m ∈ [zMin, zMax]` (`zMin < 0 < zMax`), `|2 m^{3/2} Δ u_p(m, S) - L(p)(z)| ≤ (M_4 + 3 M_time + 6 M_shift) / (12 N)`. -/
+/-- Exact Discrete-to-Continuous Taylor–Lagrange Drift Bound: For any polynomial `p`, horizon `N ≥ 1`, `m ≥ N`, and `z := S / √m ∈ [zMin, zMax]` (`zMin < 0 < zMax`), if `M_4` bounds `|p⁗(ξ)|` on `[zMin - 1/√(N + 1), zMax + 1/√(N + 1)]`, `M_time` bounds `|3 p(ζ) + 5 ζ p'(ζ) + ζ² p''(ζ)|` on `[zMin, zMax]`, and `M_shift` bounds `|3 p''(ζ) + ζ p'''(ζ)|` on `[zMin, zMax]`, then `|2 m^{3/2} Δ u_p(m, S) - L(p)(z)| ≤ (M_4 + 3 M_time + 6 M_shift) / (12 N)`. -/
 theorem taylor_lagrange_discrete_drift
     (p : Polynomial ℝ) {N m : ℕ} {zMin zMax S M4 Mtime Mshift : ℝ}
     (hN : 1 ≤ N) (hNm : N ≤ m)

@@ -2,7 +2,7 @@
   "schema_version": 2,
   "target": "ChowRobbins",
   "spec_module": "Challenge",
-  "sources_sha256": "8c51a0a60e687cfff901e5e82716f3d233365bda779dfd42d1d0cdcb69741690",
+  "sources_sha256": "7f3e4a9ff7492139955220a57e7e1e8b729646c04c2176481f5a16953e07ec9d",
   "scope": "C01–C97, all 65 packet definitions and all 179 distinct merged arithmetic and API flags; E2 is included in the coverage denominator.",
   "out_of_scope_note": "The full zero-float atlas is external computation (E2). The global closed-form exact threshold as n tends to infinity remains open and is excluded from the claim count.",
   "claims": [
@@ -2062,5 +2062,6 @@
       "justification": "Real rational map 2w/(1+w²), defined everywhere because its denominator is at least one.",
       "blocking": false
     }
-  ]
+  ],
+  "shipped_source_files": 17
 }

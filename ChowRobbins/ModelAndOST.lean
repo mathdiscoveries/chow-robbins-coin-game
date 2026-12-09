@@ -585,9 +585,11 @@ theorem valHorizReal_le_of_real_supermartingale
         linarith
 
 /-- Dvoretzky continuous-tangency stopping lemma:
-If a real-state supermartingale `ψ` has strictly negative drift at `(n, s₀)` and is tangent
-to `s₀ / n` at `(n, s₀)`, then every integer state `(h, n)` with `2*h - n ≥ s₀` satisfies
-`contAt h n < h / n` and `valAt h n = h / n`. -/
+If a real-state function `ψ` majorizes the payoff (`S / m ≤ ψ m S` for every real `S` and
+every time `m ≥ n + 1`), is a supermartingale at every time `m ≥ n + 1`
+(`(ψ (m + 1) (S + 1) + ψ (m + 1) (S - 1)) / 2 ≤ ψ m S`), has strictly negative drift at
+`(n, s₀)`, and is tangent to `s₀ / n` at `(n, s₀)` (`ψ n s₀ ≤ s₀ / n`), then every integer
+state `(h, n)` with `2*h - n ≥ s₀` satisfies `contAt h n < h / n` and `valAt h n = h / n`. -/
 theorem stop_of_real_supermartingale_tangent
     {ψ : ℕ → ℝ → ℝ} {n h : ℕ} {s₀ : ℝ}
     (hn : 1 ≤ n) (hle : h ≤ n)

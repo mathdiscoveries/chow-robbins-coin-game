@@ -697,7 +697,10 @@ lemma hasDerivAt_polyShift_time (p : Polynomial ℝ) (S : ℝ) {t : ℝ} (ht : 0
 
 /-- Exact discrete-to-continuous Taylor–Lagrange drift bound:
 for any polynomial `p`, horizon `N ≥ 1`, `m ≥ N`, and `z := S / √m ∈ [zMin, zMax]`
-(`zMin < 0 < zMax`),
+(`zMin < 0 < zMax`), if `M_4` bounds `|p⁗(ξ)|` on
+`[zMin - 1/√(N + 1), zMax + 1/√(N + 1)]`, `M_time` bounds
+`|3 p(ζ) + 5 ζ p'(ζ) + ζ² p''(ζ)|` on `[zMin, zMax]`, and `M_shift` bounds
+`|3 p''(ζ) + ζ p'''(ζ)|` on `[zMin, zMax]`, then
 `|2 m^{3/2} Δ u_p(m, S) - L(p)(z)| ≤ (M_4 + 3 M_time + 6 M_shift) / (12 N)`. -/
 theorem taylor_lagrange_discrete_drift
     (p : Polynomial ℝ) {N m : ℕ} {zMin zMax S M4 Mtime Mshift : ℝ}
