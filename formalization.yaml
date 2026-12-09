@@ -91,7 +91,7 @@ sources:
     location: "Journal of Applied Probability 59 (2022), no. 2, 571-583 (arXiv:1909.05762)"
     relationship: background
     author_endorsement: not-contacted
-    note: "Derives Brownian-motion upper and lower bounds on the value function and uses them to determine the optimal decision at all integer states with n <= 489,241, conjecturing an O(n^(-1/4)) correction to alpha sqrt(n) - 1/2. This package does not reproduce or extend that computation; its exact thresholds are proved in Lean only for small n (for example optimal_threshold_n8_eq_5), and its polynomial certificates give weaker all-n STOP regions than those bounds."
+    note: "Derives Brownian-motion upper and lower bounds on the value function and uses them to determine the optimal decision at all integer states with n <= 489,241, conjecturing an O(n^(-1/4)) correction to alpha sqrt(n) - 1/2. That computation is a separate result covering those n; this package proves exact thresholds in Lean only for small n (for example optimal_threshold_n8_eq_5), and its polynomial certificates give weaker all-n STOP regions than those bounds."
 
 related_formalizations: []
 
