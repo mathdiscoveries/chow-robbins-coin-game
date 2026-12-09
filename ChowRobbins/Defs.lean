@@ -151,7 +151,7 @@ def isqrtNewton : ℕ → ℕ → ℕ → ℕ
         let y := (x + n / x) / 2
         if y < x then isqrtNewton n fuel y else x
 
-/-- Verified-by-guard structural floor square root: coincides with `⌊√n⌋` for all `n < 4^260`
+/-- Verified-by-guard structural floor square root: is designed to coincide with `⌊√n⌋` for `n < 4^260` (a design note, not a Lean theorem)
 while guaranteeing `1 ≤ safeFloorSqrt n` (`n ≥ 1`) and `(safeFloorSqrt n)^2 ≤ n` unconditionally. -/
 def safeFloorSqrt (n : ℕ) : ℕ :=
   let r := isqrtNewton n 40 (bitHalfGuess 260 n 1)
@@ -259,7 +259,7 @@ def certifies53Dyadic (mode : EnvelopeMode) (N : ℕ) : Bool :=
     let cHi := row9.getD 5 0 + row9.getD 6 0
     decide (8 * cHi < 5 * scale8)
 
-/-! ## 3. Catalan–Wallis Infinite `TOSS` Family, `J_r(n)` Dichotomy, & `√(2/π)` No-Go -/
+/-! ## 3. Catalan–Wallis Infinite `TOSS` Family, `J_r(n)` Dichotomy, & `√(2/π)` First-Passage Barrier -/
 
 /-- The Weierstrass sine rational map `s(w) = 2w / (1 + w^2)`. -/
 noncomputable def weierstrassSin (w : ℝ) : ℝ :=

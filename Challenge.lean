@@ -149,7 +149,7 @@ theorem nonneg_supermartingale_ost_upper
     (hsuper : ∀ m ≥ N, ∀ S : ℤ,
       (M_proc (m + 1) (S + 1) + M_proc (m + 1) (S - 1)) / 2 ≤ M_proc m S) :
     0 ≤ M_proc N (2 * (h : ℤ) - N) ∧ valAt h N ≤ min 1 (M_proc N (2 * (h : ℤ) - N)) := by sorry
-/-- Dvoretzky continuous-tangency stopping lemma: If a real-state function `ψ` majorizes the payoff (`S / m ≤ ψ m S` for every real `S` and every time `m ≥ n + 1`), is a supermartingale at every time `m ≥ n + 1` (`(ψ (m + 1) (S + 1) + ψ (m + 1) (S - 1)) / 2 ≤ ψ m S`), has strictly negative drift at `(n, s₀)`, and is tangent to `s₀ / n` at `(n, s₀)` (`ψ n s₀ ≤ s₀ / n`), then every integer state `(h, n)` with `2*h - n ≥ s₀` satisfies `contAt h n < h / n` and `valAt h n = h / n`. -/
+/-- Dvoretzky continuous-tangency stopping lemma: If a real-state function `ψ` majorizes the payoff (`S / m ≤ ψ m S` for every real `S` and every time `m ≥ n + 1`), is a supermartingale at every time `m ≥ n + 1` (`(ψ (m + 1) (S + 1) + ψ (m + 1) (S - 1)) / 2 ≤ ψ m S`), has strictly negative drift at `(n, s₀)`, and is tangent to `s₀ / n` at `(n, s₀)` (`ψ n s₀ ≤ s₀ / n`), then every integer state `(h, n)` with `1 ≤ n`, `h ≤ n` and `2*h - n ≥ s₀` satisfies `contAt h n < h / n` and `valAt h n = h / n`. -/
 theorem stop_of_real_supermartingale_tangent
     {ψ : ℕ → ℝ → ℝ} {n h : ℕ} {s₀ : ℝ}
     (hn : 1 ≤ n) (hle : h ≤ n)
@@ -175,7 +175,7 @@ noncomputable def upperDPSteps (uTerm : ℕ → ℕ → ℝ) (N : ℕ) : ℕ →
 /-- Exact real-valued backward-induction upper envelope at `(n, h)` from horizon `N` (`n ≤ N`). -/
 noncomputable def upperDP (uTerm : ℕ → ℕ → ℝ) (N n h : ℕ) : ℝ :=
   upperDPSteps uTerm N (N - n) n h
-/-- Exact real-valued backward-induction horizon monotonicity: for any non-negative discrete supermartingale `M_proc` majorizing `h / m` for `m ≥ N`, exact backward induction from `uTerm m h := min 1 (M_proc m (2 * h - m))` upper-bounds `valAt h n` and is antitone (non-increasing) as the terminal horizon increases from `N` to `N + 1`. -/
+/-- Exact real-valued backward-induction horizon monotonicity: for any non-negative discrete supermartingale `M_proc` majorizing `h / m` for `m ≥ N`, exact backward induction from `uTerm m h := min 1 (M_proc m (2 * h - m))` upper-bounds `valAt h n` and is antitone (non-increasing) as the terminal horizon increases from `N` to `N + 1`, at every state `(h, n)` with `1 ≤ n₀ ≤ n ≤ N` and `h ≤ n`. -/
 theorem upperDP_antitone_horizon
     {M_proc : ℕ → ℤ → ℝ} {n₀ N : ℕ}
     (hn₀ : 1 ≤ n₀) (hN : n₀ ≤ N)
@@ -198,7 +198,7 @@ theorem phiB_majorizes {b : ℝ} {m : ℕ} (hb : 2 ≤ b) (hm : 1 ≤ m) (S : �
     S / (m : ℝ) ≤ phiB b m S := by sorry
 theorem phiB_strict_supermartingale {b : ℝ} {m : ℕ} (hb : 2 ≤ b) (hm : 1 ≤ m) (S : ℝ) :
     (phiB b (m + 1) (S + 1) + phiB b (m + 1) (S - 1)) / 2 < phiB b m S := by sorry
-/-- Unconditional closed-form quadratic stopping dominance whenever `s = 2h - n > 0` and `s^2 ≥ 2n + 1`. -/
+/-- Unconditional closed-form quadratic stopping dominance for every state with `1 ≤ n`, `h ≤ n`, `s = 2h - n > 0` and `s^2 ≥ 2n + 1`: `contAt h n < h / n`, `valAt h n = h / n`, and `contAt h n ≤ 1/2 + √(s^2 + 1) / (2(n + 1))`. -/
 theorem closed_form_stop_quadratic {h n : ℕ}
     (hn : 1 ≤ n) (hle : h ≤ n)
     (hs_pos : 0 < 2 * (h : ℤ) - (n : ℤ))
@@ -227,7 +227,7 @@ def isqrtNewton : ℕ → ℕ → ℕ → ℕ
       else
         let y := (x + n / x) / 2
         if y < x then isqrtNewton n fuel y else x
-/-- Verified-by-guard structural floor square root: coincides with `⌊√n⌋` for all `n < 4^260` while guaranteeing `1 ≤ safeFloorSqrt n` (`n ≥ 1`) and `(safeFloorSqrt n)^2 ≤ n` unconditionally. -/
+/-- Verified-by-guard structural floor square root: is designed to coincide with `⌊√n⌋` for `n < 4^260` (a design note, not a Lean theorem) while guaranteeing `1 ≤ safeFloorSqrt n` (`n ≥ 1`) and `(safeFloorSqrt n)^2 ≤ n` unconditionally. -/
 def safeFloorSqrt (n : ℕ) : ℕ :=
   let r := isqrtNewton n 40 (bitHalfGuess 260 n 1)
   if 1 ≤ r ∧ r * r ≤ n then r else if 1 ≤ n then 1 else 0
@@ -262,7 +262,7 @@ theorem psi6_tangent_seven_eighths {m : ℕ} (hm : 1 ≤ m) :
       ((7 / 8 : ℝ) * Real.sqrt (m : ℝ)) / (m : ℝ) := by sorry
 theorem psi6_strict_supermartingale {m : ℕ} (hm : 1 ≤ m) (S : ℝ) :
     (psi6 (m + 1) (S + 1) + psi6 (m + 1) (S - 1)) / 2 < psi6 m S := by sorry
-/-- All-`n` closed-form stopping region `64 (2h - n)^2 ≥ 49 n` (`2h - n > 0`), certifying `contAt h n < h / n` and `valAt h n = h / n` for every `1 ≤ n`. -/
+/-- All-`n` closed-form stopping region `64 (2h - n)^2 ≥ 49 n` (`2h - n > 0`), certifying `contAt h n < h / n` and `valAt h n = h / n` for every `1 ≤ n` and `h ≤ n`. -/
 theorem closed_form_stop_seven_eighths {h n : ℕ}
     (hn : 1 ≤ n) (hle : h ≤ n)
     (hs_pos : 0 < 2 * (h : ℤ) - (n : ℤ))
@@ -384,7 +384,7 @@ theorem contVal_five_three_lt_five_eighths : contVal 5 3 < (5 : ℝ) / 8 := by s
 theorem chowRobbinsVal_five_three_eq_five_eighths :
     chowRobbinsVal 5 3 = (5 : ℝ) / 8 := by sorry
 
-/-! ## 3. Catalan–Wallis Infinite `TOSS` Family, `J_r(n)` Dichotomy, & `√(2/π)` No-Go -/
+/-! ## 3. Catalan–Wallis Infinite `TOSS` Family, `J_r(n)` Dichotomy, & `√(2/π)` First-Passage Barrier -/
 /-- The Weierstrass sine rational map `s(w) = 2w / (1 + w^2)`. -/
 noncomputable def weierstrassSin (w : ℝ) : ℝ :=
   2 * w / (1 + w ^ 2)
@@ -437,7 +437,7 @@ theorem first_passage_payoff_le_contAt {h n r : ℕ}
     (h : ℝ) / n +
         ((r : ℝ) / (2 * (n : ℝ))) * (1 - ((2 * (h : ℤ) - (n : ℤ) + (r : ℤ) : ℤ) : ℝ) * JInt r n) ≤
       contAt h n := by sorry
-/-- Corollary: If `(2h - n + r) J_r(n) < 1`, then continuing (`TOSS`) is strictly optimal at `(h, n)`. -/
+/-- Corollary: If `1 ≤ n`, `h ≤ n`, `1 ≤ r` and `(2h - n + r) J_r(n) < 1`, then continuing (`TOSS`) is strictly optimal at `(h, n)`. -/
 theorem strict_toss_of_first_passage {h n r : ℕ}
     (hn : 1 ≤ n) (hle : h ≤ n) (hr : 1 ≤ r)
     (htoss : ((2 * (h : ℤ) - (n : ℤ) + (r : ℤ) : ℤ) : ℝ) * JInt r n < 1) :
@@ -461,12 +461,12 @@ theorem wallisB_eight_gt_22_div_7 :
 /-- Exact reduced evaluation `B_9 = 17179869184 / 5466528925 < 22 / 7`. -/
 theorem wallisB_nine_lt_22_div_7 :
     wallisB 9 = 17179869184 / 5466528925 ∧ wallisB 9 < (22 / 7 : ℚ) := by sorry
-/-- Unconditional infinite `TOSS` family across **every `n ≥ 19`** (both odd and even) whenever `2h - n ≤ ⌊√⌊7n / 11⌋⌋ - 2`. -/
+/-- Unconditional infinite `TOSS` family across **every `n ≥ 19`** (both odd and even) whenever `h ≤ n` and `2h - n ≤ ⌊√⌊7n / 11⌋⌋ - 2`. -/
 theorem unconditional_wallis_toss_ge_19 {h n : ℕ}
     (hn : 19 ≤ n) (hle : h ≤ n)
     (hexcess : 2 * (h : ℤ) - (n : ℤ) ≤ (Nat.sqrt (7 * n / 11) : ℤ) - 2) :
     (h : ℝ) / n < contAt h n ∧ valAt h n = contAt h n := by sorry
-/-- Universal `√(2 / π)` Horizontal First-Passage Barrier No-Go Theorem. For every integer `n ≥ 1`, every integer `r ≥ 1`, and every real `s ≥ √(2 / π * n)`, `1 < (s + r) * JInt r n`. -/
+/-- Universal `√(2 / π)` horizontal first-passage barrier: for every integer `n ≥ 1`, every integer `r ≥ 1`, and every real `s ≥ √(2 / π * n)`, `1 < (s + r) * JInt r n`. Hence, with `s = 2h - n`, the hypothesis `(2h - n + r) J_r(n) < 1` of `strict_toss_of_first_passage` fails for every `r ≥ 1` once `2h - n ≥ √(2n / π)`; this limits that `TOSS` criterion only and makes no statement about the payoff of other stopping rules. -/
 theorem horizontal_barrier_no_go_sqrt_two_div_pi
     {r n : ℕ} {s : ℝ}
     (hr : 1 ≤ r) (hn : 1 ≤ n)
@@ -555,7 +555,7 @@ noncomputable def uncertainSet (hTilde : ℕ → ℝ) (C γ : ℝ) (X : ℕ) : F
 /-- Asymptotic threshold approximation `h̃(n) = n/2 + (α/2)√n - 1/4 + R(n)`. -/
 noncomputable def approxThreshold (α : ℝ) (R : ℝ → ℝ) (n : ℕ) : ℝ :=
   (n : ℝ) / 2 + (α / 2) * Real.sqrt (n : ℝ) - 1 / 4 + R (n : ℝ)
-/-- Crossing-Barrier Both-Parity Tightness: Unconditional `Θ(X^{1 - γ})` tightness on BOTH parity classes `η ∈ {0, 1}` without any Diophantine hypothesis on `α`. -/
+/-- Crossing-Barrier Both-Parity Tightness: `Θ(X^{1 - γ})` tightness (`cLo X^{1 - γ} ≤ |𝒰_η(X)| ≤ cHi X^{1 - γ}` for all `X ≥ X₀`, some `cLo, cHi > 0`) on BOTH parity classes `η ∈ {0, 1}` for `h̃ = approxThreshold α R`, whenever `α > 0`, `C > 0`, `0 < γ < 1/2`, and `R` has derivative `R'` on `[t₀, ∞)` for some `t₀ > 0` with `√t R'(t) → 0`; no Diophantine hypothesis on `α`. -/
 theorem crossing_pigeonhole_tightness_both_parities
     {α γ C : ℝ} {R R' : ℝ → ℝ}
     (hα : 0 < α) (hγ0 : 0 < γ) (hγ1 : γ < 1 / 2) (hC : 0 < C)
@@ -565,7 +565,7 @@ theorem crossing_pigeonhole_tightness_both_parities
       ∀ (η : Fin 2) (X : ℕ), X₀ ≤ X →
         cLo * (X : ℝ) ^ (1 - γ) ≤ ((uncertainSetParity (approxThreshold α R) C γ η X).card : ℝ) ∧
         ((uncertainSetParity (approxThreshold α R) C γ η X).card : ℝ) ≤ cHi * (X : ℝ) ^ (1 - γ) := by sorry
-/-- Crossing-Barrier Total Uncertain Set Tightness: Unconditional `|𝒰(X)| = Θ(X^{1 - γ})`. -/
+/-- Crossing-Barrier Total Uncertain Set Tightness: `|𝒰(X)| = Θ(X^{1 - γ})` for `h̃ = approxThreshold α R`, under the hypotheses of `crossing_pigeonhole_tightness_both_parities` (`α > 0`, `C > 0`, `0 < γ < 1/2`, `R` has derivative `R'` on `[t₀, ∞)` for some `t₀ > 0`, `√t R'(t) → 0`). -/
 theorem crossing_pigeonhole_tightness_total
     {α γ C : ℝ} {R R' : ℝ → ℝ}
     (hα : 0 < α) (hγ0 : 0 < γ) (hγ1 : γ < 1 / 2) (hC : 0 < C)
@@ -642,24 +642,24 @@ def swarMax (cnt pa pb : ℕ) : ℕ :=
   let geBits := (diff >>> swarValBits) &&& ones
   let sel := (geBits <<< swarValBits) - geBits
   (pa &&& sel) ||| (pb &&& (vmask ^^^ sel))
-/-- SWAR Soundness Theorem 1: Borrow-free bit-66 `SWAR_MAX` computes the exact slotwise maximum across ALL `cnt` packed 96-bit slots simultaneously. -/
+/-- SWAR Soundness Theorem 1: Borrow-free bit-66 `SWAR_MAX` computes the exact slotwise maximum across ALL `cnt` packed 96-bit slots simultaneously, whenever every lane satisfies `a k, b k < 2^66` (`k < cnt`). -/
 theorem swarMax_eq_pack_max {cnt : ℕ} {a b : ℕ → ℕ}
     (ha : ∀ k < cnt, a k < 2 ^ swarValBits)
     (hb : ∀ k < cnt, b k < 2 ^ swarValBits) :
     swarMax cnt (swarPack cnt a) (swarPack cnt b) = swarPack cnt (fun k => max (a k) (b k)) := by sorry
-/-- Slotwise corollary of `swarMax_eq_pack_max`: extracting slot `k` returns `max (a k) (b k)`. -/
+/-- Slotwise corollary of `swarMax_eq_pack_max`: extracting slot `k < cnt` returns `max (a k) (b k)`, whenever every lane satisfies `a j, b j < 2^66` (`j < cnt`). -/
 theorem swarMax_slot_eq {cnt k : ℕ} {a b : ℕ → ℕ}
     (hk : k < cnt)
     (ha : ∀ j < cnt, a j < 2 ^ swarValBits)
     (hb : ∀ j < cnt, b j < 2 ^ swarValBits) :
     swarSlot (swarMax cnt (swarPack cnt a) (swarPack cnt b)) k = max (a k) (b k) := by sorry
-/-- SWAR Soundness Theorem 2a: Bit-0-masked parallel floor halving computes `⌊(u k + v k) / 2⌋` across all `cnt` slots with zero inter-slot bit-0 bleed. -/
+/-- SWAR Soundness Theorem 2a: Bit-0-masked parallel floor halving computes `⌊(u k + v k) / 2⌋` across all `cnt` slots with zero inter-slot bit-0 bleed, whenever `u k, v k ≤ 2^64` (`k < cnt`). -/
 theorem swarHalveFloor_eq {cnt : ℕ} {u v : ℕ → ℕ}
     (hu : ∀ k < cnt, u k ≤ 2 ^ 64)
     (hv : ∀ k < cnt, v k ≤ 2 ^ 64) :
     (((swarPack cnt u + swarPack cnt v) &&& swarKeepMask cnt) >>> 1) =
       swarPack cnt (fun k => (u k + v k) / 2) := by sorry
-/-- SWAR Soundness Theorem 2b: Bit-0-masked parallel ceiling halving computes `⌈(u k + v k) / 2⌉ = (u k + v k + 1) / 2` across all `cnt` slots with zero bleed. -/
+/-- SWAR Soundness Theorem 2b: Bit-0-masked parallel ceiling halving computes `⌈(u k + v k) / 2⌉ = (u k + v k + 1) / 2` across all `cnt` slots with zero bleed, whenever `u k, v k ≤ 2^64` (`k < cnt`). -/
 theorem swarHalveCeil_eq {cnt : ℕ} {u v : ℕ → ℕ}
     (hu : ∀ k < cnt, u k ≤ 2 ^ 64)
     (hv : ∀ k < cnt, v k ≤ 2 ^ 64) :
@@ -750,19 +750,19 @@ theorem banded_row_update_sound
 theorem swarSlotKeepMask_eq_keepMask_on_sums {cnt : ℕ} {f : ℕ → ℕ}
     (hf : ∀ k < cnt, f k < 2 ^ swarValBits) :
     (swarPack cnt f &&& swarSlotKeepMask cnt) = (swarPack cnt f &&& swarKeepMask cnt) := by sorry
-/-- SWAR Soundness Theorem 4b: Parallel floor halving using the implemented `2^66 - 2` per-lane mask `swarSlotKeepMask` computes `⌊(u k + v k) / 2⌋` across all `cnt` slots with zero bleed. -/
+/-- SWAR Soundness Theorem 4b: Parallel floor halving using the implemented `2^66 - 2` per-lane mask `swarSlotKeepMask` computes `⌊(u k + v k) / 2⌋` across all `cnt` slots with zero bleed, whenever `u k, v k ≤ 2^64` (`k < cnt`). -/
 theorem swarHalveFloor_slotMask_eq {cnt : ℕ} {u v : ℕ → ℕ}
     (hu : ∀ k < cnt, u k ≤ 2 ^ 64)
     (hv : ∀ k < cnt, v k ≤ 2 ^ 64) :
     (((swarPack cnt u + swarPack cnt v) &&& swarSlotKeepMask cnt) >>> 1) =
       swarPack cnt (fun k => (u k + v k) / 2) := by sorry
-/-- SWAR Soundness Theorem 4c: Parallel ceiling halving using the implemented `2^66 - 2` per-lane mask `swarSlotKeepMask` computes `⌈(u k + v k) / 2⌉` across all `cnt` slots with zero bleed. -/
+/-- SWAR Soundness Theorem 4c: Parallel ceiling halving using the implemented `2^66 - 2` per-lane mask `swarSlotKeepMask` computes `⌈(u k + v k) / 2⌉` across all `cnt` slots with zero bleed, whenever `u k, v k ≤ 2^64` (`k < cnt`). -/
 theorem swarHalveCeil_slotMask_eq {cnt : ℕ} {u v : ℕ → ℕ}
     (hu : ∀ k < cnt, u k ≤ 2 ^ 64)
     (hv : ∀ k < cnt, v k ≤ 2 ^ 64) :
     (((swarPack cnt u + swarPack cnt v + swarOnes cnt) &&& swarSlotKeepMask cnt) >>> 1) =
       swarPack cnt (fun k => (u k + v k + 1) / 2) := by sorry
-/-- SWAR Soundness Theorem 4d: Shifted-self floor/ceil continuation halving with the `2^66 - 2` lane mask `swarSlotKeepMask`, simultaneous upper-lane truncation beyond `numAct`, left-edge lane prepending (`edge ≤ 2^64`), left-edge trimming, and `≤ 2^64` lane-bound preservation across banded backward DP steps. -/
+/-- SWAR Soundness Theorem 4d: Shifted-self floor/ceil continuation halving with the `2^66 - 2` lane mask `swarSlotKeepMask`, simultaneous upper-lane truncation beyond `numAct`, left-edge lane prepending (`edge ≤ 2^64`), left-edge trimming, and `≤ 2^64` lane-bound preservation across banded backward DP steps, for lanes `f k ≤ 2^64` (`k < cnt`) with `numAct + 1 ≤ cnt`. -/
 theorem swarShiftHalve_and_edgeLanes_sound {cnt numAct d edge : ℕ} {f : ℕ → ℕ}
     (hf : ∀ k < cnt, f k ≤ 2 ^ 64)
     (hnum : numAct + 1 ≤ cnt)
@@ -834,7 +834,7 @@ theorem e1_fixed_pad_33_div_10000_subset {N₀ : ℕ} (hN₀ : 95001 ≤ N₀) :
     Set.Icc (-(31 / 10 : ℝ) - 1 / Real.sqrt ((N₀ : ℝ) + 1))
       ((21 / 25 : ℝ) + 1 / Real.sqrt ((N₀ : ℝ) + 1)) ⊆
       Set.Icc (-(31 / 10 : ℝ) - (33 : ℝ) / 10000) ((17 / 20 : ℝ) + (33 : ℝ) / 10000) := by sorry
-/-- Box-certified Elton 3-term formula ceiling evaluations at the four higher-`n` small-`n` mismatch indices `n ∈ {28, 220, 296, 384}` across `[0.839923675692, 0.839923675693] × [0.214981299571, 0.214981299574]`: `Nat.ceil` and `Int.ceil` equal `17`, `117`, `156`, and `201`. -/
+/-- Box-certified Elton 3-term formula ceiling evaluations at `n ∈ {28, 220, 296, 384}` (the remaining small-`n` mismatch indices of the external `E2` threshold table; the true optimal thresholds there are not proved in Lean) across `[0.839923675692, 0.839923675693] × [0.214981299571, 0.214981299574]`: `Nat.ceil` and `Int.ceil` equal `17`, `117`, `156`, and `201`. -/
 theorem elton_three_term_ceilings_28_220_296_384
     {α c₁ : ℝ}
     (hα_lo : (839923675692 / 10 ^ 12 : ℝ) ≤ α)

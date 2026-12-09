@@ -18,7 +18,7 @@ public import Mathlib.Topology.Algebra.InfiniteSum.Ring
 import Mathlib.Tactic
 
 /-!
-# Unconditional `riemannZeta (-1 / 2)` Enclosure & All Five Small-`n` Elton Ceiling Mismatches
+# Unconditional `riemannZeta (-1 / 2)` Enclosure & All Five Small-`n` Elton Ceiling Values
 
 Retires Barrier `E3` unconditionally in pure-kernel Lean 4 (`0 sorry`, `0 native_decide`, standard
 axioms only):
@@ -33,7 +33,10 @@ axioms only):
    the unique non-negative root `α` of `sheppFn` (`shepp_root_enclosure_12d`) to certify
    `c₁ = (-2 ζ(-1 / 2)) √(α / π) ∈ [0.214980, 0.214982]` and all five small-`n` Elton 3-term
    ceiling evaluations `{6, 17, 117, 156, 201}` at `n ∈ {8, 28, 220, 296, 384}` unconditionally
-   (`elton_five_ceilings_unconditional_of_shepp_and_zeta`).
+   (`elton_five_ceilings_unconditional_of_shepp_and_zeta`). Only at `n = 8` is the true threshold
+   `h*(8) = 5` proved in Lean (`optimal_threshold_n8_eq_5`), giving the mismatch `6 ≠ 5`; the true
+   thresholds `16, 116, 155, 200` at `n ∈ {28, 220, 296, 384}` come from the external atlas `E2`
+   (`BARRIERS.md`).
 Generated and checked by AI systems.
 -/
 
@@ -651,7 +654,8 @@ Elton 3-term formula ceiling values at `n ∈ {8, 28, 220, 296, 384}` directly f
 `riemannZeta (-1 / 2 : ℂ)` and the unique non-negative root `α` of Shepp's equation `sheppFn α = 0`
 (retiring Barrier `E3`): proves `riemannZeta (-1 / 2 : ℂ)` is real with
 `-0.2078865 ≤ (riemannZeta (-1 / 2 : ℂ)).re ≤ -0.2078856`,
-`0.214980 ≤ c₁ ≤ 0.214982`, and exact ceiling evaluations `6 ≠ 5 = h*(8)`, `17`, `117`, `156`,
+`0.214980 ≤ c₁ ≤ 0.214982`, and exact ceiling evaluations `6 ≠ 5` (`5 = h*(8)` is
+`optimal_threshold_n8_eq_5`), `17`, `117`, `156`,
 and `201` at `n = 8, 28, 220, 296, 384`, with zero free `z` parameter or external analytic
 premises. -/
 theorem elton_five_ceilings_unconditional_of_shepp_and_zeta

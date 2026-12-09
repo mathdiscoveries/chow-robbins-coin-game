@@ -21,7 +21,8 @@ exact minimal horizons `27, 62, 134, 318`, and the unconditional proof `V(5, 3) 
 
 1. **Tuned Quadratic Supermartingale (`phiB`, `closed_form_stop_quadratic`):**
    - Tuned symmetric degree-2 supermartingale `Φ_b(m, S)` (`b ≥ 2`) and unconditional closed-form
-     stopping dominance `(2h - n)^2 ≥ 2n + 1 → contAt h n < h / n ∧ valAt h n = h / n`.
+     stopping dominance `(2h - n)^2 ≥ 2n + 1 → contAt h n < h / n ∧ valAt h n = h / n`
+     for `1 ≤ n`, `h ≤ n`, `2h - n > 0`.
 2. **Asymmetric Degree-2 (`psi3`) & Degree-4 SOS (`psi4`) Supermartingales:**
    - Asymmetric degree-2 supermartingale `Ψ_3(m, S)` via bivariate SOS (`D_1, D_2 > 0`).
    - Asymmetric degree-4 supermartingale `Ψ_4(m, S)` certified across all `1 ≤ m ≤ 479` via
@@ -34,7 +35,7 @@ exact minimal horizons `27, 62, 134, 318`, and the unconditional proof `V(5, 3) 
    - **Degree-6 Pólya–SOS Supermartingale:** Global case-free degree-6 supermartingale `Ψ_6^{(7/8)}`
      (`m_0 = 1`, `(m + w)^{19} D_w(1 + d, w)` positive across all `507` monomials with min coeff `1,034,289`).
    - **All-`n` Stopping Region:** Unconditional closed-form stopping region `64 (2h - n)^2 ≥ 49 n`
-     (`2h - n > 0`), cutting `93.9%` of the gap from `√2` down to Shepp's `α ≈ 0.83992`.
+     (`1 ≤ n`, `h ≤ n`, `2h - n > 0`), cutting `93.9%` of the gap from `√2` down to Shepp's `α ≈ 0.83992`.
 4. **Exact Dyadic Minimal Horizons (`318`, `134`, `62`, `27`) & Unconditional `V(5, 3) = 5 / 8`
    (`contVal_five_three_lt_five_eighths`, `chowRobbinsVal_five_three_eq_five_eighths`):**
    - Pure-kernel `decide +kernel` and monotonicity certification proving `IsLeast` minimal
@@ -98,7 +99,7 @@ lemma inv_sqrt_succ_lt {m : ℕ} (hm : 1 ≤ m) :
       _ = mr + 1 := by ring
   nlinarith
 
-/-! ## 2. Tuned Quadratic Supermartingale `Φ_b` & Closed-Form `(2h - n)^2 ≥ 2n + 1` -/
+/-! ## 2. Tuned Quadratic Supermartingale `Φ_b` & Closed-Form `(2h - n)^2 ≥ 2n + 1` (`2h - n > 0`) -/
 
 theorem phiB_pos {b : ℝ} {m : ℕ} (hb : 2 ≤ b) (hm : 1 ≤ m) (S : ℝ) :
     0 < phiB b m S := by
@@ -188,8 +189,9 @@ theorem phiB_strict_supermartingale {b : ℝ} {m : ℕ} (hb : 2 ≤ b) (hm : 1 �
     linarith
   nlinarith
 
-/-- Unconditional closed-form quadratic stopping dominance whenever `s = 2h - n > 0`
-and `s^2 ≥ 2n + 1`. -/
+/-- Unconditional closed-form quadratic stopping dominance for every state with `1 ≤ n`,
+`h ≤ n`, `s = 2h - n > 0` and `s^2 ≥ 2n + 1`: `contAt h n < h / n`, `valAt h n = h / n`, and
+`contAt h n ≤ 1/2 + √(s^2 + 1) / (2(n + 1))`. -/
 theorem closed_form_stop_quadratic {h n : ℕ}
     (hn : 1 ≤ n) (hle : h ≤ n)
     (hs_pos : 0 < 2 * (h : ℤ) - (n : ℤ))
@@ -1536,7 +1538,7 @@ theorem psi6_strict_supermartingale {m : ℕ} (hm : 1 ≤ m) (S : ℝ) :
 
 /-- Degree-6 closed-form all-`n` stopping region (`closed_form_stop_seven_eighths`):
 Unconditional all-`n` closed-form stopping region `64 (2h - n)^2 ≥ 49 n` (`2h - n > 0`),
-certifying `contAt h n < h / n` and `valAt h n = h / n` for every `1 ≤ n`. -/
+certifying `contAt h n < h / n` and `valAt h n = h / n` for every `1 ≤ n` and `h ≤ n`. -/
 theorem closed_form_stop_seven_eighths {h n : ℕ}
     (hn : 1 ≤ n) (hle : h ≤ n)
     (hs_pos : 0 < 2 * (h : ℤ) - (n : ℤ))

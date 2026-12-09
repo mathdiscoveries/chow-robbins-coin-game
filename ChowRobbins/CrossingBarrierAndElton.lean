@@ -23,7 +23,8 @@ import Mathlib.Tactic
 
 Formalizes the decaying left-tail supermartingale `U_tail`, Shepp operator identities and
 discrete-to-continuous Taylor–Lagrange drift bound, both-parity `Θ(X^{1 - γ})` crossing-pigeonhole
-tightness, unconditional `h*(8) = 5` and small-`n` Elton 3-term ceiling mismatches, and
+tightness, unconditional `h*(8) = 5` and the `n = 8` Elton 3-term ceiling mismatch (with box-certified
+ceiling values at `n ∈ {28, 220, 296, 384}`), and
 96-bit-stride SWAR arithmetic soundness (`sources/claims.md`). Generated and checked by AI systems.
 
 1. **Decaying Left-Tail Supermartingale `U_tail` (`uTail_pos`, `uTail_majorizes`, `uTail_drift_nonneg`, `uTail_drift_left_tail`):**
@@ -34,15 +35,19 @@ tightness, unconditional `h*(8) = 5` and small-`n` Elton 3-term ceiling mismatch
 2. **Exact Shepp Operator Identities & Taylor–Lagrange Drift (`sheppPolyOp_even`, `sheppPolyOp_odd`,
    `taylor_lagrange_discrete_drift`):**
    - Exact algebraic identities `sheppPolyOp (E_K) = -((2K + 1) / (2K)!!) X^{2K}` and
-     `sheppPolyOp (O_K) = -((2K + 2) / (2K + 1)!!) X^{2K + 1}` (with `E_K` non-positive).
+     `sheppPolyOp (O_K) = -((2K + 2) / (2K + 1)!!) X^{2K + 1}` (so `(sheppPolyOp (E_K)).eval z ≤ 0`
+     for all `z`, `sheppPolyOp_even_eval_nonpos`).
    - Exact discrete-to-continuous Taylor–Lagrange drift bound
      `|2 m^{3/2} Δu(m, S) - L(p)(S / √m)| ≤ (M_4 + 3 M_time + 6 M_shift) / (12 N)` for any
-     polynomial `p : Polynomial ℝ` and `m ≥ N ≥ 1`.
+     polynomial `p : Polynomial ℝ`, `m ≥ N ≥ 1`, and `z = S / √m ∈ [zMin, zMax]` with `zMin < 0 < zMax`,
+     given `M_4 ≥ |p⁗|` on `[zMin - 1/√(N + 1), zMax + 1/√(N + 1)]`, `M_time ≥ |3p + 5ζp' + ζ²p''|` and
+     `M_shift ≥ |3p'' + ζp'''|` on `[zMin, zMax]`.
 3. **Crossing-Pigeonhole Tightness (`crossing_pigeonhole_tightness_both_parities`, `crossing_pigeonhole_tightness_total`,
    `crossing_pigeonhole_elton_17_24`):**
    - Unconditional matching upper and lower bounds `|𝒰_η(X)| = Θ(X^{1 - γ})` on BOTH parities
      `η ∈ {0, 1}` (and on total `𝒰(X)`) for arbitrary `α > 0`, `0 < γ < 1/2`, `C > 0`, and any
-     `C^1` remainder `R` with `√t R'(t) → 0`, with ZERO Diophantine hypothesis on `α`.
+     remainder `R` with derivative `R'` on `[t₀, ∞)` for some `t₀ > 0` and `√t R'(t) → 0`
+     (for `h̃ = approxThreshold α R`), with ZERO Diophantine hypothesis on `α`.
    - Explicit instantiation at Elton's exponent `γ = 7 / 24` (`1 - γ = 17 / 24`).
 4. **Unconditional In-Kernel Determination of `h*(8) = 5` & Box-Certified `n = 8` Elton 3-Term Ceiling Mismatch:**
    - `optimal_threshold_n8_eq_5`: proves `contVal 5 3 < 5 / 8`, `4 / 8 < contVal 4 4`, full
@@ -1898,8 +1903,10 @@ theorem uncertainSetParity_card_upper
   dsimp only [cHi]
   nlinarith
 
-/-- Combined both-parity crossing-pigeonhole tightness: unconditional `Θ(X^{1 - γ})` tightness on BOTH
-parity classes `η ∈ {0, 1}` without any Diophantine hypothesis on `α`. -/
+/-- Combined both-parity crossing-pigeonhole tightness: `Θ(X^{1 - γ})` tightness
+(`cLo X^{1 - γ} ≤ |𝒰_η(X)| ≤ cHi X^{1 - γ}` for all `X ≥ X₀`, some `cLo, cHi > 0`) on BOTH parity
+classes `η ∈ {0, 1}` for `h̃ = approxThreshold α R`, whenever `α > 0`, `C > 0`, `0 < γ < 1/2`, and
+`R` has derivative `R'` on `[t₀, ∞)` for some `t₀ > 0` with `√t R'(t) → 0`; no Diophantine hypothesis on `α`. -/
 theorem crossing_pigeonhole_tightness_both_parities
     {α γ C : ℝ} {R R' : ℝ → ℝ}
     (hα : 0 < α) (hγ0 : 0 < γ) (hγ1 : γ < 1 / 2) (hC : 0 < C)
@@ -1914,7 +1921,10 @@ theorem crossing_pigeonhole_tightness_both_parities
   exact ⟨cLo, cHi, max X₁ X₂, hcLo, hcHi, fun η X hX =>
     ⟨hlo η X (le_trans (le_max_left _ _) hX), hhi η X (le_trans (le_max_right _ _) hX)⟩⟩
 
-/-- Total uncertain set crossing-pigeonhole tightness: unconditional `|𝒰(X)| = Θ(X^{1 - γ})`. -/
+/-- Total uncertain set crossing-pigeonhole tightness: `|𝒰(X)| = Θ(X^{1 - γ})`
+for `h̃ = approxThreshold α R`, under the hypotheses of `crossing_pigeonhole_tightness_both_parities`
+(`α > 0`, `C > 0`, `0 < γ < 1/2`, `R` has derivative `R'` on `[t₀, ∞)` for some `t₀ > 0`,
+`√t R'(t) → 0`). -/
 theorem crossing_pigeonhole_tightness_total
     {α γ C : ℝ} {R R' : ℝ → ℝ}
     (hα : 0 < α) (hγ0 : 0 < γ) (hγ1 : γ < 1 / 2) (hC : 0 < C)
@@ -2269,7 +2279,7 @@ lemma swarSlot_pack {cnt k : ℕ} {f : ℕ → ℕ}
     simp [hi, Nat.testBit_lt_two_pow hfk_lt]
 
 /-- SWAR Soundness Theorem 1: Borrow-free bit-66 `SWAR_MAX` computes
-the exact slotwise maximum across ALL `cnt` packed 96-bit slots simultaneously. -/
+the exact slotwise maximum across ALL `cnt` packed 96-bit slots simultaneously, whenever every lane satisfies `a k, b k < 2^66` (`k < cnt`). -/
 theorem swarMax_eq_pack_max {cnt : ℕ} {a b : ℕ → ℕ}
     (ha : ∀ k < cnt, a k < 2 ^ swarValBits)
     (hb : ∀ k < cnt, b k < 2 ^ swarValBits) :
@@ -2410,7 +2420,7 @@ theorem swarMax_eq_pack_max {cnt : ℕ} {a b : ℕ → ℕ}
   · rw [Nat.xor_self, Nat.and_zero, Nat.or_zero, ha_mask, max_eq_left hle]
   · rw [Nat.and_zero, Nat.zero_or, Nat.xor_zero, hb_mask, max_eq_right (le_of_not_ge hle)]
 
-/-- Slotwise corollary of `swarMax_eq_pack_max`: extracting slot `k` returns `max (a k) (b k)`. -/
+/-- Slotwise corollary of `swarMax_eq_pack_max`: extracting slot `k < cnt` returns `max (a k) (b k)`, whenever every lane satisfies `a j, b j < 2^66` (`j < cnt`). -/
 theorem swarMax_slot_eq {cnt k : ℕ} {a b : ℕ → ℕ}
     (hk : k < cnt)
     (ha : ∀ j < cnt, a j < 2 ^ swarValBits)
@@ -2455,7 +2465,7 @@ lemma and_keepMask_slot {x : ℕ} (hx : x < 2 ^ swarStride) :
         simp [hlt, hxf]
 
 /-- SWAR Soundness Theorem 2a: Bit-0-masked parallel floor halving
-computes `⌊(u k + v k) / 2⌋` across all `cnt` slots with zero inter-slot bit-0 bleed. -/
+computes `⌊(u k + v k) / 2⌋` across all `cnt` slots with zero inter-slot bit-0 bleed, whenever `u k, v k ≤ 2^64` (`k < cnt`). -/
 theorem swarHalveFloor_eq {cnt : ℕ} {u v : ℕ → ℕ}
     (hu : ∀ k < cnt, u k ≤ 2 ^ 64)
     (hv : ∀ k < cnt, v k ≤ 2 ^ 64) :
@@ -2481,7 +2491,7 @@ theorem swarHalveFloor_eq {cnt : ℕ} {u v : ℕ → ℕ}
   rw [hrew, Nat.shiftRight_eq_div_pow, pow_one, Nat.mul_div_right _ (by norm_num)]
 
 /-- SWAR Soundness Theorem 2b: Bit-0-masked parallel ceiling halving
-computes `⌈(u k + v k) / 2⌉ = (u k + v k + 1) / 2` across all `cnt` slots with zero bleed. -/
+computes `⌈(u k + v k) / 2⌉ = (u k + v k + 1) / 2` across all `cnt` slots with zero bleed, whenever `u k, v k ≤ 2^64` (`k < cnt`). -/
 theorem swarHalveCeil_eq {cnt : ℕ} {u v : ℕ → ℕ}
     (hu : ∀ k < cnt, u k ≤ 2 ^ 64)
     (hv : ∀ k < cnt, v k ≤ 2 ^ 64) :
@@ -3644,7 +3654,7 @@ theorem swarSlotKeepMask_eq_keepMask_on_sums {cnt : ℕ} {f : ℕ → ℕ}
   rw [and_slotKeepMask_slot (hf k hk), and_keepMask_slot (hf96 k hk)]
 
 /-- SWAR Soundness Theorem 4b: Parallel floor halving using the implemented `2^66 - 2` per-lane
-mask `swarSlotKeepMask` computes `⌊(u k + v k) / 2⌋` across all `cnt` slots with zero bleed. -/
+mask `swarSlotKeepMask` computes `⌊(u k + v k) / 2⌋` across all `cnt` slots with zero bleed, whenever `u k, v k ≤ 2^64` (`k < cnt`). -/
 theorem swarHalveFloor_slotMask_eq {cnt : ℕ} {u v : ℕ → ℕ}
     (hu : ∀ k < cnt, u k ≤ 2 ^ 64)
     (hv : ∀ k < cnt, v k ≤ 2 ^ 64) :
@@ -3659,7 +3669,7 @@ theorem swarHalveFloor_slotMask_eq {cnt : ℕ} {u v : ℕ → ℕ}
   exact swarHalveFloor_eq hu hv
 
 /-- SWAR Soundness Theorem 4c: Parallel ceiling halving using the implemented `2^66 - 2` per-lane
-mask `swarSlotKeepMask` computes `⌈(u k + v k) / 2⌉` across all `cnt` slots with zero bleed. -/
+mask `swarSlotKeepMask` computes `⌈(u k + v k) / 2⌉` across all `cnt` slots with zero bleed, whenever `u k, v k ≤ 2^64` (`k < cnt`). -/
 theorem swarHalveCeil_slotMask_eq {cnt : ℕ} {u v : ℕ → ℕ}
     (hu : ∀ k < cnt, u k ≤ 2 ^ 64)
     (hv : ∀ k < cnt, v k ≤ 2 ^ 64) :
@@ -3801,7 +3811,7 @@ lemma swarPack_and_slotKeepMask_trunc {cnt numAct : ℕ} {g : ℕ → ℕ}
 /-- SWAR Soundness Theorem 4d: Shifted-self floor/ceil continuation halving with the `2^66 - 2`
 lane mask `swarSlotKeepMask`, simultaneous upper-lane truncation beyond `numAct`, left-edge lane
 prepending (`edge ≤ 2^64`), left-edge trimming, and `≤ 2^64` lane-bound preservation across
-banded backward DP steps. -/
+banded backward DP steps, for lanes `f k ≤ 2^64` (`k < cnt`) with `numAct + 1 ≤ cnt`. -/
 theorem swarShiftHalve_and_edgeLanes_sound {cnt numAct d edge : ℕ} {f : ℕ → ℕ}
     (hf : ∀ k < cnt, f k ≤ 2 ^ 64)
     (hnum : numAct + 1 ≤ cnt)
@@ -4017,8 +4027,9 @@ lemma eltonThreeTerm_ceil_of_radical_box
       linarith
   exact ⟨hgt, hle, hnat_ceil, hint_ceil⟩
 
-/-- Box-certified Elton 3-term formula ceiling evaluations at the four higher-`n` small-`n` mismatch
-indices `n ∈ {28, 220, 296, 384}` across the certified `(α, c₁)` box
+/-- Box-certified Elton 3-term formula ceiling evaluations at
+`n ∈ {28, 220, 296, 384}` (the remaining small-`n` mismatch indices of the external `E2` threshold
+table; the true optimal thresholds there are not proved in Lean) across the certified `(α, c₁)` box
 `[0.839923675692, 0.839923675693] × [0.214981299571, 0.214981299574]`:
 certifies `Nat.ceil` and `Int.ceil` equal `17`, `117`, `156`, and `201`, respectively. -/
 theorem elton_three_term_ceilings_28_220_296_384

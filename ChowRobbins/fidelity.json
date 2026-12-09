@@ -2,7 +2,7 @@
   "schema_version": 2,
   "target": "ChowRobbins",
   "spec_module": "Challenge",
-  "sources_sha256": "7f3e4a9ff7492139955220a57e7e1e8b729646c04c2176481f5a16953e07ec9d",
+  "sources_sha256": "4f39530e3cd7433149365786a790eddd7b8edf62472fb160ea5ee54ab18e9b67",
   "scope": "C01–C97, all 65 packet definitions and all 179 distinct merged arithmetic and API flags; E2 is included in the coverage denominator.",
   "out_of_scope_note": "The full zero-float atlas is external computation (E2). The global closed-form exact threshold as n tends to infinity remains open and is excluded from the claim count.",
   "claims": [
@@ -238,7 +238,7 @@
     },
     {
       "claim_id": "C24",
-      "informal_statement": "C24: Algebraic sqrt(2) ceiling for every degree-2 polynomial Shepp supermartingale tangent at t_0 > 0.",
+      "informal_statement": "C24: Algebraic sqrt(2) ceiling: every quadratic P_2 with t <= P_2(t) on R, tangency P_2(t_0) = t_0 at t_0 > 0, and non-positive Shepp drift P_2''(t) - t P_2'(t) - P_2(t) <= 0 on R has 2 <= t_0^2 and sqrt(2) <= t_0.",
       "lean_theorem": "ChowRobbins.deg2_shepp_supermartingale_ge_sqrt2",
       "fidelity": "exact",
       "counts_as_lean": true,

@@ -1,6 +1,6 @@
 # `ChowRobbins`: Pure-Kernel Lean 4 Formalization of the Chow–Robbins Coin Game
 
-Pure-kernel Lean 4 (`v4.35.0` + Mathlib `v4.35.0`) formalization for `chow-robbins-coin-game` (`https://mathdiscoveries.org/results/chow-robbins-coin-game`), packaged for Palomar Comparator verification (`Challenge.lean`, `Solution.lean`, `comparator.json`, **97 compared theorems**, `97 / 98 = 99.0%` exact claim coverage, 492 library declarations + 202 `ChowRobbins.Sanity` declarations across 19 `.lean` files in `Verify.lean`).
+Pure-kernel Lean 4 (`v4.35.0` + Mathlib `v4.35.0`) formalization for `chow-robbins-coin-game` (`https://mathdiscoveries.org/results/chow-robbins-coin-game`), packaged for Palomar Comparator verification (`Challenge.lean`, `Solution.lean`, `comparator.json`, **97 compared theorems**, `97 / 98 = 99.0%` exact claim coverage, 694 `#print axioms` queries in `Verify.lean`, namely 492 declarations from 13 library modules plus 202 `ChowRobbins.Sanity` declarations; the package ships 19 `.lean` files in total).
 
 Generated and checked by AI systems. No human mathematician has yet refereed the proof.
 
@@ -20,12 +20,12 @@ Generated and checked by AI systems. No human mathematician has yet refereed the
 3. **Catalan–Wallis Infinite `TOSS` Family, `J_r(n)` Recurrence & Dichotomy, & `sqrt(2/pi)` Horizontal Barrier (`CatalanAndWallisToss.lean`, 17 compared theorems):**
    - Horizontal first-passage harmonic kernel & Riemann upper bounds: `strictMonoOn_jIntegrand`, `JInt_lt_right_riemann_sum`, `phiHit_martingale`, `phiHit_eq_one_sub_mul_JInt`, `first_passage_payoff_le_contAt`, `strict_toss_of_first_passage`, `strict_toss_of_nonpos_excess`.
    - Exact rational/irrational evaluations & 2D parity dichotomy for `J_r(n)`: `JInt_two_term_recurrence`, `JInt_one_one`, `JInt_one_odd`, `JInt_one_even`, `JInt_parity_dichotomy`.
-   - Shifted-Wallis sequence, unconditional `n >= 19` TOSS family, & horizontal no-go ceiling: `wallisB_ratio`, `wallisB_eight_gt_22_div_7`, `wallisB_nine_lt_22_div_7`, `unconditional_wallis_toss_ge_19`, `horizontal_barrier_no_go_sqrt_two_div_pi`.
+   - Shifted-Wallis sequence, unconditional `n >= 19` TOSS family, & `sqrt(2/pi)` limit `1 < (s + r) J_r(n)` of the first-passage TOSS criterion: `wallisB_ratio`, `wallisB_eight_gt_22_div_7`, `wallisB_nine_lt_22_div_7`, `unconditional_wallis_toss_ge_19`, `horizontal_barrier_no_go_sqrt_two_div_pi`.
 4. **Decaying Tail `U_tail`, Taylor–Lagrange Drift, Glued Envelopes, Crossing-Pigeonhole Barrier, Small-`n` Elton Mismatches, & SWAR Soundness (`CrossingBarrierAndElton.lean`, 27 compared theorems):**
    - Decaying left-tail supermartingale `U_tail`: `uTail_pos`, `uTail_majorizes`, `uTail_drift_nonneg`, `uTail_drift_left_tail`.
    - Shepp operator identities & discrete-to-continuous Taylor–Lagrange drift bound: `sheppPolyOp_even`, `sheppPolyOp_even_eval_nonpos`, `sheppPolyOp_odd`, `taylor_lagrange_discrete_drift`.
    - Glued terminal envelope, fixed-pad transfer (`N_0 >= 95,001`), and banded row-update soundness: `gluedUpperVal_ge_valAt`, `gluedLowerVal_le_valAt`, `e1_fixed_pad_33_div_10000_subset`, `banded_row_update_sound`.
-   - Crossing-pigeonhole tightness: `crossing_pigeonhole_tightness_both_parities` & `crossing_pigeonhole_tightness_total` (for `alpha, C > 0`, `0 < gamma < 1/2`, and differentiable remainder `R` with `sqrt(t) R'(t) -> 0`, without Diophantine hypotheses on `alpha`), and `crossing_pigeonhole_elton_17_24` (`Theta(X^(17/24))` for Elton's 3-term sequence).
+   - Crossing-pigeonhole tightness: `crossing_pigeonhole_tightness_both_parities` & `crossing_pigeonhole_tightness_total` (for `alpha, C > 0`, `0 < gamma < 1/2`, and remainder `R` differentiable on `[t0, infinity)` for some `t0 > 0` with `sqrt(t) R'(t) -> 0`, without Diophantine hypotheses on `alpha`), and `crossing_pigeonhole_elton_17_24` (`Theta(X^(17/24))` for Elton's 3-term sequence).
    - Unconditional `h*(8) = 5` (`optimal_threshold_n8_eq_5`), box-certified `n = 8` Elton 3-term ceiling mismatch (`elton_three_term_ceiling_counterexample_n8`), and box-certified Elton 3-term ceiling evaluations `{17, 117, 156, 201}` at `n in {28, 220, 296, 384}` (`elton_three_term_ceilings_28_220_296_384`).
    - SWAR 96-bit-stride arithmetic soundness, `2^66 - 2` mask equivalence, & edge-lane isolation: `swarMax_eq_pack_max`, `swarMax_slot_eq`, `swarHalveFloor_eq`, `swarHalveCeil_eq`, `swarRamp_sound`, `swarSlotKeepMask_eq_keepMask_on_sums`, `swarHalveFloor_slotMask_eq`, `swarHalveCeil_slotMask_eq`, `swarShiftHalve_and_edgeLanes_sound`.
 5. **Pure-Kernel Radical Sum, 14-Digit Dalzell `pi`, 12-Digit Shepp Root, Euler–Maclaurin Bridge, & Unconditional `zeta(-1/2)` Closure (`E3RadicalsCore.lean`, `E3Radicals.lean`, `E3ZetaUnconditional.lean`, 6 compared theorems):**
@@ -35,4 +35,4 @@ Generated and checked by AI systems. No human mathematician has yet refereed the
 
 ## Trust Boundary & Irreducible Barrier
 
-All 97 compared theorems are proved unconditionally in the Lean 4 kernel with zero `sorry`, zero `native_decide`, zero `set_option`, and standard axioms `{propext, Classical.choice, Quot.sound}` only. Only one narrowly scoped external item outside the Lean kernel (the `N = 95,001` `1 <= n <= 512` SWAR atlas loop `E2`) remains documented in `ChowRobbins/BARRIERS.md`.
+All 97 compared theorems, stated in `Challenge.lean` as intentional `sorry` placeholders, are proved unconditionally in `Solution.lean` and the `ChowRobbins` library modules, which have zero `sorry`, zero `native_decide`, zero `set_option`, and standard axioms `{propext, Classical.choice, Quot.sound}` only. Only one narrowly scoped external item outside the Lean kernel (the `N = 95,001` `1 <= n <= 512` SWAR atlas loop `E2`) remains documented in `ChowRobbins/BARRIERS.md`.

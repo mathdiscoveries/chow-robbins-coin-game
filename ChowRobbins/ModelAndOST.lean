@@ -589,7 +589,7 @@ If a real-state function `ψ` majorizes the payoff (`S / m ≤ ψ m S` for every
 every time `m ≥ n + 1`), is a supermartingale at every time `m ≥ n + 1`
 (`(ψ (m + 1) (S + 1) + ψ (m + 1) (S - 1)) / 2 ≤ ψ m S`), has strictly negative drift at
 `(n, s₀)`, and is tangent to `s₀ / n` at `(n, s₀)` (`ψ n s₀ ≤ s₀ / n`), then every integer
-state `(h, n)` with `2*h - n ≥ s₀` satisfies `contAt h n < h / n` and `valAt h n = h / n`. -/
+state `(h, n)` with `1 ≤ n`, `h ≤ n` and `2*h - n ≥ s₀` satisfies `contAt h n < h / n` and `valAt h n = h / n`. -/
 theorem stop_of_real_supermartingale_tangent
     {ψ : ℕ → ℝ → ℝ} {n h : ℕ} {s₀ : ℝ}
     (hn : 1 ≤ n) (hle : h ≤ n)
@@ -744,7 +744,7 @@ lemma valAt_le_upperDPSteps {uTerm : ℕ → ℕ → ℝ} {N : ℕ} :
 /-- Exact real-valued backward-induction horizon monotonicity: for any non-negative discrete
 supermartingale `M_proc` majorizing `h / m` for `m ≥ N`, exact backward induction from
 `uTerm m h := min 1 (M_proc m (2 * h - m))` upper-bounds `valAt h n` and is antitone
-(non-increasing) as the terminal horizon increases from `N` to `N + 1`. -/
+(non-increasing) as the terminal horizon increases from `N` to `N + 1`, at every state `(h, n)` with `1 ≤ n₀ ≤ n ≤ N` and `h ≤ n`. -/
 theorem upperDP_antitone_horizon
     {M_proc : ℕ → ℤ → ℝ} {n₀ N : ℕ}
     (hn₀ : 1 ≤ n₀) (hN : n₀ ≤ N)

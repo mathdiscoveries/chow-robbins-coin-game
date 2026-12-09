@@ -44,10 +44,11 @@ Wallis `n ≥ 19` infinite `TOSS` family, and the universal `√(2/π)` horizont
      (16m^3 + 36m^2 + 24m + 5) < 1`, crossing `wallisB 8 > 22 / 7 > wallisB 9`, and the
      unconditional all-parity infinite `TOSS` family for every `n ≥ 19` with
      `2h - n ≤ ⌊√⌊7n / 11⌋⌋ - 2`.
-4. **Universal `√(2 / π)` Horizontal Barrier No-Go (`horizontal_barrier_no_go_sqrt_two_div_pi`):**
+4. **Universal `√(2 / π)` Horizontal First-Passage Barrier (`horizontal_barrier_no_go_sqrt_two_div_pi`):**
    - Universal horizontal first-passage ceiling: for every `n ≥ 1`, `r ≥ 1`, and `s ≥ √(2n / π)`,
-     `1 < (s + r) JInt r n`, proving no constant-target horizontal stopping rule can beat `STOP`
-     at or above `√(2n / π)`.
+     `1 < (s + r) JInt r n`, so the first-passage `TOSS` criterion `(2h - n + r) J_r(n) < 1`
+     (`strict_toss_of_first_passage`) cannot certify `TOSS` at any state with `2h - n ≥ √(2n / π)`;
+     no statement about the payoff of other stopping rules is made.
 -/
 
 @[expose] public section
@@ -1066,7 +1067,7 @@ theorem first_passage_payoff_le_contAt {h n r : ℕ}
       ring
     rwa [hval_n] at hlim
 
-/-- Corollary: If `(2h - n + r) J_r(n) < 1`, then continuing (`TOSS`) is strictly optimal at `(h, n)`. -/
+/-- Corollary: If `1 ≤ n`, `h ≤ n`, `1 ≤ r` and `(2h - n + r) J_r(n) < 1`, then continuing (`TOSS`) is strictly optimal at `(h, n)`. -/
 theorem strict_toss_of_first_passage {h n r : ℕ}
     (hn : 1 ≤ n) (hle : h ≤ n) (hr : 1 ≤ r)
     (htoss : ((2 * (h : ℤ) - (n : ℤ) + (r : ℤ) : ℤ) : ℝ) * JInt r n < 1) :
@@ -1271,7 +1272,7 @@ lemma JInt_one_odd_lt_sqrt_11_div_7n {m : ℕ} (hm : 9 ≤ m) :
   linarith
 
 /-- Unconditional Catalan–Wallis infinite `TOSS` family across **every `n ≥ 19`** (both odd and
-even) whenever `2h - n ≤ ⌊√⌊7n / 11⌋⌋ - 2`. -/
+even) whenever `h ≤ n` and `2h - n ≤ ⌊√⌊7n / 11⌋⌋ - 2`. -/
 theorem unconditional_wallis_toss_ge_19 {h n : ℕ}
     (hn : 19 ≤ n) (hle : h ≤ n)
     (hexcess : 2 * (h : ℤ) - (n : ℤ) ≤ (Nat.sqrt (7 * n / 11) : ℤ) - 2) :
@@ -1370,7 +1371,7 @@ theorem unconditional_wallis_toss_ge_19 {h n : ℕ}
       change ((s + 1 : ℤ) : ℝ) * JInt 1 (2 * m + 1) < 1
       nlinarith
 
-/-! ## 5. Universal `√(2 / π)` Horizontal First-Passage Barrier No-Go -/
+/-! ## 5. Universal `√(2 / π)` Horizontal First-Passage Barrier -/
 
 /-- Pointwise subgaussian sech bound `2 e^{-t} / (1 + e^{-2t}) ≥ e^{-t^2 / 2}` for all `t ≥ 0`. -/
 lemma exp_neg_sq_div_two_le_weierstrass_exp {t : ℝ} (ht : 0 ≤ t) :
@@ -1444,9 +1445,12 @@ lemma exp_neg_sq_div_two_le_weierstrass_exp {t : ℝ} (ht : 0 ≤ t) :
     change γ t ≤ 2
     nlinarith [hc_eq, hderiv_nonpos, ht_pos]
 
-/-- Universal `√(2 / π)` Horizontal First-Passage Barrier No-Go Theorem:
-For every integer `n ≥ 1`, every integer `r ≥ 1`, and every real `s ≥ √(2 / π * n)`,
-`1 < (s + r) * JInt r n`. -/
+/-- Universal `√(2 / π)` horizontal first-passage barrier:
+for every integer `n ≥ 1`, every integer `r ≥ 1`, and every real `s ≥ √(2 / π * n)`,
+`1 < (s + r) * JInt r n`.
+Hence, with `s = 2h - n`, the hypothesis `(2h - n + r) J_r(n) < 1` of `strict_toss_of_first_passage`
+fails for every `r ≥ 1` once `2h - n ≥ √(2n / π)`; this limits that `TOSS` criterion only and makes no
+statement about the payoff of other stopping rules. -/
 theorem horizontal_barrier_no_go_sqrt_two_div_pi
     {r n : ℕ} {s : ℝ}
     (hr : 1 ≤ r) (hn : 1 ≤ n)
