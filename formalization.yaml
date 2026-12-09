@@ -73,6 +73,25 @@ sources:
     relationship: background
     author_endorsement: not-contacted
     note: "Establishes the -1/2 second-order corrected random-walk free-boundary approximation whose 12 small-n mismatches against exact stopping thresholds for 1 <= n <= 512 are recorded by the external SWAR atlas (E2 in ChowRobbins/BARRIERS.md)."
+  - title: "Explicit solutions to some problems of optimal stopping"
+    authors:
+      - "L. A. Shepp"
+    id: "doi:10.1214/aoms/1177697604"
+    type: paper
+    location: "The Annals of Mathematical Statistics 40 (1969), no. 3, 993-1010"
+    relationship: background
+    author_endorsement: n/a
+    note: "Solves the continuous-time Brownian analogue of the S_n/n problem and identifies the asymptotic stopping boundary alpha sqrt(n) with alpha = 0.83992..., the unique positive root of sheppFn; the root is enclosed to 12 digits in Lean as shepp_root_enclosure_12d and the Shepp operator identities are proved as sheppPolyOp_even and sheppPolyOp_odd. The package's polynomial supermartingale certificates give sufficient STOP regions of the form 2h - n >= c sqrt(n) valid for every n >= 1: c = 7/8 at degree 6 (64 (2h - n)^2 >= 49 n, psi6_strict_supermartingale and psi6_tangent_seven_eighths), while deg2_shepp_supermartingale_ge_sqrt2 shows that no degree-2 certificate of the stated form has tangency below sqrt(2). Both constants exceed Shepp's asymptotic constant alpha = 0.83992..., so these regions do not improve the known boundary alpha sqrt(n) - 1/2 + o(1) or the exact thresholds computed by Christensen and Fischer; they are all-n, kernel-checked certificates within the restricted polynomial family."
+  - title: "On the S_n/n problem"
+    authors:
+      - "S. Christensen"
+      - "S. Fischer"
+    id: "doi:10.1017/jpr.2021.73"
+    type: paper
+    location: "Journal of Applied Probability 59 (2022), no. 2, 571-583 (arXiv:1909.05762)"
+    relationship: background
+    author_endorsement: not-contacted
+    note: "Derives Brownian-motion upper and lower bounds on the value function and uses them to determine the optimal decision at all integer states with n <= 489,241, conjecturing an O(n^(-1/4)) correction to alpha sqrt(n) - 1/2. This package does not reproduce or extend that computation; its exact thresholds are proved in Lean only for small n (for example optimal_threshold_n8_eq_5), and its polynomial certificates give weaker all-n STOP regions than those bounds."
 
 related_formalizations: []
 

@@ -57,18 +57,18 @@
     },
     {
       "path": "ChowRobbins/receipt.json",
-      "source_sha256": "325bf0c08440106e23029883d4a29cb76d5140e30665f7e437dabb29bf60c009",
-      "source_lines": 11175,
+      "source_sha256": "4d948b9b2982014e14bf82507e058d21bcbb498e7a6ae27e6b24a8784e8133ef",
+      "source_lines": 11168,
       "reader_sha256": "97ca1cc4011aca20f43d7ab82ef4694bd9525d0a585584563636fff489b3f255",
       "reader_lines": 10827,
       "summary": "standalone reader metadata export; shipped source digests recomputed"
     },
     {
       "path": "README.md",
-      "source_sha256": "62571b260b8486441a4724ab1f7e0491596b87779456ac1d91c3a5c782323745",
-      "source_lines": 30,
-      "reader_sha256": "723daf45b7dce84fa673cc6dba5582a40e845bd16a15b4348c923c819857ded1",
-      "reader_lines": 32,
+      "source_sha256": "ed22b216e775cc50df6622da22a952594b4e3ce4b0633f1d03c3ce101181be62",
+      "source_lines": 32,
+      "reader_sha256": "209e9c3cefb3364a34ae3acc9947926cdef8144b01aba1260e105e21d890c2e6",
+      "reader_lines": 34,
       "summary": "reader checksum note added"
     },
     {
