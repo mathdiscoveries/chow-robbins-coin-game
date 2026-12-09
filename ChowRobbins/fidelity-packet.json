@@ -1944,8 +1944,8 @@
     },
     {
       "name": "ChowRobbins.chowRobbinsVal_zero_zero",
-      "statement": "ChowRobbins.chowRobbinsVal 0 0 = (1 + ChowRobbins.chowRobbinsVal 0 1) / 2",
-      "statement_sha256": "6f0361d14f6d667064b491de22a73cc3510ec0813e96301a0bd8baaf09e48a9f"
+      "statement": "ChowRobbins.contAt 0 0 = (1 + ChowRobbins.valAt 0 1) / 2 ∧ ChowRobbins.valAt 0 0 = (1 + ChowRobbins.valAt 0 1) / 2 ∧ ChowRobbins.chowRobbinsVal 0 0 = (1 + ChowRobbins.valAt 0 1) / 2",
+      "statement_sha256": "bdd4d655b98f9f096d215854014426ca3195dac4d34fd8f942173c3cca9efb3b"
     },
     {
       "cast_targets": [

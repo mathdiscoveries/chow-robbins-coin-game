@@ -29,7 +29,7 @@ public import Mathlib.Topology.Order.MonotoneConvergence
 /-!
 # Shared Specification Definitions for `ChowRobbins`
 
-Contains all 64 public definitions of the Chow–Robbins (1965) formalization in the exact
+Contains all 65 public definitions of the Chow–Robbins (1965) formalization in the exact
 declaration order and import environment of `Challenge.lean` so kernel-level Comparator
 checks match every definition and auxiliary constant bit-for-bit across `Challenge` and
 `Solution`. Generated and checked by AI systems.

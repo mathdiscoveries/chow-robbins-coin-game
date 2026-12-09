@@ -103,7 +103,8 @@ noncomputable def chowRobbinsVal (h t : ℕ) : ℝ :=
 noncomputable def contVal (h t : ℕ) : ℝ :=
   contAt h (h + t)
 theorem chowRobbinsVal_zero_zero :
-    chowRobbinsVal 0 0 = (1 + chowRobbinsVal 0 1) / 2 := by sorry
+    contAt 0 0 = (1 + valAt 0 1) / 2 ∧ valAt 0 0 = (1 + valAt 0 1) / 2 ∧
+      chowRobbinsVal 0 0 = (1 + valAt 0 1) / 2 := by sorry
 /-- Infinite-horizon Bellman Optimality Equation for the Chow–Robbins coin game. -/
 theorem valAt_bellman {h n : ℕ} (hle : h ≤ n) :
     valAt h n = max ((h : ℝ) / n) (contAt h n) := by sorry

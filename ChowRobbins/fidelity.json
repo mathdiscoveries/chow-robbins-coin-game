@@ -1,13 +1,16 @@
 {
   "schema_version": 2,
   "target": "ChowRobbins",
-  "sources_sha256": "53ca97c3143758c1b66102d2548bb0d110b3d1e02468e218f5882f324b20618e",
+  "spec_module": "Challenge",
+  "sources_sha256": "8c51a0a60e687cfff901e5e82716f3d233365bda779dfd42d1d0cdcb69741690",
+  "scope": "C01–C97, all 65 packet definitions and all 179 distinct merged arithmetic and API flags; E2 is included in the coverage denominator.",
+  "out_of_scope_note": "The full zero-float atlas is external computation (E2). The global closed-form exact threshold as n tends to infinity remains open and is excluded from the claim count.",
   "claims": [
     {
       "claim_id": "C01",
       "informal_statement": "For every horizon $k \\in \\mathbb{N}$, stopping tree $\\tau : \\mathrm{StoppingTree}\\,k$, and state $(h, n) \\in \\mathbb{N}^2$, `treePayoff τ h n` equals the uniform sample-path average $(1 / 2^k) \\sum_{\\omega : \\mathrm{Fin}\\,k \\to \\mathrm{Bool}} (\\mathrm{treeStoppedState}\\,\\tau\\,\\omega\\,h\\,n)_1 / (\\mathrm{treeStoppedState}\\,\\tau\\,\\omega\\,h\\,n)_2$ (under Lean's totalized real division convention $0 / 0 = 0$ at $n = 0$).",
-      "fidelity": "exact",
       "lean_theorem": "ChowRobbins.treePayoff_eq_uniform_avg",
+      "fidelity": "exact",
       "counts_as_lean": true,
       "is_main": false,
       "lean_statement_sha256": "6bfd465643faee80b686a9d1fa0ba17d33b9599adbe997110230e9a5a80ab721",
@@ -16,8 +19,8 @@
     {
       "claim_id": "C02",
       "informal_statement": "For every horizon $k \\in \\mathbb{N}$, stopping tree $\\tau : \\mathrm{StoppingTree}\\,k$, and $(h, n) \\in \\mathbb{N}^2$, `treePayoff τ h n ≤ valHoriz k h n`.",
-      "fidelity": "exact",
       "lean_theorem": "ChowRobbins.treePayoff_le_valHoriz",
+      "fidelity": "exact",
       "counts_as_lean": true,
       "is_main": false,
       "lean_statement_sha256": "91d2c0b8b7b365052f5667b8a10460546fa86b54f7d82a72c19b19c2d7d57c5b",
@@ -26,8 +29,8 @@
     {
       "claim_id": "C03",
       "informal_statement": "For all $k, h, n \\in \\mathbb{N}$, the canonical backward-induction tree `optTree k h n` attains `valHoriz k h n` exactly: `treePayoff (optTree k h n) h n = valHoriz k h n`.",
-      "fidelity": "exact",
       "lean_theorem": "ChowRobbins.treePayoff_optTree",
+      "fidelity": "exact",
       "counts_as_lean": true,
       "is_main": false,
       "lean_statement_sha256": "35b7723ccf06ec87da86eda87d97e437b9a29f02908d8397ed5c64ad05a55b79",
@@ -35,19 +38,19 @@
     },
     {
       "claim_id": "C04",
-      "informal_statement": "The initial game value satisfies `chowRobbinsVal 0 0 = (1 + chowRobbinsVal 0 1) / 2`.",
-      "fidelity": "exact",
+      "informal_statement": "From the start of the game, the first toss enters the state `(h, n) = (1, 1)`, of value `valAt 1 1 = 1`, or the state `(h, n) = (0, 1)`, so the continuation value is `contAt 0 0 = (1 + valAt 0 1) / 2`; by the Bellman equation at `(0, 0)` and `1 / 2 ≤ contAt 0 0`, the infinite-horizon value is `valAt 0 0 = (1 + valAt 0 1) / 2`, and the `(heads, tails)`-indexed value is `chowRobbinsVal 0 0 = (1 + valAt 0 1) / 2`.",
       "lean_theorem": "ChowRobbins.chowRobbinsVal_zero_zero",
+      "fidelity": "exact",
       "counts_as_lean": true,
       "is_main": false,
-      "lean_statement_sha256": "6f0361d14f6d667064b491de22a73cc3510ec0813e96301a0bd8baaf09e48a9f",
+      "lean_statement_sha256": "bdd4d655b98f9f096d215854014426ca3195dac4d34fd8f942173c3cca9efb3b",
       "nonvacuous_witness": ""
     },
     {
       "claim_id": "C05",
       "informal_statement": "For all $h, n \\in \\mathbb{N}$ with $h \\le n$, the infinite-horizon value satisfies the Bellman equation `valAt h n = max (h / n) (contAt h n)`.",
-      "fidelity": "exact",
       "lean_theorem": "ChowRobbins.valAt_bellman",
+      "fidelity": "exact",
       "counts_as_lean": true,
       "is_main": false,
       "lean_statement_sha256": "cb7b945c4389b33200cf18b7fe42e0d2a341a79db54a2abb41a156473373ab09",
@@ -56,8 +59,8 @@
     {
       "claim_id": "C06",
       "informal_statement": "For all $h, t \\in \\mathbb{N}$ with $1 \\le h + t$, `chowRobbinsVal h t = max (h / (h + t)) (contVal h t)`.",
-      "fidelity": "exact",
       "lean_theorem": "ChowRobbins.chowRobbinsVal_bellman",
+      "fidelity": "exact",
       "counts_as_lean": true,
       "is_main": false,
       "lean_statement_sha256": "ad9b070943be2852c89e8fceb7320df7693fa09e0554c9ccb1734cc7242802bf",
@@ -66,8 +69,8 @@
     {
       "claim_id": "C07",
       "informal_statement": "Pathwise monotonicity in heads: for all $h, t \\in \\mathbb{N}$, `chowRobbinsVal h (t + 1) ≤ chowRobbinsVal (h + 1) t`.",
-      "fidelity": "exact",
       "lean_theorem": "ChowRobbins.chowRobbinsVal_mono_heads",
+      "fidelity": "exact",
       "counts_as_lean": true,
       "is_main": false,
       "lean_statement_sha256": "2838773b53f5a1f042bf57c204e40ef0dc9b0ce5707971125d793e6a2ee36b33",
@@ -76,8 +79,8 @@
     {
       "claim_id": "C08",
       "informal_statement": "Universal lower bound on game values: for all $h, n \\in \\mathbb{N}$ with $1 \\le n$ and $h \\le n$, `1 / 2 ≤ valAt h n`.",
-      "fidelity": "exact",
       "lean_theorem": "ChowRobbins.half_le_valAt",
+      "fidelity": "exact",
       "counts_as_lean": true,
       "is_main": false,
       "lean_statement_sha256": "e5df6049153116aeaa0fa6aebe2ba09f4e22d64d32249d93029bb39863dee456",
@@ -86,8 +89,8 @@
     {
       "claim_id": "C09",
       "informal_statement": "Universal lower bound on continuation values: for all $h, n \\in \\mathbb{N}$ with $h \\le n$, `1 / 2 ≤ contAt h n`.",
-      "fidelity": "exact",
       "lean_theorem": "ChowRobbins.half_le_contAt",
+      "fidelity": "exact",
       "counts_as_lean": true,
       "is_main": false,
       "lean_statement_sha256": "52d1f8a1ca0564c4053cbbd51849236fccaf062d642af28abee5276d5f75bdef",
@@ -96,8 +99,8 @@
     {
       "claim_id": "C10",
       "informal_statement": "Non-negative supermartingale Fatou OST on adapted stopping rules: if `M_proc : ℕ → ℤ → ℝ` is non-negative for $m \\ge N$, majorizes $h / m$ on reachable states $h \\le m$ for $m \\ge N$, and is a discrete supermartingale for $m \\ge N$, then for every $K \\in \\mathbb{N}$, every adapted `σ : StoppingRule`, and all $h \\le m$ with $N \\le m$, `stoppedPayoffSum σ K h m ≤ M_proc m (2h - m)`.",
-      "fidelity": "exact",
       "lean_theorem": "ChowRobbins.nonneg_supermartingale_ost_rule",
+      "fidelity": "exact",
       "counts_as_lean": true,
       "is_main": false,
       "lean_statement_sha256": "b485cdaf43864c55c10dd0c33fb0e839f6ed34ba2bb3bf70b75681dd17d9f42b",
@@ -106,8 +109,8 @@
     {
       "claim_id": "C11",
       "informal_statement": "Canonical `valAt` non-negative supermartingale upper bound: under the same non-negative supermartingale and majorization hypotheses on $m \\ge N$, for every $h \\le N$, `0 ≤ M_proc N (2h - N)` and `valAt h N ≤ min 1 (M_proc N (2h - N))`.",
-      "fidelity": "exact",
       "lean_theorem": "ChowRobbins.nonneg_supermartingale_ost_upper",
+      "fidelity": "exact",
       "counts_as_lean": true,
       "is_main": false,
       "lean_statement_sha256": "c7f7218372636b8b43c36fe8d5736ef4712631a1eaf563a5dc6a4b0d0be5fb60",
@@ -116,8 +119,8 @@
     {
       "claim_id": "C12",
       "informal_statement": "Dvoretzky continuous-tangency stopping lemma: if $1 \\le n$, $h \\le n$, $s_0 \\le 2h - n$, and a real-state supermartingale $\\psi$ majorizes $S / m$ and has non-positive drift for all $m \\ge n + 1, S \\in \\mathbb{R}$, with tangency $\\psi(n, s_0) \\le s_0 / n$ and strict negative drift at $(n, s_0)$, then `contAt h n < h / n` and `valAt h n = h / n`.",
-      "fidelity": "exact",
       "lean_theorem": "ChowRobbins.stop_of_real_supermartingale_tangent",
+      "fidelity": "exact",
       "counts_as_lean": true,
       "is_main": false,
       "lean_statement_sha256": "624430690f1dab02695199d409d3825866c6a169e6200ea34fb456b59a2fb768",
@@ -126,8 +129,8 @@
     {
       "claim_id": "C13",
       "informal_statement": "Backward DP upper-envelope soundness: if $U(N, h) \\ge \\mathrm{valAt}\\,h\\,N$ for all $h \\le N$ and `backwardStep n (U (n + 1)) h ≤ U n h` for all $n_0 \\le n < N$ and $h \\le n$, then `valAt h n ≤ U n h` for all $n_0 \\le n \\le N$ and $h \\le n$.",
-      "fidelity": "exact",
       "lean_theorem": "ChowRobbins.backward_upper_from_horizon",
+      "fidelity": "exact",
       "counts_as_lean": true,
       "is_main": false,
       "lean_statement_sha256": "7a50151ce34a67d8ebafa3b5ce5d0d204db69de7d37a0cd043d5c0181b2ea076",
@@ -136,8 +139,8 @@
     {
       "claim_id": "C14",
       "informal_statement": "Quadratic parametric supermartingale positivity: for all real $b \\ge 2$, integer $m \\ge 1$, and $S \\in \\mathbb{R}$, `0 < phiB b m S`.",
-      "fidelity": "exact",
       "lean_theorem": "ChowRobbins.phiB_pos",
+      "fidelity": "exact",
       "counts_as_lean": true,
       "is_main": false,
       "lean_statement_sha256": "0b35ac7ea56cced2abf3aebd416dbef41e4737c6e025b69d35a3692c8c9b840c",
@@ -146,8 +149,8 @@
     {
       "claim_id": "C15",
       "informal_statement": "Quadratic parametric supermartingale majorization: for all real $b \\ge 2$, integer $m \\ge 1$, and $S \\in \\mathbb{R}$, `S / m ≤ phiB b m S`.",
-      "fidelity": "exact",
       "lean_theorem": "ChowRobbins.phiB_majorizes",
+      "fidelity": "exact",
       "counts_as_lean": true,
       "is_main": false,
       "lean_statement_sha256": "95106b3c8aca33ad69690b784ce0fae37ff6b52a6f10a062bf11bca0d2b668f1",
@@ -156,8 +159,8 @@
     {
       "claim_id": "C16",
       "informal_statement": "Quadratic parametric strict supermartingale drift: for all real $b \\ge 2$, integer $m \\ge 1$, and $S \\in \\mathbb{R}$, `(phiB b (m + 1) (S + 1) + phiB b (m + 1) (S - 1)) / 2 < phiB b m S`.",
-      "fidelity": "exact",
       "lean_theorem": "ChowRobbins.phiB_strict_supermartingale",
+      "fidelity": "exact",
       "counts_as_lean": true,
       "is_main": false,
       "lean_statement_sha256": "462eb978286c7762d065af1ccd88a0cbbe1d39b18a55fb77c09c2a71e40ba83c",
@@ -166,8 +169,8 @@
     {
       "claim_id": "C17",
       "informal_statement": "Closed-form quadratic all-$n$ stopping dominance: for all $1 \\le n$, $h \\le n$ with $s = 2h - n > 0$ and $s^2 \\ge 2n + 1$, `contAt h n ≤ 1 / 2 + √(s^2 + 1) / (2(n + 1))`, `contAt h n < h / n`, and `valAt h n = h / n`.",
-      "fidelity": "exact",
       "lean_theorem": "ChowRobbins.closed_form_stop_quadratic",
+      "fidelity": "exact",
       "counts_as_lean": true,
       "is_main": true,
       "lean_statement_sha256": "6a504e5f75076225ee51a3b11875a95690fe9c3e79d08dd81ee824a30d05636e",
@@ -176,8 +179,8 @@
     {
       "claim_id": "C18",
       "informal_statement": "Cubic-quadratic supermartingale $\\Psi_3$ positivity: for all $m \\ge 1$ and $S \\in \\mathbb{R}$, `0 < psi3 m S`.",
-      "fidelity": "exact",
       "lean_theorem": "ChowRobbins.psi3_pos",
+      "fidelity": "exact",
       "counts_as_lean": true,
       "is_main": false,
       "lean_statement_sha256": "6012d08eb8b35c89fb24e4dc7f6a4b2dd9c0278e59e82392091babef7a01702d",
@@ -186,8 +189,8 @@
     {
       "claim_id": "C19",
       "informal_statement": "Cubic-quadratic supermartingale $\\Psi_3$ majorization: for all $m \\ge 1$ and $S \\in \\mathbb{R}$, `S / m ≤ psi3 m S`.",
-      "fidelity": "exact",
       "lean_theorem": "ChowRobbins.psi3_majorizes",
+      "fidelity": "exact",
       "counts_as_lean": true,
       "is_main": false,
       "lean_statement_sha256": "583cbdb378acb8973c420e095798a9032cd27ba42ee59a6dc3ac3ed6d156e783",
@@ -196,8 +199,8 @@
     {
       "claim_id": "C20",
       "informal_statement": "Cubic-quadratic supermartingale $\\Psi_3$ strict drift: for all $m \\ge 1$ and $S \\in \\mathbb{R}$, `(psi3 (m + 1) (S + 1) + psi3 (m + 1) (S - 1)) / 2 < psi3 m S`.",
-      "fidelity": "exact",
       "lean_theorem": "ChowRobbins.psi3_strict_supermartingale",
+      "fidelity": "exact",
       "counts_as_lean": true,
       "is_main": false,
       "lean_statement_sha256": "ec2ed9996002aa89cdfd8145929b6e26298c17a2b05c0ce83ca9325d3a5fc8c1",
@@ -206,8 +209,8 @@
     {
       "claim_id": "C21",
       "informal_statement": "Quartic SOS supermartingale $\\Psi_4$ positivity: for all $m \\ge 1$ and $S \\in \\mathbb{R}$, `0 < psi4 m S`.",
-      "fidelity": "exact",
       "lean_theorem": "ChowRobbins.psi4_pos",
+      "fidelity": "exact",
       "counts_as_lean": true,
       "is_main": false,
       "lean_statement_sha256": "5025a52707f759cc68e24f2c2ac687402395100ec70997ebeea2bf6e4beea0b3",
@@ -216,8 +219,8 @@
     {
       "claim_id": "C22",
       "informal_statement": "Quartic SOS supermartingale $\\Psi_4$ majorization: for all $m \\ge 1$ and $S \\in \\mathbb{R}$, `S / m ≤ psi4 m S`.",
-      "fidelity": "exact",
       "lean_theorem": "ChowRobbins.psi4_majorizes",
+      "fidelity": "exact",
       "counts_as_lean": true,
       "is_main": false,
       "lean_statement_sha256": "ff92b998ec3328145eacacc67861a59172249e50e62b7e6bdae3cc0bc3157460",
@@ -226,8 +229,8 @@
     {
       "claim_id": "C23",
       "informal_statement": "Quartic SOS supermartingale $\\Psi_4$ strict drift: for all $m \\ge 1$ and $S \\in \\mathbb{R}$, `(psi4 (m + 1) (S + 1) + psi4 (m + 1) (S - 1)) / 2 < psi4 m S`.",
-      "fidelity": "exact",
       "lean_theorem": "ChowRobbins.psi4_strict_supermartingale",
+      "fidelity": "exact",
       "counts_as_lean": true,
       "is_main": false,
       "lean_statement_sha256": "5736c5e2b6eca004a959d830e491cfaa7f0d1525a6cf9cf6f1731156ec437df6",
@@ -236,8 +239,8 @@
     {
       "claim_id": "C24",
       "informal_statement": "C24: Algebraic sqrt(2) ceiling for every degree-2 polynomial Shepp supermartingale tangent at t_0 > 0.",
-      "fidelity": "exact",
       "lean_theorem": "ChowRobbins.deg2_shepp_supermartingale_ge_sqrt2",
+      "fidelity": "exact",
       "counts_as_lean": true,
       "is_main": true,
       "lean_statement_sha256": "ca9139fc05f110e27873156ed543b348e7778597ca89f4351eb2b5ef91c29016",
@@ -246,8 +249,8 @@
     {
       "claim_id": "C25",
       "informal_statement": "Degree-6 supermartingale $\\Psi_6^{(7/8)}$ positivity: for all $m \\ge 1$ and $S \\in \\mathbb{R}$, `0 < psi6 m S`.",
-      "fidelity": "exact",
       "lean_theorem": "ChowRobbins.psi6_pos",
+      "fidelity": "exact",
       "counts_as_lean": true,
       "is_main": false,
       "lean_statement_sha256": "f82152a8da54eae9b7a7382b59f392a723823cb6900f11b90f2fcb56c6f945b8",
@@ -256,8 +259,8 @@
     {
       "claim_id": "C26",
       "informal_statement": "Degree-6 supermartingale $\\Psi_6^{(7/8)}$ majorization: for all $m \\ge 1$ and $S \\in \\mathbb{R}$, `S / m ≤ psi6 m S`.",
-      "fidelity": "exact",
       "lean_theorem": "ChowRobbins.psi6_majorizes",
+      "fidelity": "exact",
       "counts_as_lean": true,
       "is_main": false,
       "lean_statement_sha256": "e931147d2ded5f7dc8bfa10c5ca71b87ee61bc5d51ce114b4a150a1f4db9f757",
@@ -266,8 +269,8 @@
     {
       "claim_id": "C27",
       "informal_statement": "Exact tangency of $\\Psi_6^{(7/8)}$ at $(7/8)\\sqrt{m}$: for all $m \\ge 1$, `psi6 m ((7 / 8) * √m) = ((7 / 8) * √m) / m`.",
-      "fidelity": "exact",
       "lean_theorem": "ChowRobbins.psi6_tangent_seven_eighths",
+      "fidelity": "exact",
       "counts_as_lean": true,
       "is_main": false,
       "lean_statement_sha256": "13e5c0c8bfefea782e953af7ab5e09ee7a5099790f066025d75dcef8ec6ef200",
@@ -276,18 +279,18 @@
     {
       "claim_id": "C28",
       "informal_statement": "Global strict supermartingale drift of $\\Psi_6^{(7/8)}$: for all $m \\ge 1$ and $S \\in \\mathbb{R}$, `(psi6 (m + 1) (S + 1) + psi6 (m + 1) (S - 1)) / 2 < psi6 m S`.",
-      "fidelity": "exact",
       "lean_theorem": "ChowRobbins.psi6_strict_supermartingale",
+      "fidelity": "exact",
       "counts_as_lean": true,
-      "is_main": false,
+      "is_main": true,
       "lean_statement_sha256": "a755e782a80962813beb665c0a55caf029f48735db9c7b7a7f646a4a24eb7d68",
       "nonvacuous_witness": "ChowRobbins.Sanity.psi6_strict_supermartingale_nonvacuous"
     },
     {
       "claim_id": "C29",
       "informal_statement": "Closed-form all-$n$ stopping region from $\\Psi_6^{(7/8)}$: for all $1 \\le n$, $h \\le n$ with $2h - n > 0$ and $49 n \\le 64 (2h - n)^2$, `contAt h n < h / n` and `valAt h n = h / n`.",
-      "fidelity": "exact",
       "lean_theorem": "ChowRobbins.closed_form_stop_seven_eighths",
+      "fidelity": "exact",
       "counts_as_lean": true,
       "is_main": true,
       "lean_statement_sha256": "e952832441092b53cbab4fba08cec1c5872c861b3e09ce86e073e51558f87b06",
@@ -296,8 +299,8 @@
     {
       "claim_id": "C30",
       "informal_statement": "Dyadic horizon transition failure for $B_6^{(7/8)}$ at $N = 26$: `certifies53Dyadic .B6 26 = false`.",
-      "fidelity": "exact",
       "lean_theorem": "ChowRobbins.certifies53Dyadic_B6_26",
+      "fidelity": "exact",
       "counts_as_lean": true,
       "is_main": false,
       "lean_statement_sha256": "d0d8d10c962279b2386af3d78bb11c92e869ad76ecf0e0d3b4b4fb4481798f04",
@@ -306,18 +309,18 @@
     {
       "claim_id": "C31",
       "informal_statement": "Dyadic horizon transition pass for $B_6^{(7/8)}$ at $N = 27$: `certifies53Dyadic .B6 27 = true`.",
-      "fidelity": "exact",
       "lean_theorem": "ChowRobbins.certifies53Dyadic_B6_27",
+      "fidelity": "exact",
       "counts_as_lean": true,
-      "is_main": false,
+      "is_main": true,
       "lean_statement_sha256": "0999099e30bc1f1befebeac1ca2f1a9703853587c0014a2c01aed65abe493231",
       "nonvacuous_witness": ""
     },
     {
       "claim_id": "C32",
       "informal_statement": "Dyadic horizon transition failure for $B_4$ at $N = 61$: `certifies53Dyadic .B4 61 = false`.",
-      "fidelity": "exact",
       "lean_theorem": "ChowRobbins.certifies53Dyadic_B4_61",
+      "fidelity": "exact",
       "counts_as_lean": true,
       "is_main": false,
       "lean_statement_sha256": "57c9c7b94d14aaca8354424e17b62bf662bbd56ddde48c2c430b30f4387f1d03",
@@ -326,18 +329,18 @@
     {
       "claim_id": "C33",
       "informal_statement": "Dyadic horizon transition pass for $B_4$ at $N = 62$: `certifies53Dyadic .B4 62 = true`.",
-      "fidelity": "exact",
       "lean_theorem": "ChowRobbins.certifies53Dyadic_B4_62",
+      "fidelity": "exact",
       "counts_as_lean": true,
-      "is_main": false,
+      "is_main": true,
       "lean_statement_sha256": "3106d6198b00c7df6dd97282eb5d9711bb9cbfab2729fe1e65b7160a5c2112e2",
       "nonvacuous_witness": ""
     },
     {
       "claim_id": "C34",
       "informal_statement": "Dyadic horizon transition failure for $B_3$ at $N = 133$: `certifies53Dyadic .B3 133 = false`.",
-      "fidelity": "exact",
       "lean_theorem": "ChowRobbins.certifies53Dyadic_B3_133",
+      "fidelity": "exact",
       "counts_as_lean": true,
       "is_main": false,
       "lean_statement_sha256": "ae034b7ae1f7722cd0f8d7eaaebf807b7a6fa16ec36ad7412ca5babd540935d5",
@@ -346,18 +349,18 @@
     {
       "claim_id": "C35",
       "informal_statement": "Dyadic horizon transition pass for $B_3$ at $N = 134$: `certifies53Dyadic .B3 134 = true`.",
-      "fidelity": "exact",
       "lean_theorem": "ChowRobbins.certifies53Dyadic_B3_134",
+      "fidelity": "exact",
       "counts_as_lean": true,
-      "is_main": false,
+      "is_main": true,
       "lean_statement_sha256": "019fdc29589f63252be68be3766a173aaa14c9b7b27d956965fa8c5a3d532e27",
       "nonvacuous_witness": ""
     },
     {
       "claim_id": "C36",
       "informal_statement": "Dyadic horizon transition failure for $B_2$ at $N = 317$: `certifies53Dyadic .B2 317 = false`.",
-      "fidelity": "exact",
       "lean_theorem": "ChowRobbins.certifies53Dyadic_B2_317",
+      "fidelity": "exact",
       "counts_as_lean": true,
       "is_main": false,
       "lean_statement_sha256": "d8cb219c53c142152d1278264cbb8a4c72af8c0b00639cfedb0d366bbd79722a",
@@ -366,28 +369,28 @@
     {
       "claim_id": "C37",
       "informal_statement": "Dyadic horizon transition pass for $B_2$ at $N = 318$: `certifies53Dyadic .B2 318 = true`.",
-      "fidelity": "exact",
       "lean_theorem": "ChowRobbins.certifies53Dyadic_B2_318",
+      "fidelity": "exact",
       "counts_as_lean": true,
-      "is_main": false,
+      "is_main": true,
       "lean_statement_sha256": "9a77bd31e60f9adc8a7069f061a4fecac6705490c7e36b49a6573c9171fc72a6",
       "nonvacuous_witness": ""
     },
     {
       "claim_id": "C38",
       "informal_statement": "Real-valued soundness of `certifies53Dyadic`: for any `mode : EnvelopeMode` and $N \\in \\mathbb{N}$, if `certifies53Dyadic mode N = true`, then `contVal 5 3 < 5 / 8`.",
-      "fidelity": "exact",
       "lean_theorem": "ChowRobbins.certifies53Dyadic_sound",
+      "fidelity": "exact",
       "counts_as_lean": true,
-      "is_main": false,
+      "is_main": true,
       "lean_statement_sha256": "35e9ef7bdb88043cb78e93f5d3be924e64885108bafe4faad01dad2a0cb31177",
       "nonvacuous_witness": "ChowRobbins.Sanity.certifies53Dyadic_sound_nonvacuous"
     },
     {
       "claim_id": "C39",
       "informal_statement": "Unconditional strict suboptimality of continuing at $(5, 3)$: `contVal 5 3 < 5 / 8`.",
-      "fidelity": "exact",
       "lean_theorem": "ChowRobbins.contVal_five_three_lt_five_eighths",
+      "fidelity": "exact",
       "counts_as_lean": true,
       "is_main": true,
       "lean_statement_sha256": "6f80067185a6e0bf88edc3f64855f133345a8af131b154279c75f65816e3e76c",
@@ -396,8 +399,8 @@
     {
       "claim_id": "C40",
       "informal_statement": "Unconditional proof of the benchmark value `chowRobbinsVal 5 3 = 5 / 8`.",
-      "fidelity": "exact",
       "lean_theorem": "ChowRobbins.chowRobbinsVal_five_three_eq_five_eighths",
+      "fidelity": "exact",
       "counts_as_lean": true,
       "is_main": true,
       "lean_statement_sha256": "b5dfd32c61befde8e0498de130523db8fced4670f582425d27dc2aaa2b9aafbe",
@@ -406,8 +409,8 @@
     {
       "claim_id": "C41",
       "informal_statement": "Strict monotonicity of the Weierstrass integrand: for all $r \\ge 1$ and $n \\ge 1$, `jIntegrand r n` is strictly increasing on `[0, 1]`.",
-      "fidelity": "exact",
       "lean_theorem": "ChowRobbins.strictMonoOn_jIntegrand",
+      "fidelity": "exact",
       "counts_as_lean": true,
       "is_main": false,
       "lean_statement_sha256": "8d1d49f7ef80b5eb12af4ce13b488e0f75335597dc817945437a0cdb9295b902",
@@ -416,8 +419,8 @@
     {
       "claim_id": "C42",
       "informal_statement": "Pure rational right-endpoint Riemann upper bound on $J_r(n)$: for all $r \\ge 1$, $n \\ge 1$, and grid size $G \\ge 1$, `JInt r n < (1 / G) * ∑_{k=1}^G jIntegrand r n (k / G)`.",
-      "fidelity": "exact",
       "lean_theorem": "ChowRobbins.JInt_lt_right_riemann_sum",
+      "fidelity": "exact",
       "counts_as_lean": true,
       "is_main": false,
       "lean_statement_sha256": "9969f8354804a8fe8272b3374ba3b439a776d2dda3d8a8a48a1b22b872cac474",
@@ -426,8 +429,8 @@
     {
       "claim_id": "C43",
       "informal_statement": "Exact two-term recurrence for $J_r(n)$: for all $r \\ge 1$ and $n \\ge 1$, `(n + r) * JInt r n - n * JInt (r + 1) (n + 1) = 1`.",
-      "fidelity": "exact",
       "lean_theorem": "ChowRobbins.JInt_two_term_recurrence",
+      "fidelity": "exact",
       "counts_as_lean": true,
       "is_main": false,
       "lean_statement_sha256": "b57917286b98aa03a30eb2bd4871dae41384937320ef29d3e41f7c209ef74f6a",
@@ -436,8 +439,8 @@
     {
       "claim_id": "C44",
       "informal_statement": "Base evaluation `JInt 1 1 = Real.log 2`.",
-      "fidelity": "exact",
       "lean_theorem": "ChowRobbins.JInt_one_one",
+      "fidelity": "exact",
       "counts_as_lean": true,
       "is_main": false,
       "lean_statement_sha256": "0bc78f47108e94b6736b7f39766f732656f1dbbeb7fce779492ec9a8e95b07c6",
@@ -446,18 +449,18 @@
     {
       "claim_id": "C45",
       "informal_statement": "Exact rational odd evaluation: for every integer $m \\ge 1$, `JInt 1 (2m + 1) = 4^m / (2m * C(2m, m)) - 1 / (2m)`.",
-      "fidelity": "exact",
       "lean_theorem": "ChowRobbins.JInt_one_odd",
+      "fidelity": "exact",
       "counts_as_lean": true,
-      "is_main": false,
+      "is_main": true,
       "lean_statement_sha256": "83e3b2bed4c579c55a9fa98ca8ae19b22299ad704f21fe7260ba749744de918c",
       "nonvacuous_witness": "ChowRobbins.Sanity.JInt_one_odd_nonvacuous"
     },
     {
       "claim_id": "C46",
       "informal_statement": "Exact even evaluation: for every integer $m \\ge 1$, `JInt 1 (2m) = (C(2m - 2, m - 1) / 2^(2m - 1)) * π - 1 / (2m - 1)`.",
-      "fidelity": "exact",
       "lean_theorem": "ChowRobbins.JInt_one_even",
+      "fidelity": "exact",
       "counts_as_lean": true,
       "is_main": false,
       "lean_statement_sha256": "59399e74e92710fa107c38529271029978c359d7a82934ebcbe0aacec22e052e",
@@ -466,8 +469,8 @@
     {
       "claim_id": "C47",
       "informal_statement": "Full 2D parity rationality/irrationality dichotomy for $J_r(n)$: for all integers $n > r \\ge 1$, if $n \\equiv r \\pmod 2$ then $J_r(n) \\in \\mathbb{Q}$, whereas if $n \\not\\equiv r \\pmod 2$ then $J_r(n) = a + b \\pi$ for rationals $a, b$ with $b > 0$ and `Irrational (JInt r n)`.",
-      "fidelity": "exact",
       "lean_theorem": "ChowRobbins.JInt_parity_dichotomy",
+      "fidelity": "exact",
       "counts_as_lean": true,
       "is_main": true,
       "lean_statement_sha256": "4cce31b6d484ce2153356bae40a9ff38bac827095ff9aaa932c08e18e9fc6001",
@@ -476,8 +479,8 @@
     {
       "claim_id": "C48",
       "informal_statement": "Exact harmonic (martingale) identity for the Weierstrass first-passage kernel: for all $m \\ge 1$ and $k \\ge 1$, `(phiHit (m + 1) (k - 1) + phiHit (m + 1) (k + 1)) / 2 = phiHit m k`.",
-      "fidelity": "exact",
       "lean_theorem": "ChowRobbins.phiHit_martingale",
+      "fidelity": "exact",
       "counts_as_lean": true,
       "is_main": false,
       "lean_statement_sha256": "9ac0b43da63f8729194c9b453190922ac2a0684d4ee4833796eedf736dc3439e",
@@ -486,8 +489,8 @@
     {
       "claim_id": "C49",
       "informal_statement": "Integration-by-parts identity: for all $r \\ge 1$ and $n \\ge 1$, `phiHit n r = (1 - r * JInt r n) / n`.",
-      "fidelity": "exact",
       "lean_theorem": "ChowRobbins.phiHit_eq_one_sub_mul_JInt",
+      "fidelity": "exact",
       "counts_as_lean": true,
       "is_main": false,
       "lean_statement_sha256": "054f1d684a3c199e88c982430db121ef540b74634be286d03e4e18ee25f05dcf",
@@ -496,18 +499,18 @@
     {
       "claim_id": "C50",
       "informal_statement": "Unconditional horizontal first-passage lower bound on continuation values: for all $n \\ge 1$, $0 \\le h \\le n$, and $r \\ge 1$, `h / n + (r / (2n)) * (1 - (2h - n + r) * JInt r n) ≤ contAt h n`.",
-      "fidelity": "exact",
       "lean_theorem": "ChowRobbins.first_passage_payoff_le_contAt",
+      "fidelity": "exact",
       "counts_as_lean": true,
-      "is_main": false,
+      "is_main": true,
       "lean_statement_sha256": "1a8225ad488e44bf43175180278103dbbdc852f7906c7ce92631195528b665cb",
       "nonvacuous_witness": "ChowRobbins.Sanity.first_passage_payoff_le_contAt_nonvacuous"
     },
     {
       "claim_id": "C51",
       "informal_statement": "First-passage strict `TOSS` criterion: for all $n \\ge 1$, $0 \\le h \\le n$, $r \\ge 1$, if `(2h - n + r) * JInt r n < 1`, then `h / n < contAt h n` and `valAt h n = contAt h n`.",
-      "fidelity": "exact",
       "lean_theorem": "ChowRobbins.strict_toss_of_first_passage",
+      "fidelity": "exact",
       "counts_as_lean": true,
       "is_main": false,
       "lean_statement_sha256": "96b609caa27f7075aeb4013f3064a9aab6cb116662f62cabaa5fc6ef5decddbd",
@@ -516,8 +519,8 @@
     {
       "claim_id": "C52",
       "informal_statement": "Strict `TOSS` for all tied or behind states: for all $n \\ge 1$ and $2h \\le n$, `h / n < contAt h n` and `valAt h n = contAt h n`.",
-      "fidelity": "exact",
       "lean_theorem": "ChowRobbins.strict_toss_of_nonpos_excess",
+      "fidelity": "exact",
       "counts_as_lean": true,
       "is_main": false,
       "lean_statement_sha256": "0e7905a48adecb435c403e9bc7b79ec1d5a3f1b9a8b1691705d2b6b715e02bbb",
@@ -526,8 +529,8 @@
     {
       "claim_id": "C53",
       "informal_statement": "Exact rational shifted-Wallis ratio: for every $m \\in \\mathbb{N}$, `wallisB (m + 1) / wallisB m = (16m^3 + 36m^2 + 24m + 4) / (16m^3 + 36m^2 + 24m + 5)` and `wallisB (m + 1) < wallisB m`.",
-      "fidelity": "exact",
       "lean_theorem": "ChowRobbins.wallisB_ratio",
+      "fidelity": "exact",
       "counts_as_lean": true,
       "is_main": false,
       "lean_statement_sha256": "320b3aecced3adbd197a111e7a5a6c082eef188bb6b6fbe2ed49c3354f457454",
@@ -536,8 +539,8 @@
     {
       "claim_id": "C54",
       "informal_statement": "Exact crossing `wallisB 8 = 4294967296 / 1366504425` and `22 / 7 < wallisB 8`.",
-      "fidelity": "exact",
       "lean_theorem": "ChowRobbins.wallisB_eight_gt_22_div_7",
+      "fidelity": "exact",
       "counts_as_lean": true,
       "is_main": false,
       "lean_statement_sha256": "3d0a4a03837fa19c75c1986c2b45913e5dfd7bc1ca6082082fe963d9da08fcb7",
@@ -546,8 +549,8 @@
     {
       "claim_id": "C55",
       "informal_statement": "Exact crossing `wallisB 9 = 17179869184 / 5466528925` and `wallisB 9 < 22 / 7`.",
-      "fidelity": "exact",
       "lean_theorem": "ChowRobbins.wallisB_nine_lt_22_div_7",
+      "fidelity": "exact",
       "counts_as_lean": true,
       "is_main": false,
       "lean_statement_sha256": "05ebf1d5defe730241a9d0ae57176d6d06cddc19d68d85556535ae339f667961",
@@ -556,8 +559,8 @@
     {
       "claim_id": "C56",
       "informal_statement": "Unconditional all-parity Catalan–Wallis infinite `TOSS` family: for every integer $n \\ge 19$ (both odd and even) and $h \\le n$ with `2h - n ≤ ⌊√⌊7n / 11⌋⌋ - 2`, continuing is strictly optimal: `h / n < contAt h n` and `valAt h n = contAt h n`.",
-      "fidelity": "exact",
       "lean_theorem": "ChowRobbins.unconditional_wallis_toss_ge_19",
+      "fidelity": "exact",
       "counts_as_lean": true,
       "is_main": true,
       "lean_statement_sha256": "9d821aa99da13a1c7b35cf9fed093841308a1b17702383e548cafe0a19931fdf",
@@ -566,8 +569,8 @@
     {
       "claim_id": "C57",
       "informal_statement": "Universal $\\sqrt{2 / \\pi}$ horizontal first-passage no-go ceiling: for all integers $r \\ge 1$, $n \\ge 1$, and every real $s \\ge \\sqrt{(2 / \\pi) n}$, `1 < (s + r) * JInt r n`.",
-      "fidelity": "exact",
       "lean_theorem": "ChowRobbins.horizontal_barrier_no_go_sqrt_two_div_pi",
+      "fidelity": "exact",
       "counts_as_lean": true,
       "is_main": true,
       "lean_statement_sha256": "4a242f8cec7697f2ec4a43d6704ed02104af75fe8c034ebd00288530f3969d18",
@@ -576,8 +579,8 @@
     {
       "claim_id": "C58",
       "informal_statement": "Decaying left-tail supermartingale positivity: for all $m \\ge 1$ and $S \\in \\mathbb{R}$, `0 < uTail m S`.",
-      "fidelity": "exact",
       "lean_theorem": "ChowRobbins.uTail_pos",
+      "fidelity": "exact",
       "counts_as_lean": true,
       "is_main": false,
       "lean_statement_sha256": "4b438ef2fecbbbd7e43807152181db5178951414e9dcbfdc7c60b1d6b55723a3",
@@ -586,8 +589,8 @@
     {
       "claim_id": "C59",
       "informal_statement": "Decaying left-tail supermartingale majorization: for all $m \\ge 1000$ and $S \\le \\sqrt{2m + 1}$, `S / m ≤ uTail m S`.",
-      "fidelity": "exact",
       "lean_theorem": "ChowRobbins.uTail_majorizes",
+      "fidelity": "exact",
       "counts_as_lean": true,
       "is_main": false,
       "lean_statement_sha256": "58ac28e7d31b4109d7e0ba210a25b31c88af1394070feaf4ddfc0cde42416e2f",
@@ -596,8 +599,8 @@
     {
       "claim_id": "C60",
       "informal_statement": "Strict negative discrete drift of `uTail` on $S \\ge 0$: for all $m \\ge 1$ and $S \\ge 0$, `(uTail (m + 1) (S + 1) + uTail (m + 1) (S - 1)) / 2 < uTail m S`.",
-      "fidelity": "exact",
       "lean_theorem": "ChowRobbins.uTail_drift_nonneg",
+      "fidelity": "exact",
       "counts_as_lean": true,
       "is_main": false,
       "lean_statement_sha256": "f832e4ea1949454b01d8924423513e0fd3f0423fe6fe4526701900c0797a392d",
@@ -606,8 +609,8 @@
     {
       "claim_id": "C61",
       "informal_statement": "Strict negative discrete drift of `uTail` on the left tail $S \\le -2\\sqrt{m}$: for all $m \\ge 1$ and $S \\le -2\\sqrt{m}$, `(uTail (m + 1) (S + 1) + uTail (m + 1) (S - 1)) / 2 < uTail m S`.",
-      "fidelity": "exact",
       "lean_theorem": "ChowRobbins.uTail_drift_left_tail",
+      "fidelity": "exact",
       "counts_as_lean": true,
       "is_main": false,
       "lean_statement_sha256": "c0726b0d00e8a93ec4613d109dd2d0c615f8d61c380f107280aeaa815baf6b66",
@@ -616,8 +619,8 @@
     {
       "claim_id": "C62",
       "informal_statement": "Exact Shepp operator identity on even partial sums: for all $K \\in \\mathbb{N}$, `sheppPolyOp (sheppEvenPoly K) = -C ((2K + 1) / (2K)!!) * X^(2K)`.",
-      "fidelity": "exact",
       "lean_theorem": "ChowRobbins.sheppPolyOp_even",
+      "fidelity": "exact",
       "counts_as_lean": true,
       "is_main": false,
       "lean_statement_sha256": "144425600f41f2014d5452706d8a5773f9b6425bb4431205147c850f54216483",
@@ -626,8 +629,8 @@
     {
       "claim_id": "C63",
       "informal_statement": "Non-positivity of $\\mathcal{L}(E_K)$: for all $K \\in \\mathbb{N}$ and $z \\in \\mathbb{R}$, `(sheppPolyOp (sheppEvenPoly K)).eval z ≤ 0`.",
-      "fidelity": "exact",
       "lean_theorem": "ChowRobbins.sheppPolyOp_even_eval_nonpos",
+      "fidelity": "exact",
       "counts_as_lean": true,
       "is_main": false,
       "lean_statement_sha256": "6031d7c6b19f6d8a6955e6af5000996a0ef74ca4f0248a7be47f08be6397ed02",
@@ -636,8 +639,8 @@
     {
       "claim_id": "C64",
       "informal_statement": "Exact Shepp operator identity on odd partial sums: for all $K \\in \\mathbb{N}$, `sheppPolyOp (sheppOddPoly K) = -C ((2K + 2) / (2K + 1)!!) * X^(2K + 1)`.",
-      "fidelity": "exact",
       "lean_theorem": "ChowRobbins.sheppPolyOp_odd",
+      "fidelity": "exact",
       "counts_as_lean": true,
       "is_main": false,
       "lean_statement_sha256": "23abcb8b49df52f43e11f44e7a2109c5e844361d43901107db57d1f8db73aa43",
@@ -646,18 +649,18 @@
     {
       "claim_id": "C65",
       "informal_statement": "Exact discrete-to-continuous Taylor–Lagrange drift bound: for every polynomial $p : \\mathrm{Polynomial}\\,\\mathbb{R}$, integers $1 \\le N \\le m$, reals $z_{\\min} < 0 < z_{\\max}$ with $S / \\sqrt{m} \\in [z_{\\min}, z_{\\max}]$, and uniform derivative bounds $M_4$ on $[z_{\\min} - (N + 1)^{-1/2}, z_{\\max} + (N + 1)^{-1/2}]$ and $M_{\\mathrm{time}}, M_{\\mathrm{shift}}$ on $[z_{\\min}, z_{\\max}]$, `|2 m √m * polyDiscreteDrift p m S - (sheppPolyOp p).eval (S / √m)| ≤ (M_4 + 3 M_time + 6 M_shift) / (12 N)`.",
-      "fidelity": "exact",
       "lean_theorem": "ChowRobbins.taylor_lagrange_discrete_drift",
+      "fidelity": "exact",
       "counts_as_lean": true,
-      "is_main": false,
+      "is_main": true,
       "lean_statement_sha256": "5bdc2ab263f53b0814e58a8a011912818fd6586e50af9ba73ebf16cd5795b891",
       "nonvacuous_witness": "ChowRobbins.Sanity.taylor_lagrange_discrete_drift_nonvacuous"
     },
     {
       "claim_id": "C66",
       "informal_statement": "Crossing-barrier both-parity tightness: for arbitrary $\\alpha > 0$, $0 < \\gamma < 1/2$, $C > 0$, and differentiable remainder $R$ on $[t_0, \\infty)$ ($t_0 > 0$) with $\\sqrt{t} R'(t) \\to 0$ (no Diophantine hypothesis on $\\alpha$), there exist $c_{\\mathrm{lo}}, c_{\\mathrm{hi}} > 0$ and $X_0 \\in \\mathbb{N}$ such that for both parities $\\eta \\in \\mathrm{Fin}\\,2$ and all $X \\ge X_0$, `cLo * X^(1 - γ) ≤ |uncertainSetParity (approxThreshold α R) C γ η X| ≤ cHi * X^(1 - γ)`.",
-      "fidelity": "exact",
       "lean_theorem": "ChowRobbins.crossing_pigeonhole_tightness_both_parities",
+      "fidelity": "exact",
       "counts_as_lean": true,
       "is_main": true,
       "lean_statement_sha256": "a602d9ab4ba8480f5a0d971ee13b60d90304b7c6994c4bfb641b7d2989a9ac99",
@@ -666,8 +669,8 @@
     {
       "claim_id": "C67",
       "informal_statement": "Crossing-barrier total uncertain set tightness: under the same hypotheses, there exist $c_{\\mathrm{lo}}, c_{\\mathrm{hi}} > 0$ and $X_0 \\in \\mathbb{N}$ such that for all $X \\ge X_0$, `cLo * X^(1 - γ) ≤ |uncertainSet (approxThreshold α R) C γ X| ≤ cHi * X^(1 - γ)`.",
-      "fidelity": "exact",
       "lean_theorem": "ChowRobbins.crossing_pigeonhole_tightness_total",
+      "fidelity": "exact",
       "counts_as_lean": true,
       "is_main": true,
       "lean_statement_sha256": "0667b59b4f3ae3eff8b221b8e62680dc8ecf13387c4c5cdc3e062004ed4ba868",
@@ -676,8 +679,8 @@
     {
       "claim_id": "C68",
       "informal_statement": "Crossing-barrier corollary (Elton $\\gamma = 7/24$ instantiation): for all $\\alpha > 0$, $c_1 \\in \\mathbb{R}$, and $C > 0$, both parity classes `uncertainSetParity (eltonThreeTerm α c₁) C (7/24) η X` and the total set `uncertainSet (eltonThreeTerm α c₁) C (7/24) X` satisfy matching $\\Theta(X^{17/24})$ bounds with no Diophantine hypothesis on $\\alpha$.",
-      "fidelity": "exact",
       "lean_theorem": "ChowRobbins.crossing_pigeonhole_elton_17_24",
+      "fidelity": "exact",
       "counts_as_lean": true,
       "is_main": true,
       "lean_statement_sha256": "4bfc8beed6d487ba1118be2b19310691eefd3ac21147ebbe565b14c2b4562c51",
@@ -686,8 +689,8 @@
     {
       "claim_id": "C69",
       "informal_statement": "Unconditional exact stopping threshold $h^*(8) = 5$: `contVal 5 3 < 5 / 8`, `4 / 8 < contVal 4 4`, `h / 8 < contAt h 8` for all $h \\le 4$, `contAt h 8 < h / 8` for all $5 \\le h \\le 8$, and `IsLeast {h ≤ 8 | contAt h 8 ≤ h / 8} 5`.",
-      "fidelity": "exact",
       "lean_theorem": "ChowRobbins.optimal_threshold_n8_eq_5",
+      "fidelity": "exact",
       "counts_as_lean": true,
       "is_main": true,
       "lean_statement_sha256": "1df2009df2d9a830d3b93d84440a0c0393b07b18ac3c2691879e601b8c49c67c",
@@ -696,8 +699,8 @@
     {
       "claim_id": "C70",
       "informal_statement": "Box-certified small-$n$ mismatch of Elton's 3-term ceiling formula at $n = 8$: for every $(\\alpha, c_1) \\in [839923675692 / 10^{12}, 839923675693 / 10^{12}] \\times [214981299571 / 10^{12}, 214981299574 / 10^{12}]$, `5 < eltonThreeTerm α c₁ 8 ≤ 6`, `Nat.ceil (eltonThreeTerm α c₁ 8) = 6`, `Int.ceil (eltonThreeTerm α c₁ 8) = 6`, and `Nat.ceil (eltonThreeTerm α c₁ 8) ≠ 5`.",
-      "fidelity": "exact",
       "lean_theorem": "ChowRobbins.elton_three_term_ceiling_counterexample_n8",
+      "fidelity": "exact",
       "counts_as_lean": true,
       "is_main": true,
       "lean_statement_sha256": "9633680c16bd40535a1ba5275fb083c9c9137af13ca472f42de89cb657786419",
@@ -706,18 +709,18 @@
     {
       "claim_id": "C71",
       "informal_statement": "SWAR soundness 1 (packed): for any `cnt : ℕ` and slot sequences `a, b : ℕ → ℕ` with $a_k, b_k < 2^{66}$ for all $k < \\mathrm{cnt}$, `swarMax cnt (swarPack cnt a) (swarPack cnt b) = swarPack cnt (fun k => max (a k) (b k))`.",
-      "fidelity": "exact",
       "lean_theorem": "ChowRobbins.swarMax_eq_pack_max",
+      "fidelity": "exact",
       "counts_as_lean": true,
-      "is_main": false,
+      "is_main": true,
       "lean_statement_sha256": "c1eadf1543a2ac66a1a7f0c80bd7388195899acfd377065987dcd821007d8731",
       "nonvacuous_witness": "ChowRobbins.Sanity.swarMax_eq_pack_max_nonvacuous"
     },
     {
       "claim_id": "C72",
       "informal_statement": "SWAR soundness 1 (slotwise): under the same bounds, for every $k < \\mathrm{cnt}$, `swarSlot (swarMax cnt (swarPack cnt a) (swarPack cnt b)) k = max (a k) (b k)`.",
-      "fidelity": "exact",
       "lean_theorem": "ChowRobbins.swarMax_slot_eq",
+      "fidelity": "exact",
       "counts_as_lean": true,
       "is_main": false,
       "lean_statement_sha256": "161fe69aafb08b8260ae9d2f895d4c384798e87e5ce07ccf7e5674c6dca796bf",
@@ -726,38 +729,38 @@
     {
       "claim_id": "C73",
       "informal_statement": "SWAR soundness 2a: for any `cnt : ℕ` and $u_k, v_k \\le 2^{64}$ ($k < \\mathrm{cnt}$), `(((swarPack cnt u + swarPack cnt v) &&& swarKeepMask cnt) >>> 1) = swarPack cnt (fun k => (u k + v k) / 2)`.",
-      "fidelity": "exact",
       "lean_theorem": "ChowRobbins.swarHalveFloor_eq",
+      "fidelity": "exact",
       "counts_as_lean": true,
-      "is_main": false,
+      "is_main": true,
       "lean_statement_sha256": "d424d699145ce8178dc8fa5c188f3a3a3fda07d68822ac7fc7311c2f5f1a6c06",
       "nonvacuous_witness": "ChowRobbins.Sanity.swarHalveFloor_eq_nonvacuous"
     },
     {
       "claim_id": "C74",
       "informal_statement": "SWAR soundness 2b: for any `cnt : ℕ` and $u_k, v_k \\le 2^{64}$ ($k < \\mathrm{cnt}$), `(((swarPack cnt u + swarPack cnt v + swarOnes cnt) &&& swarKeepMask cnt) >>> 1) = swarPack cnt (fun k => (u k + v k + 1) / 2)`.",
-      "fidelity": "exact",
       "lean_theorem": "ChowRobbins.swarHalveCeil_eq",
+      "fidelity": "exact",
       "counts_as_lean": true,
-      "is_main": false,
+      "is_main": true,
       "lean_statement_sha256": "cf706783c3ca5b8d99a38f58d4ef6a15d6fcffdad319cb7a4472c49cd9ad5078",
       "nonvacuous_witness": "ChowRobbins.Sanity.swarHalveCeil_eq_nonvacuous"
     },
     {
       "claim_id": "C75",
       "informal_statement": "SWAR soundness 3: for every $n \\ge 1$ and $h_0, k \\in \\mathbb{N}$, the 80-bit sub-precision linear payoff ramp satisfies `natCeilDiv (2^64 * (h₀ + k)) n ≤ (natCeilDiv (2^80 * h₀) n + (2^16 - 1) + k * natCeilDiv (2^80) n) / 2^16` and `((2^80 * h₀) / n + k * (2^80 / n)) / 2^16 ≤ (2^64 * (h₀ + k)) / n`.",
-      "fidelity": "exact",
       "lean_theorem": "ChowRobbins.swarRamp_sound",
+      "fidelity": "exact",
       "counts_as_lean": true,
-      "is_main": false,
+      "is_main": true,
       "lean_statement_sha256": "2d6f8413058587fa398cd46bbc84cb6d5d375b3f1cdecd720acc54f2f30282dc",
       "nonvacuous_witness": "ChowRobbins.Sanity.swarRamp_sound_nonvacuous"
     },
     {
       "claim_id": "C76",
       "informal_statement": "Exact real-valued backward-induction horizon monotonicity: for any non-negative discrete supermartingale `M_proc` majorizing $h / m$ for $m \\ge N$ and `uTerm m h := min 1 (M_proc m (2h - m))`, for all $1 \\le n_0 \\le n \\le N$ and $h \\le n$, `valAt h n ≤ upperDP uTerm N n h` and `upperDP uTerm (N + 1) n h ≤ upperDP uTerm N n h`.",
-      "fidelity": "exact",
       "lean_theorem": "ChowRobbins.upperDP_antitone_horizon",
+      "fidelity": "exact",
       "counts_as_lean": true,
       "is_main": false,
       "lean_statement_sha256": "6555d37c1a9e176bbd7c481afe66896981fcb21f5d5fe82dd4d2f916fba8baf4",
@@ -766,8 +769,8 @@
     {
       "claim_id": "C77",
       "informal_statement": "Conditional one-step dyadic horizon propagation: for any `mode` and $N \\ge 9$, if `terminalCand mode (N + 1) h + terminalCand mode (N + 1) (h + 1) ≤ 2 * terminalCand mode N h` for all $h \\le N$, then `certifies53Dyadic mode N = true` implies `certifies53Dyadic mode (N + 1) = true`.",
-      "fidelity": "exact",
       "lean_theorem": "ChowRobbins.certifies53Dyadic_step_mono",
+      "fidelity": "exact",
       "counts_as_lean": true,
       "is_main": false,
       "lean_statement_sha256": "631358eaef989db3dcfe5d8d94185b49c5b066d969fb6e22d1388cb03e20ccd6",
@@ -776,48 +779,48 @@
     {
       "claim_id": "C78",
       "informal_statement": "Exact least certifying dyadic horizon for $B_6^{(7/8)}$: `IsLeast {N : ℕ | certifies53Dyadic .B6 N = true} 27`.",
-      "fidelity": "exact",
       "lean_theorem": "ChowRobbins.certifies53Dyadic_B6_isLeast",
+      "fidelity": "exact",
       "counts_as_lean": true,
-      "is_main": false,
+      "is_main": true,
       "lean_statement_sha256": "45d61492a9ef577e2cd76c7f5aafd3af3db3424e1e2450f61d6878e71cbe4fb1",
       "nonvacuous_witness": ""
     },
     {
       "claim_id": "C79",
       "informal_statement": "Exact least certifying dyadic horizon for $B_4$: `IsLeast {N : ℕ | certifies53Dyadic .B4 N = true} 62`.",
-      "fidelity": "exact",
       "lean_theorem": "ChowRobbins.certifies53Dyadic_B4_isLeast",
+      "fidelity": "exact",
       "counts_as_lean": true,
-      "is_main": false,
+      "is_main": true,
       "lean_statement_sha256": "ee90e0eebe8b80d2835e3c9a3d4144756b7f5767934a0cffec2c90176be5a6ab",
       "nonvacuous_witness": ""
     },
     {
       "claim_id": "C80",
       "informal_statement": "Exact least certifying dyadic horizon for $B_3$: `IsLeast {N : ℕ | certifies53Dyadic .B3 N = true} 134`.",
-      "fidelity": "exact",
       "lean_theorem": "ChowRobbins.certifies53Dyadic_B3_isLeast",
+      "fidelity": "exact",
       "counts_as_lean": true,
-      "is_main": false,
+      "is_main": true,
       "lean_statement_sha256": "0f6585fa7650e5c7f88690f76e34f1d578d6f4f7f2db24789d6dd28242ac3f60",
       "nonvacuous_witness": ""
     },
     {
       "claim_id": "C81",
       "informal_statement": "Exact least certifying dyadic horizon for $B_2$: `IsLeast {N : ℕ | certifies53Dyadic .B2 N = true} 318`.",
-      "fidelity": "exact",
       "lean_theorem": "ChowRobbins.certifies53Dyadic_B2_isLeast",
+      "fidelity": "exact",
       "counts_as_lean": true,
-      "is_main": false,
+      "is_main": true,
       "lean_statement_sha256": "5b85fa5fbded195af9a4220f599a57c96a84e5159c42a66de54c8f4a6c52fff1",
       "nonvacuous_witness": ""
     },
     {
       "claim_id": "C82",
       "informal_statement": "Pure-kernel $10^{35}$-scale enclosure of $\\sum_{k=1}^{2500} \\sqrt{k}$ certified from 50 blocks of 50 exact integer square-root witnesses: `8335812628044168764543403824882465849525 / 10^35 ≤ ∑ k ∈ Icc 1 2500, √k ≤ 8335812628044168764543403824882465851975 / 10^35`.",
-      "fidelity": "exact",
       "lean_theorem": "ChowRobbins.sum_sqrt_Icc_2500_bounds",
+      "fidelity": "exact",
       "counts_as_lean": true,
       "is_main": false,
       "lean_statement_sha256": "c12938e0d5e739f57b0830cf8ae939cf73e2bc25a0d5af38dc4dd89169aa8ee2",
@@ -826,8 +829,8 @@
     {
       "claim_id": "C83",
       "informal_statement": "Pure-kernel 14-digit enclosure `314159265358979 / 10^14 ≤ Real.pi ≤ 314159265358980 / 10^14` via Dalzell's degree-40 rational integral $0 \\le \\int_0^1 x^{20}(1 - x)^{20}/(1 + x^2)\\,dx \\le 2^{-40}$.",
-      "fidelity": "exact",
       "lean_theorem": "ChowRobbins.pi_enclosure_14d",
+      "fidelity": "exact",
       "counts_as_lean": true,
       "is_main": false,
       "lean_statement_sha256": "86f616cae93dec587e1c918262711d8b16b20d8312d2aeabcadf45f1dcf58c5c",
@@ -836,8 +839,8 @@
     {
       "claim_id": "C84",
       "informal_statement": "Conditional Euler–Maclaurin arithmetic bridge: for any real numbers $z$ and $\\alpha$ satisfying the Euler–Maclaurin remainder bound $|z - (\\sum_{k=1}^{2500} \\sqrt{k} - (2 \\cdot 50^3 / 3 + 25 + 1/1200 - 1/(1920 \\cdot 50^5)))| \\le 1/(9216 \\cdot 50^9)$ and $\\alpha \\in [839923675692/10^{12}, 839923675693/10^{12}]$, with $c_1 := (-2z)\\sqrt{\\alpha/\\pi}$, derives $z \\in [-207886224977355/10^{15}, -207886224977354/10^{15}]$, $c_1 \\in [214981299571/10^{12}, 214981299572/10^{12}]$, and `Nat.ceil (eltonThreeTerm α c₁ 8) = 6` (combining `sum_sqrt_Icc_2500_bounds` and `pi_enclosure_14d`).",
-      "fidelity": "exact",
       "lean_theorem": "ChowRobbins.e3_zeta_and_c1_enclosure_of_euler_maclaurin",
+      "fidelity": "exact",
       "counts_as_lean": true,
       "is_main": false,
       "lean_statement_sha256": "9a5068a1b9dcfeabb73d0714e652545a0bdfdef8d638009b77133afbf0bb2416",
@@ -846,38 +849,38 @@
     {
       "claim_id": "C85",
       "informal_statement": "Glued upper terminal envelope soundness: given atomic interval bounds for a polynomial `pSup` at horizon $N_0 \\ge 10{,}000$ (uniform derivative bounds $M_4, M_{\\mathrm{time}}, M_{\\mathrm{shift}}$, operator drift `(sheppPolyOp pSup).eval z + (M_4 + 3 M_time + 6 M_shift)/(12 N_0) ≤ 0` on $[-3.3, 1.5]$, majorization $z \\le p_{\\sup}(z)$ on $[-3.3, 1.5]$, left-tail crossing $u_{\\mathrm{tail}}(z) \\le p_{\\sup}(z)$ on $[-3.3, -3.1]$, and interior dominance $p_{\\sup}(z) \\le u_{\\mathrm{tail}}(z)$ on $[-2, 0]$), `valAt h m ≤ gluedUpperVal pSup m h` holds for all $m \\ge N_0$ and $h \\le m$.",
-      "fidelity": "exact",
       "lean_theorem": "ChowRobbins.gluedUpperVal_ge_valAt",
+      "fidelity": "exact",
       "counts_as_lean": true,
-      "is_main": false,
+      "is_main": true,
       "lean_statement_sha256": "8ea909afa09a07abdcfbe6bda7b09c4528700e63722dc455df81a732d1ff488b",
       "nonvacuous_witness": "ChowRobbins.Sanity.gluedUpperVal_ge_valAt_nonvacuous"
     },
     {
       "claim_id": "C86",
       "informal_statement": "Glued lower terminal envelope soundness: given atomic interval bounds for a polynomial `pSub` at horizon $N_0 \\ge 10{,}000$ (uniform derivative bounds $M_4, M_{\\mathrm{time}}, M_{\\mathrm{shift}}$, subharmonicity `0 ≤ (sheppPolyOp pSub).eval z - (M_4 + 3 M_time + 6 M_shift)/(12 N_0)` on $[-3.1, 0.84]$, left dead-zone non-positivity `pSub.eval z ≤ 0` on $[-3.2, -3.0]$, and right overshoot dominance $p_{\\mathrm{sub}}(z) \\le z$ on $[0.84, 0.85]$), `gluedLowerVal pSub m h ≤ valAt h m` holds for all $m \\ge N_0$ and $h \\le m$.",
-      "fidelity": "exact",
       "lean_theorem": "ChowRobbins.gluedLowerVal_le_valAt",
+      "fidelity": "exact",
       "counts_as_lean": true,
-      "is_main": false,
+      "is_main": true,
       "lean_statement_sha256": "bed861eb75935f6d5b3f731a68b0df75051cf3f3f658f0c6d7e08e891de86ec6",
       "nonvacuous_witness": "ChowRobbins.Sanity.gluedLowerVal_le_valAt_nonvacuous"
     },
     {
       "claim_id": "C87",
       "informal_statement": "Banded backward DP row-update soundness: for $1 \\le n$, `hLoPrev ≤ hLim + 1`, and `hLim ≤ n`, carrying valid upper/lower bounds on `[hLoPrev, hLim + 1]` at toss $n + 1$ across left-edge lane insertion (leftmost upper entry `uHiPrev hLoPrev` / lower floor $1/2$) or trimming preserves valid continuation and Bellman-updated envelopes across `[hLo, hLim]` at toss $n$, while states with $2h - n > 0$ and $(2h - n)^2 \\ge 2n + 1$ satisfy `valAt h n = h / n`.",
-      "fidelity": "exact",
       "lean_theorem": "ChowRobbins.banded_row_update_sound",
+      "fidelity": "exact",
       "counts_as_lean": true,
-      "is_main": false,
+      "is_main": true,
       "lean_statement_sha256": "6fc28b51484672a8c48cdc622586b6584057005cb7e249ac0ca58bbda97e21fa",
       "nonvacuous_witness": "ChowRobbins.Sanity.banded_row_update_sound_nonvacuous"
     },
     {
       "claim_id": "C88",
       "informal_statement": "SWAR soundness 4a: the implemented $2^{66}-2$ per-lane mask `swarSlotKeepMask cnt` agrees identically with `swarKeepMask cnt` ($2^{96}-2$ per lane) on every packed vector with slots $< 2^{66}$.",
-      "fidelity": "exact",
       "lean_theorem": "ChowRobbins.swarSlotKeepMask_eq_keepMask_on_sums",
+      "fidelity": "exact",
       "counts_as_lean": true,
       "is_main": false,
       "lean_statement_sha256": "cb668c574aebc2990e8608c4747fcb8ab4f84bbd5f38c4b7d95e6c0e0f86c476",
@@ -886,8 +889,8 @@
     {
       "claim_id": "C89",
       "informal_statement": "SWAR soundness 4b: for any `cnt : ℕ` and $u_k, v_k \\le 2^{64}$ ($k < \\mathrm{cnt}$), parallel floor halving with `swarSlotKeepMask cnt` computes `⌊(u k + v k) / 2⌋` across all `cnt` slots with zero bleed.",
-      "fidelity": "exact",
       "lean_theorem": "ChowRobbins.swarHalveFloor_slotMask_eq",
+      "fidelity": "exact",
       "counts_as_lean": true,
       "is_main": false,
       "lean_statement_sha256": "f3e6b93a5d535c9c095019cbfab141063586ee63e6dad9b59a0aaae701a83fe2",
@@ -896,8 +899,8 @@
     {
       "claim_id": "C90",
       "informal_statement": "SWAR soundness 4c: for any `cnt : ℕ` and $u_k, v_k \\le 2^{64}$ ($k < \\mathrm{cnt}$), parallel ceiling halving with `swarSlotKeepMask cnt` computes `⌈(u k + v k) / 2⌉` across all `cnt` slots with zero bleed.",
-      "fidelity": "exact",
       "lean_theorem": "ChowRobbins.swarHalveCeil_slotMask_eq",
+      "fidelity": "exact",
       "counts_as_lean": true,
       "is_main": false,
       "lean_statement_sha256": "a794719e24a18fbe4438e07c82f3b26ca4a10fd629be7ccbd75214556e8ed9ab",
@@ -906,28 +909,28 @@
     {
       "claim_id": "C91",
       "informal_statement": "SWAR soundness 4d: for all `f k ≤ 2^64` ($k < \\mathrm{cnt}$), `numAct + 1 ≤ cnt`, and `edge ≤ 2^64`, proves shifted-self floor/ceil continuation halving with `swarSlotKeepMask numAct` (clearing all upper lanes $\\ge \\mathrm{numAct}$), `≤ 2^64` lane-bound preservation, left-edge lane prepending (`d` copies of `edge`), and left-edge trimming (`d` lanes).",
-      "fidelity": "exact",
       "lean_theorem": "ChowRobbins.swarShiftHalve_and_edgeLanes_sound",
+      "fidelity": "exact",
       "counts_as_lean": true,
-      "is_main": false,
+      "is_main": true,
       "lean_statement_sha256": "dd3ffc9d0abdf7a5eb4437b90efa20c5672ec6736c182bdaa922a14ce97bd643",
       "nonvacuous_witness": "ChowRobbins.Sanity.swarShiftHalve_and_edgeLanes_sound_nonvacuous"
     },
     {
       "claim_id": "C92",
       "informal_statement": "Pure-kernel 12-digit root enclosure for Shepp's transcendental equation `sheppFn α = 0`: `sheppFn` is strictly decreasing on `[0, ∞)`, `0 < sheppFn (839923675692 / 10^12)`, `sheppFn (839923675693 / 10^12) < 0`, there exists a unique $\\alpha \\ge 0$ with `sheppFn α = 0`, and every $\\alpha \\ge 0$ with `sheppFn α = 0` satisfies `839923675692 / 10^12 < α < 839923675693 / 10^12`.",
-      "fidelity": "exact",
       "lean_theorem": "ChowRobbins.shepp_root_enclosure_12d",
+      "fidelity": "exact",
       "counts_as_lean": true,
-      "is_main": false,
+      "is_main": true,
       "lean_statement_sha256": "489c38b74959ea4bec8fe3d6f3846acc2d90f6dd3fc4dedbc36cb00fa73a88e5",
       "nonvacuous_witness": ""
     },
     {
       "claim_id": "C93",
       "informal_statement": "Conditional Euler–Maclaurin bridge from Shepp's equation: for any real $z$ satisfying $|z - (\\sum_{k=1}^{2500} \\sqrt{k} - (2 \\cdot 50^3 / 3 + 25 + 1/1200 - 1/(1920 \\cdot 50^5)))| \\le 1/(9216 \\cdot 50^9)$ and any $\\alpha \\ge 0$ with `sheppFn α = 0`, with $c_1 := (-2z)\\sqrt{\\alpha/\\pi}$, derives `839923675692 / 10^12 < α < 839923675693 / 10^12`, $z \\in [-207886224977355/10^{15}, -207886224977354/10^{15}]$, $c_1 \\in [214981299571/10^{12}, 214981299572/10^{12}]$, and `Nat.ceil (eltonThreeTerm α c₁ 8) = 6` with zero rational box hypotheses on $\\alpha$.",
-      "fidelity": "exact",
       "lean_theorem": "ChowRobbins.e3_elton_n8_of_shepp_root_and_euler_maclaurin",
+      "fidelity": "exact",
       "counts_as_lean": true,
       "is_main": true,
       "lean_statement_sha256": "390877178e771f663e952b6edcd7e8fd45e199709831e881b219d7408921b6d2",
@@ -936,8 +939,8 @@
     {
       "claim_id": "C94",
       "informal_statement": "Elementary terminal-envelope padding transfer: for every horizon $N_0 \\ge 95{,}001$, $1 / \\sqrt{N_0 + 1} < 33 / 10000$, so the fixed rational padded domains $[-3.3 - 33/10000, 1.5 + 33/10000]$ and $[-3.1 - 33/10000, 0.85 + 33/10000]$ contain the $\\pm 1 / \\sqrt{N_0 + 1}$ fourth-derivative domains required by `gluedUpperVal_ge_valAt` (`C85`) and `gluedLowerVal_le_valAt` (`C86`).",
-      "fidelity": "exact",
       "lean_theorem": "ChowRobbins.e1_fixed_pad_33_div_10000_subset",
+      "fidelity": "exact",
       "counts_as_lean": true,
       "is_main": false,
       "lean_statement_sha256": "a004f08fce7108f66eba0e369e4a88d502776eec7b033af78c3682701b85dd27",
@@ -946,18 +949,18 @@
     {
       "claim_id": "C95",
       "informal_statement": "Box-certified Elton 3-term formula ceiling evaluations at the four higher-$n$ small-$n$ mismatch indices $n \\in \\{28, 220, 296, 384\\}$: for every $(\\alpha, c_1) \\in [839923675692 / 10^{12}, 839923675693 / 10^{12}] \\times [214981299571 / 10^{12}, 214981299574 / 10^{12}]$, `eltonThreeTerm α c₁ n` lies strictly in $(16, 17], (116, 117], (155, 156], (200, 201]$ with both `Nat.ceil` and `Int.ceil` equal to $17, 117, 156$, and $201$, respectively.",
-      "fidelity": "exact",
       "lean_theorem": "ChowRobbins.elton_three_term_ceilings_28_220_296_384",
+      "fidelity": "exact",
       "counts_as_lean": true,
-      "is_main": false,
+      "is_main": true,
       "lean_statement_sha256": "5cacbdc415d21fd49faf1ccdb570b88e7bd5913d551f0fbef5f39832195f1f3c",
       "nonvacuous_witness": "ChowRobbins.Sanity.elton_three_term_ceilings_28_220_296_384_nonvacuous"
     },
     {
       "claim_id": "C96",
       "informal_statement": "Complete unconditional pure-kernel Hermite–Shepp terminal envelope audit and global bracket for all horizons $m \\ge 95{,}001$ (completely retiring former barrier `E1`): certifies all seven interval inequalities on `e1PolySub` (degree 55) and `e1PolySup` (degree 56) — dead-zone negativity `e1PolySub.eval z < 0` on $[-3.2, -3.0]$, uniform derivative/operator caps with $(M_4 + 3 M_{\\mathrm{time}} + 6 M_{\\mathrm{shift}}) / (12 \\cdot 95001) \\le 102974 / 10^9$ against $\\min \\mathcal{L}(g_{\\mathrm{sub}}) \\ge 6 / 10000$ on $[-3.1, 0.85]$ and $\\le 437948 / 10^9$ against $\\min(-\\mathcal{L}(g_{\\sup})) \\ge 8 / 10000$ on $[-3.3, 1.5]$, overshoot dominance `e1PolySub.eval z < z` on $[0.84, 0.85]$, majorization `z < e1PolySup.eval z` on $[-3.3, 1.5]$, left-tail crossing `uTailProfile z < e1PolySup.eval z` on $[-3.3, -3.1]$, and interior dominance `e1PolySup.eval z < uTailProfile z` on $[-2.1, 0.1]$ — and instantiates `gluedLowerVal_le_valAt` (`C86`) and `gluedUpperVal_ge_valAt` (`C85`) via `e1_fixed_pad_33_div_10000_subset` (`C94`) to prove `gluedLowerVal e1PolySub m h ≤ valAt h m ∧ valAt h m ≤ gluedUpperVal e1PolySup m h` for ALL $m \\ge 95{,}001$ and $h \\le m$.",
-      "fidelity": "exact",
       "lean_theorem": "ChowRobbins.e1_taylor_shift_envelope_n95001",
+      "fidelity": "exact",
       "counts_as_lean": true,
       "is_main": true,
       "lean_statement_sha256": "82e24579925102a46c4e483835675f30c1de1dd68714c7f7dc7a8d534a38adb4",
@@ -966,8 +969,8 @@
     {
       "claim_id": "C97",
       "informal_statement": "Unconditional pure-kernel determination of $\\zeta(-1/2)$, Elton's $c_1$, and all five small-$n$ Elton 3-term formula ceilings at $n \\in \\{8, 28, 220, 296, 384\\}$ (completely retiring former barrier `E3`): for the unique $\\alpha \\ge 0$ with `sheppFn α = 0`, with $z := (\\mathrm{riemannZeta}\\,(-1/2 : \\mathbb{C})).\\mathrm{re}$ and $c_1 := (-2z)\\sqrt{\\alpha/\\pi}$, proves unconditionally from Mathlib's `riemannZeta_one_sub` and `zeta_eq_tsum_one_div_nat_cpow` that $\\mathrm{riemannZeta}\\,(-1/2 : \\mathbb{C}) = (z : \\mathbb{C})$, $-2078865 / 10^7 \\le z \\le -2078856 / 10^7$, $214980 / 10^6 \\le c_1 \\le 214982 / 10^6$, and `eltonThreeTerm α c₁ n` lies strictly in $(5, 6], (16, 17], (116, 117], (155, 156], (200, 201]$ with `Nat.ceil` and `Int.ceil` equal to $6$ ($\\neq 5 = h^*(8)$), $17, 117, 156$, and $201$, respectively.",
-      "fidelity": "exact",
       "lean_theorem": "ChowRobbins.elton_five_ceilings_unconditional_of_shepp_and_zeta",
+      "fidelity": "exact",
       "counts_as_lean": true,
       "is_main": true,
       "lean_statement_sha256": "dfdfb7c13429c6c7fe009fc1e322e836f71facb115eb606cc2325440319fe744",
@@ -975,912 +978,1089 @@
     },
     {
       "claim_id": "E2",
-      "informal_statement": "Only the $N = 95{,}001$ backward-induction SWAR atlas computation certifying the game values and true stopping thresholds across $1 \\le n \\le 512$ remains external (`external_compute_scale`); the complete terminal envelope bracket for all $m \\ge 95{,}001$ (`C96`), full bit-level SWAR soundness including the $2^{66}-2$ clearing mask, shifted-self halving, and edge-lane isolation (`C71`–`C75`, `C88`–`C91`), banded row-update soundness (`C87`), the exact $n = 8$ stopping threshold (`C69`), and the unconditional determination of $\\zeta(-1/2)$, $c_1$, and all five small-$n$ Elton 3-term ceiling values $\\{6, 17, 117, 156, 201\\}$ at $n \\in \\{8, 28, 220, 296, 384\\}$ (`C97`, alongside box-certified `C70`/`C95` and Euler–Maclaurin bridges `C82`–`C84`/`C92`–`C93`) are proved in Lean.",
+      "informal_statement": "**E2 (Complete $1 \\le n \\le 512$ zero-float SWAR atlas — $131{,}840 / 131{,}840$ states, $V(0, 0) \\in [0.7929531751, 0.7929539718]$, $C(5, 3) \\in [0.623619365085, 0.623619876147]$, 15 smallest upper-bound pinch points, optimal stopping thresholds $h^*(n)$ at $\\{28, 220, 296, 384\\}$, and 12 Lai–Yao–AitSahlia mismatches):** Only the $N = 95{,}001$ backward-induction SWAR atlas computation certifying the game values and true stopping thresholds across $1 \\le n \\le 512$ remains external (`external_compute_scale`); the complete terminal envelope bracket for all $m \\ge 95{,}001$ (`C96`), full bit-level SWAR soundness including the $2^{66}-2$ clearing mask, shifted-self halving, and edge-lane isolation (`C71`–`C75`, `C88`–`C91`), banded row-update soundness (`C87`), the exact $n = 8$ stopping threshold (`C69`), and the unconditional determination of $\\zeta(-1/2)$, $c_1$, and all five small-$n$ Elton 3-term ceiling values $\\{6, 17, 117, 156, 201\\}$ at $n \\in \\{8, 28, 220, 296, 384\\}$ (`C97`, alongside box-certified `C70`/`C95` and Euler–Maclaurin bridges `C82`–`C84`/`C92`–`C93`) are proved in Lean.",
+      "lean_theorem": "",
       "fidelity": "unformalized",
-      "lean_theorem": null,
       "counts_as_lean": false,
-      "is_main": false,
-      "lean_statement_sha256": null,
-      "nonvacuous_witness": "",
+      "is_main": true,
       "outside_lean_class": "external_compute_scale",
-      "outside_lean_barrier": "Certifying the complete atlas for 1 ≤ n ≤ 512 (131,840 states) requires running 95,001 backward DP steps from the terminal horizon N = 95,001 across ~1,300 active 64-bit states per step, about 1.2 x 10^8 cell updates in total. A standalone kernel benchmark of 60 x 1,300 state updates took 53.21 s wall time and 4.54 GB peak RSS, which extrapolates to ~20–28 hours of kernel evaluation for the full run (linear scaling gives about 23 hours). Every ingredient the computation relies on is proved in Lean: the terminal bracket for all m ≥ 95,001 (C96), banded row-update soundness (C87), backward envelope soundness (C13, C76), and SWAR arithmetic soundness (C71–C75, C88–C91); only the scale of the run lies outside the kernel."
+      "outside_lean_barrier": "The atlas requires about 1.2 × 10^8 integer DP cell updates from N=95,001. BARRIERS reports 53.21 s and 4.54 GB peak RSS for a 60 × 1,300-update kernel benchmark and projects 20–28 hours for the full run. The compared theorems prove the update rules and terminal bounds; the external computations supply the completed table and its classifications."
     }
   ],
   "footgun_signoffs": [
     {
       "kind": "junk_value_api",
       "declaration": "ChowRobbins.JInt",
-      "justification": "intervalIntegral of jIntegrand over [0, 1]; the integrand is continuous there (1 + w^2 ≥ 1), hence integrable, so JInt is the true integral and never the junk value for non-integrable functions."
+      "justification": "Interval integral of jIntegrand over [0,1]. Continuity follows from 1+w²>0 and natural powers, including at the endpoints.",
+      "blocking": false
     },
     {
       "kind": "division_operator",
       "declaration": "ChowRobbins.JInt_lt_right_riemann_sum",
-      "justification": "Real divisions 1/G and k/G; the theorem assumes G ≥ 1, so the grid width is a genuine positive real."
+      "justification": "1≤G covers every occurrence of division by the grid size.",
+      "blocking": false
     },
     {
       "kind": "division_operator",
       "declaration": "ChowRobbins.JInt_one_even",
-      "justification": "Real divisions by 2^(2m − 1) > 0 and by 2m − 1 ≥ 1 (computed in ℝ) under m ≥ 1."
+      "justification": "m≥1 gives 2m−1≥1 and 2^(2m−1)>0.",
+      "blocking": false
     },
     {
       "kind": "nat_truncating_sub",
       "declaration": "ChowRobbins.JInt_one_even",
-      "justification": "ℕ subtractions 2m − 2, m − 1 and 2m − 1 inside the binomial and the power; the theorem assumes m ≥ 1, so each is exact (2m − 2 ≥ 0, m − 1 ≥ 0, 2m − 1 ≥ 1)."
+      "justification": "m≥1 makes 2m−2, m−1 and 2m−1 ordinary natural differences and the real denominator 2m−1 positive.",
+      "blocking": false
     },
     {
       "kind": "division_operator",
       "declaration": "ChowRobbins.JInt_one_odd",
-      "justification": "Real divisions by 2m·C(2m, m) and 2m, both positive under the hypothesis m ≥ 1."
+      "justification": "m≥1 and choose(2m,m)>0 protect both denominator forms.",
+      "blocking": false
     },
     {
       "kind": "nat_truncating_sub",
       "declaration": "ChowRobbins.JInt_one_odd",
-      "justification": "Static-only match: the subtraction in this statement is between real numbers (4^m/(2m·C(2m, m)) minus 1/(2m)), not natural numbers, so nothing truncates."
+      "justification": "The flagged difference is signed (ℤ or ℝ), not natural subtraction. Source operand: (4 : ℝ) ^ m / (2 * (m : ℝ) * (Nat.choose (2 * m) m : ℝ)) - 1 / (2 * (m : ℝ))",
+      "blocking": false
     },
     {
       "kind": "junk_value_api",
       "declaration": "ChowRobbins.JInt_one_one",
-      "justification": "Real.log 2 has a positive argument, so it is the true natural logarithm."
+      "justification": "The log argument is 2, inside its ordinary domain.",
+      "blocking": false
     },
     {
       "kind": "modulo_operator",
       "declaration": "ChowRobbins.JInt_parity_dichotomy",
-      "justification": "n % 2 and r % 2 are ℕ residues modulo the literal 2, exactly the parity classes of the claim."
+      "justification": "The modulus is the fixed positive natural 2. Remainder is exactly the intended parity operation.",
+      "blocking": false
     },
     {
       "kind": "nat_truncating_sub",
       "declaration": "ChowRobbins.JInt_two_term_recurrence",
-      "justification": "Static-only match: the subtraction in this statement is between real numbers (n + r is cast to ℝ before the products are subtracted), not natural numbers, so nothing truncates."
+      "justification": "The flagged difference is signed (ℤ or ℝ), not natural subtraction. Source operand: ((n + r : ℕ) : ℝ) * JInt r n - (n : ℝ) * JInt (r + 1) (n + 1) = 1",
+      "blocking": false
     },
     {
       "kind": "division_operator",
       "declaration": "ChowRobbins.approxThreshold",
-      "justification": "Real divisions n/2, α/2 and 1/4 by non-zero literals."
+      "justification": "For natural n, embeds n in ℝ before halving or taking √n, then adds R(n) and subtracts 1/4. The window only samples n≥2.",
+      "blocking": false
     },
     {
       "kind": "junk_value_api",
       "declaration": "ChowRobbins.approxThreshold",
-      "justification": "Real.sqrt of the cast natural n, whose radicand is never negative."
+      "justification": "For natural n, embeds n in ℝ before halving or taking √n, then adds R(n) and subtracts 1/4. The window only samples n≥2.",
+      "blocking": false
     },
     {
       "kind": "nat_truncating_sub",
       "declaration": "ChowRobbins.approxThreshold",
-      "justification": "Static-only match: the subtraction in this statement is between real numbers (the − 1/4 term), not natural numbers, so nothing truncates."
+      "justification": "The flagged difference is signed (ℤ or ℝ), not natural subtraction. Source operand: (n : ℝ) / 2 + (α / 2) * Real.sqrt (n : ℝ) - 1 / 4 + R (n : ℝ)",
+      "blocking": false
     },
     {
       "kind": "division_operator",
       "declaration": "ChowRobbins.backwardStep",
-      "justification": "Real division h/n; the junk value h/0 = 0 coincides with the convention inside valHoriz and valAt, so comparisons with backwardStep stay like-for-like, and C76 additionally assumes n ≥ n₀ ≥ 1."
+      "justification": "Maximum of current h/n and the fair average of two next-row entries. At n=0 division returns zero; on the game domain only h=0 is then reachable.",
+      "blocking": false
     },
     {
       "kind": "division_operator",
       "declaration": "ChowRobbins.banded_row_update_sound",
-      "justification": "Real divisions h/n with the hypothesis 1 ≤ n, and averages /2."
+      "justification": "The time bound implies n>0; 2n and 2(n+1) are positive wherever present. Fair averages divide by 2. The Wallis integer floor, when present, divides by 11.",
+      "blocking": false
     },
     {
       "kind": "nat_truncating_sub",
       "declaration": "ChowRobbins.banded_row_update_sound",
-      "justification": "Static-only match: the difference 2h − n is computed after casting to ℤ, so it can be negative and nothing truncates."
+      "justification": "The flagged difference is signed (ℤ or ℝ), not natural subtraction. Source operand: (∀ h ≤ n, 0 < 2 * (h : ℤ) - (n : ℤ) → 2 * (n : ℤ) + 1 ≤ (2 * (h : ℤ) - (n : ℤ)) ^ 2 →",
+      "blocking": false
     },
     {
       "kind": "division_operator",
       "declaration": "ChowRobbins.bitHalfGuess",
-      "justification": "Static-only match: ℕ floor division n / 4 is intended; it only shapes the starting guess of the Newton iteration, and safeFloorSqrt re-checks r·r ≤ n on the result."
+      "justification": "Doubles the seed accumulator and divides n by four until n or fuel is zero. The paper’s seed uses fuel 260 and accumulator 1.",
+      "blocking": false
     },
     {
       "kind": "nat_truncating_sub",
       "declaration": "ChowRobbins.certifies53Dyadic",
-      "justification": "ℕ subtractions N − 9 and N − 1 occur after the explicit guard if N < 9 then false, so both are exact; the meaning of the predicate is fixed by the unconditional soundness theorem C38 and the IsLeast values C78–C81."
+      "justification": "False below 9. Otherwise the N−9 steps starting at N−1 leave 10 row-9 entries, so indices 5 and 6 exist despite getD’s zero fallback. Tests 8 times their sum against 5 times twice the row-9 scale.",
+      "blocking": false
     },
     {
       "kind": "division_operator",
       "declaration": "ChowRobbins.certifies53Dyadic_sound",
-      "justification": "Only the real literal 5/8 is divided."
+      "justification": "Every displayed divisor is a fixed positive numeral or positive power of ten. A true computed certificate for any mode and N suffices for the real inequality. The guard excludes N<9 and C31 exhibits a true input.",
+      "blocking": false
     },
     {
       "kind": "division_operator",
       "declaration": "ChowRobbins.chowRobbinsVal",
-      "justification": "Real division inside valAt; the empty state h + t = 0 is handled by the explicit branch (1 + valAt 0 1)/2, so the 0/0 junk value is never used as the game value."
+      "justification": "For h+t>0 use valAt(h,h+t). The origin branch hardcodes the first-toss expression. C04 also proves it for the independently defined continuation and supremum.",
+      "blocking": false
     },
     {
       "kind": "division_operator",
       "declaration": "ChowRobbins.chowRobbinsVal_bellman",
-      "justification": "Real division h/(h + t) under the hypothesis 1 ≤ h + t."
+      "justification": "1≤h+t supplies a nonzero time.",
+      "blocking": false
     },
     {
       "kind": "division_operator",
       "declaration": "ChowRobbins.chowRobbinsVal_five_three_eq_five_eighths",
-      "justification": "Only the real literal 5/8 is divided."
+      "justification": "Every displayed divisor is a fixed positive numeral or positive power of ten. The exact real value at (5,3) uses the positive-time branch. It is a game value, distinct from the continuation bound of C39.",
+      "blocking": false
     },
     {
       "kind": "division_operator",
       "declaration": "ChowRobbins.chowRobbinsVal_zero_zero",
-      "justification": "Division by the literal 2 in the forced-first-toss average."
+      "justification": "Every displayed divisor is a fixed positive numeral or positive power of ten. Unfolding contAt in the first equality and cancelling valAt 0 1 recovers valAt 1 1=1. The library bounds that value below by the stop payoff and above by 1. The second equality uses Bellman at (0,0), totalized 0/0=0 and half_le_contAt. Only the third is the special branch of chowRobbinsVal. At (0,1) the two coordinate systems agree.",
+      "blocking": false
     },
     {
       "kind": "division_operator",
       "declaration": "ChowRobbins.closed_form_stop_quadratic",
-      "justification": "Real divisions h/n and by 2(n + 1); the theorem assumes 1 ≤ n."
+      "justification": "The time bound implies n>0; 2n and 2(n+1) are positive wherever present. Fair averages divide by 2. The Wallis integer floor, when present, divides by 11.",
+      "blocking": false
     },
     {
       "kind": "junk_value_api",
       "declaration": "ChowRobbins.closed_form_stop_quadratic",
-      "justification": "Real.sqrt of (2h − n)^2 + 1 ≥ 1, a positive radicand."
+      "justification": "Positive signed excess and its squared lower bound are both required. All three conclusions occur. n≥1 and s²+1>0 protect quotient and radical.",
+      "blocking": false
     },
     {
       "kind": "nat_truncating_sub",
       "declaration": "ChowRobbins.closed_form_stop_quadratic",
-      "justification": "Static-only match: the difference 2h − n is computed after casting to ℤ, so it can be negative and nothing truncates."
+      "justification": "The flagged difference is signed (ℤ or ℝ), not natural subtraction. Source operand: (hs_pos : 0 < 2 * (h : ℤ) - (n : ℤ))",
+      "blocking": false
     },
     {
       "kind": "division_operator",
       "declaration": "ChowRobbins.closed_form_stop_seven_eighths",
-      "justification": "Real division h/n under the hypothesis 1 ≤ n."
+      "justification": "The time bound implies n>0; 2n and 2(n+1) are positive wherever present. Fair averages divide by 2. The Wallis integer floor, when present, divides by 11.",
+      "blocking": false
     },
     {
       "kind": "nat_truncating_sub",
       "declaration": "ChowRobbins.closed_form_stop_seven_eighths",
-      "justification": "Static-only match: the difference 2h − n is computed after casting to ℤ, so it can be negative and nothing truncates."
+      "justification": "The flagged difference is signed (ℤ or ℝ), not natural subtraction. Source operand: (hs_pos : 0 < 2 * (h : ℤ) - (n : ℤ))",
+      "blocking": false
     },
     {
       "kind": "division_operator",
       "declaration": "ChowRobbins.contAt",
-      "justification": "Division by the literal 2 in the one-toss average."
+      "justification": "Fair average of valAt at (h+1,n+1) and (h,n+1). The divisor 2 is always nonzero, including at the initial state.",
+      "blocking": false
     },
     {
       "kind": "division_operator",
       "declaration": "ChowRobbins.contVal_five_three_lt_five_eighths",
-      "justification": "Only the real literal 5/8 is divided."
+      "justification": "Every displayed divisor is a fixed positive numeral or positive power of ten. This is a closed strict bound on real continuation at five heads and three tails. Its denominator is 8.",
+      "blocking": false
     },
     {
       "kind": "division_operator",
       "declaration": "ChowRobbins.crossing_pigeonhole_elton_17_24",
-      "justification": "Real literal exponents 17/24 and 7/24, plus the literal divisions inside eltonThreeTerm."
+      "justification": "Every displayed divisor is a fixed positive numeral or positive power of ten. Separate existential constants bound the parity and total counts with exponent 17/24 and window exponent 7/24 for arbitrary real c₁.",
+      "blocking": false
     },
     {
       "kind": "division_operator",
       "declaration": "ChowRobbins.crossing_pigeonhole_tightness_both_parities",
-      "justification": "Real literal 1/2 in γ < 1/2 and the literal divisions inside approxThreshold."
+      "justification": "Every displayed divisor is a fixed positive numeral or positive power of ten. An eventual derivative and limit suffice without a number-theoretic condition. One positive pair and one cutoff work for both parities. At positive X the sandwich implies cLo≤cHi.",
+      "blocking": false
     },
     {
       "kind": "junk_value_api",
       "declaration": "ChowRobbins.crossing_pigeonhole_tightness_both_parities",
-      "justification": "Real.sqrt t appears only inside a limit along atTop, where t is eventually positive, and √n in approxThreshold has a non-negative radicand."
+      "justification": "√t occurs in a limit at +∞; eventually t≥t₀>0. Values on the negative half-line do not enter the limit.",
+      "blocking": false
     },
     {
       "kind": "nat_truncating_sub",
       "declaration": "ChowRobbins.crossing_pigeonhole_tightness_both_parities",
-      "justification": "Static-only match: the subtraction in this statement is between real numbers (the exponent 1 − γ), not natural numbers, so nothing truncates."
+      "justification": "The flagged difference is signed (ℤ or ℝ), not natural subtraction. Source operand: cLo * (X : ℝ) ^ (1 - γ) ≤ ((uncertainSetParity (approxThreshold α R) C γ η X).card : ℝ) ∧",
+      "blocking": false
     },
     {
       "kind": "division_operator",
       "declaration": "ChowRobbins.crossing_pigeonhole_tightness_total",
-      "justification": "Real literal 1/2 in γ < 1/2 and the literal divisions inside approxThreshold."
+      "justification": "Every displayed divisor is a fixed positive numeral or positive power of ten. The same derivative hypotheses give positive lower and upper constants for the total cardinality at every sufficiently large X.",
+      "blocking": false
     },
     {
       "kind": "junk_value_api",
       "declaration": "ChowRobbins.crossing_pigeonhole_tightness_total",
-      "justification": "Real.sqrt t appears only inside a limit along atTop, where t is eventually positive, and √n in approxThreshold has a non-negative radicand."
+      "justification": "√t occurs in a limit at +∞; eventually t≥t₀>0. Values on the negative half-line do not enter the limit.",
+      "blocking": false
     },
     {
       "kind": "nat_truncating_sub",
       "declaration": "ChowRobbins.crossing_pigeonhole_tightness_total",
-      "justification": "Static-only match: the subtraction in this statement is between real numbers (the exponent 1 − γ), not natural numbers, so nothing truncates."
+      "justification": "The flagged difference is signed (ℤ or ℝ), not natural subtraction. Source operand: cLo * (X : ℝ) ^ (1 - γ) ≤ ((uncertainSet (approxThreshold α R) C γ X).card : ℝ) ∧",
+      "blocking": false
     },
     {
       "kind": "junk_value_api",
       "declaration": "ChowRobbins.deg2_shepp_supermartingale_ge_sqrt2",
-      "justification": "Real.sqrt 2 has a positive radicand, so √2 ≤ t₀ is the intended bound."
+      "justification": "Expanding the derivatives gives 2a₂−t(2a₂t+a₁)−P₂(t). Both lower bounds on positive tangency are present. The only radical is √2.",
+      "blocking": false
     },
     {
       "kind": "nat_truncating_sub",
       "declaration": "ChowRobbins.dpRunSteps",
-      "justification": "ℕ decrement n − 1 of the toss index; certifies53Dyadic starts at n = N − 1 with N ≥ 9 and runs N − 9 steps, so every step uses n ≥ 9 and the decrement never truncates."
+      "justification": "Zero steps return the current row and scale. Each step doubles scale, combines neighbors and decrements n by natural subtraction; the run starting at N−1 ends at row 9. Arbitrary extra steps could saturate at zero.",
+      "blocking": false
     },
     {
       "kind": "division_operator",
       "declaration": "ChowRobbins.e1PolySub",
-      "justification": "Real rational coefficients k/10000 (non-zero literal denominators)."
+      "justification": "At common denominator 10000 the coefficients of E27,E6,1,O27 are 3691,−15,−6,2945. The last term supplies degree 55.",
+      "blocking": false
     },
     {
       "kind": "division_operator",
       "declaration": "ChowRobbins.e1PolySup",
-      "justification": "Real rational coefficients k/10000 (non-zero literal denominators)."
+      "justification": "At common denominator 10000 the coefficients of E28,E6,1,O27 are 3692,25,8,2946. The first term supplies degree 56.",
+      "blocking": false
     },
     {
       "kind": "division_operator",
       "declaration": "ChowRobbins.e1_fixed_pad_33_div_10000_subset",
-      "justification": "Literal window endpoints 33/10, 3/2, 31/10, 21/25, 17/20, 33/10000, and 1/√(N₀ + 1) with N₀ + 1 ≥ 1."
+      "justification": "N₀≥10000 (95001 in C94) gives √(N₀+1)>0 and N₀>0. All rational endpoints have positive literal denominators.",
+      "blocking": false
     },
     {
       "kind": "junk_value_api",
       "declaration": "ChowRobbins.e1_fixed_pad_33_div_10000_subset",
-      "justification": "Real.sqrt (N₀ + 1) with radicand at least 1."
+      "justification": "N₀≥10000 (95001 in C94) gives √(N₀+1)>0 and N₀>0. All rational endpoints have positive literal denominators.",
+      "blocking": false
     },
     {
       "kind": "nat_truncating_sub",
       "declaration": "ChowRobbins.e1_fixed_pad_33_div_10000_subset",
-      "justification": "Static-only match: the subtraction in this statement is between real numbers (window endpoints), not natural numbers, so nothing truncates."
+      "justification": "The flagged difference is signed (ℤ or ℝ), not natural subtraction. Source operand: Set.Icc (-(33 / 10 : ℝ) - 1 / Real.sqrt ((N₀ : ℝ) + 1))",
+      "blocking": false
     },
     {
       "kind": "division_operator",
       "declaration": "ChowRobbins.e1_taylor_shift_envelope_n95001",
-      "justification": "Literal window endpoints, margins and error caps with non-zero denominators, and the real denominator 12·95001."
+      "justification": "Every displayed divisor is a fixed positive numeral or positive power of ten. Seven interval certifications include separate existential derivative triples; the final universal bracket holds for every m≥95001 and h≤m. ChowRobbins.Sanity.e1_taylor_shift_envelope_n95001_nonvacuous exercises that bracket at m=95001,h=47500. It does not individually sample each of the interval conjuncts.",
+      "blocking": false
     },
     {
       "kind": "nat_truncating_sub",
       "declaration": "ChowRobbins.e1_taylor_shift_envelope_n95001",
-      "justification": "Static-only match: the subtraction in this statement is between real numbers (window endpoints), not natural numbers, so nothing truncates."
+      "justification": "The flagged difference is signed (ℤ or ℝ), not natural subtraction. Source operand: (∀ ξ ∈ Set.Icc (-(31 / 10 : ℝ) - (33 : ℝ) / 10000) ((17 / 20 : ℝ) + (33 : ℝ) / 10000),",
+      "blocking": false
     },
     {
       "kind": "division_operator",
       "declaration": "ChowRobbins.e3_elton_n8_of_shepp_root_and_euler_maclaurin",
-      "justification": "α/π with π > 0 and literal denominators 10^12, 10^15, 3, 1200, 1920·50^5 and 9216·50^9."
+      "justification": "The constant arithmetic uses nonzero numerical denominators and π>0. The α-box or nonnegative root ensures α/π≥0; sqrt summands, where present, have k≥1.",
+      "blocking": false
     },
     {
       "kind": "junk_value_api",
       "declaration": "ChowRobbins.e3_elton_n8_of_shepp_root_and_euler_maclaurin",
-      "justification": "Real.sqrt k for k ≥ 1 and Real.sqrt (α/π) with α ≥ 0 by hypothesis and π > 0, so every radicand is non-negative."
+      "justification": "The constant arithmetic uses nonzero numerical denominators and π>0. The α-box or nonnegative root ensures α/π≥0; sqrt summands, where present, have k≥1.",
+      "blocking": false
     },
     {
       "kind": "nat_truncating_sub",
       "declaration": "ChowRobbins.e3_elton_n8_of_shepp_root_and_euler_maclaurin",
-      "justification": "Static-only match: the subtraction in this statement is between real numbers (the Euler–Maclaurin remainder expression), not natural numbers, so nothing truncates."
+      "justification": "The flagged difference is signed (ℤ or ℝ), not natural subtraction. Source operand: (hEM : |z - ((∑ k ∈ Finset.Icc (1 : ℕ) 2500, Real.sqrt (k : ℝ)) -",
+      "blocking": false
     },
     {
       "kind": "division_operator",
       "declaration": "ChowRobbins.e3_zeta_and_c1_enclosure_of_euler_maclaurin",
-      "justification": "α/π with π > 0 and literal denominators 10^12, 10^15, 3, 1200, 1920·50^5 and 9216·50^9."
+      "justification": "The constant arithmetic uses nonzero numerical denominators and π>0. The α-box or nonnegative root ensures α/π≥0; sqrt summands, where present, have k≥1.",
+      "blocking": false
     },
     {
       "kind": "junk_value_api",
       "declaration": "ChowRobbins.e3_zeta_and_c1_enclosure_of_euler_maclaurin",
-      "justification": "Real.sqrt k for k ≥ 1 and Real.sqrt (α/π) with α in the positive Shepp box, so every radicand is non-negative."
+      "justification": "The constant arithmetic uses nonzero numerical denominators and π>0. The α-box or nonnegative root ensures α/π≥0; sqrt summands, where present, have k≥1.",
+      "blocking": false
     },
     {
       "kind": "nat_truncating_sub",
       "declaration": "ChowRobbins.e3_zeta_and_c1_enclosure_of_euler_maclaurin",
-      "justification": "Static-only match: the subtraction in this statement is between real numbers (the Euler–Maclaurin remainder expression), not natural numbers, so nothing truncates."
+      "justification": "The flagged difference is signed (ℤ or ℝ), not natural subtraction. Source operand: (hEM : |z - ((∑ k ∈ Finset.Icc (1 : ℕ) 2500, Real.sqrt (k : ℝ)) -",
+      "blocking": false
     },
     {
       "kind": "division_operator",
       "declaration": "ChowRobbins.eltonThreeTerm",
-      "justification": "Real literal divisions 1/2, 1/4 and the outer /2."
+      "justification": "Divides the entire sum n+α√n−1/2+c₁ n^(−1/4) by 2. At n=0 the negative power uses Lean’s extension; the uncertain sets and the five ceiling inputs are positive.",
+      "blocking": false
     },
     {
       "kind": "junk_value_api",
       "declaration": "ChowRobbins.eltonThreeTerm",
-      "justification": "Real.sqrt n has a non-negative radicand; the rpow n^(−1/4) takes its junk value only at n = 0, which lies outside every set and evaluation point the theorems use (n ≥ 2 or n ∈ {8, 28, 220, 296, 384})."
+      "justification": "Divides the entire sum n+α√n−1/2+c₁ n^(−1/4) by 2. At n=0 the negative power uses Lean’s extension; the uncertain sets and the five ceiling inputs are positive.",
+      "blocking": false
     },
     {
       "kind": "nat_truncating_sub",
       "declaration": "ChowRobbins.eltonThreeTerm",
-      "justification": "Static-only match: the subtraction in this statement is between real numbers (the − 1/2 term), not natural numbers, so nothing truncates."
+      "justification": "The flagged difference is signed (ℤ or ℝ), not natural subtraction. Source operand: ((n : ℝ) + α * Real.sqrt (n : ℝ) - 1 / 2 + c₁ * (n : ℝ) ^ (-(1 / 4 : ℝ))) / 2",
+      "blocking": false
     },
     {
       "kind": "division_operator",
       "declaration": "ChowRobbins.elton_five_ceilings_unconditional_of_shepp_and_zeta",
-      "justification": "The argument −1/2 is an exact complex literal (no truncation), α/π divides by π > 0, and the enclosure endpoints divide by 10^7 and 10^6."
+      "justification": "The constant arithmetic uses nonzero numerical denominators and π>0. The α-box or nonnegative root ensures α/π≥0; sqrt summands, where present, have k≥1.",
+      "blocking": false
     },
     {
       "kind": "junk_value_api",
       "declaration": "ChowRobbins.elton_five_ceilings_unconditional_of_shepp_and_zeta",
-      "justification": "Real.sqrt (α/π) with α ≥ 0 by hypothesis and π > 0, so the radicand is non-negative and c₁ is the intended value."
+      "justification": "The constant arithmetic uses nonzero numerical denominators and π>0. The α-box or nonnegative root ensures α/π≥0; sqrt summands, where present, have k≥1.",
+      "blocking": false
     },
     {
       "kind": "division_operator",
       "declaration": "ChowRobbins.elton_three_term_ceiling_counterexample_n8",
-      "justification": "Box endpoints divide integer literals by 10^12."
+      "justification": "Every displayed divisor is a fixed positive numeral or positive power of ten. Four inclusive parameter bounds precede the half-open value bound, both ceiling equalities and the mismatch with 5.",
+      "blocking": false
     },
     {
       "kind": "division_operator",
       "declaration": "ChowRobbins.elton_three_term_ceilings_28_220_296_384",
-      "justification": "Box endpoints divide integer literals by 10^12."
+      "justification": "Every displayed divisor is a fixed positive numeral or positive power of ten. Both kinds of ceiling and the lower-strict, upper-weak bounds occur at all four specified indices. The box uses the wider upper c₁ endpoint 214981299574/10^12.",
+      "blocking": false
     },
     {
       "kind": "division_operator",
       "declaration": "ChowRobbins.first_passage_payoff_le_contAt",
-      "justification": "Real divisions h/n and r/(2n) under the hypothesis 1 ≤ n."
+      "justification": "The time bound implies n>0; 2n and 2(n+1) are positive wherever present. Fair averages divide by 2. The Wallis integer floor, when present, divides by 11.",
+      "blocking": false
     },
     {
       "kind": "nat_truncating_sub",
       "declaration": "ChowRobbins.first_passage_payoff_le_contAt",
-      "justification": "Static-only match: the difference 2h − n + r is computed after casting to ℤ, so it can be negative and nothing truncates."
+      "justification": "The flagged difference is signed (ℤ or ℝ), not natural subtraction. Source operand: ((r : ℝ) / (2 * (n : ℝ))) * (1 - ((2 * (h : ℤ) - (n : ℤ) + (r : ℤ) : ℤ) : ℝ) * JInt r n) ≤",
+      "blocking": false
     },
     {
       "kind": "division_operator",
       "declaration": "ChowRobbins.gluedLowerVal",
-      "justification": "Real divisions h/m and literal endpoints 31/10, 21/25, 1/2; every use of gluedLowerVal has m ≥ N₀ ≥ 10,000."
+      "justification": "Maximum with both 1/2 and h/m. Uses the polynomial branch only on −3.1√m<S<0.84√m. At m=0 division is totalized; all bracket theorems require positive m.",
+      "blocking": false
     },
     {
       "kind": "junk_value_api",
       "declaration": "ChowRobbins.gluedLowerVal",
-      "justification": "Real.sqrt of the cast natural m, never a negative radicand."
+      "justification": "Maximum with both 1/2 and h/m. Uses the polynomial branch only on −3.1√m<S<0.84√m. At m=0 division is totalized; all bracket theorems require positive m.",
+      "blocking": false
     },
     {
       "kind": "nat_truncating_sub",
       "declaration": "ChowRobbins.gluedLowerVal",
-      "justification": "Static-only match: the subtraction in this statement is between real numbers (S := 2h − m is formed in ℝ), not natural numbers, so nothing truncates."
+      "justification": "The flagged difference is signed (ℤ or ℝ), not natural subtraction. Source operand: let S : ℝ := 2 * (h : ℝ) - (m : ℝ)",
+      "blocking": false
     },
     {
       "kind": "division_operator",
       "declaration": "ChowRobbins.gluedLowerVal_le_valAt",
-      "justification": "Literal endpoints and the error term divided by 12N₀ with N₀ ≥ 10,000."
+      "justification": "N₀≥10000 (95001 in C94) gives √(N₀+1)>0 and N₀>0. All rational endpoints have positive literal denominators.",
+      "blocking": false
     },
     {
       "kind": "junk_value_api",
       "declaration": "ChowRobbins.gluedLowerVal_le_valAt",
-      "justification": "Real.sqrt (N₀ + 1) with radicand at least 1."
+      "justification": "N₀≥10000 (95001 in C94) gives √(N₀+1)>0 and N₀>0. All rational endpoints have positive literal denominators.",
+      "blocking": false
     },
     {
       "kind": "nat_truncating_sub",
       "declaration": "ChowRobbins.gluedLowerVal_le_valAt",
-      "justification": "Static-only match: the subtraction in this statement is between real numbers (window endpoints and the margin), not natural numbers, so nothing truncates."
+      "justification": "The flagged difference is signed (ℤ or ℝ), not natural subtraction. Source operand: (hM4 : ∀ ξ ∈ Set.Icc (-(31 / 10 : ℝ) - 1 / Real.sqrt ((N₀ : ℝ) + 1))",
+      "blocking": false
     },
     {
       "kind": "division_operator",
       "declaration": "ChowRobbins.gluedUpperVal",
-      "justification": "Real divisions h/m and literal endpoints 16/5, 1/2; every use of gluedUpperVal has m ≥ N₀ ≥ 10,000."
+      "justification": "Returns h/m in the positive quadratic stop region, tail alone at S≤−3.2√m, otherwise the smaller of ansatz and tail above the half baseline. All theorem uses have m>0.",
+      "blocking": false
     },
     {
       "kind": "junk_value_api",
       "declaration": "ChowRobbins.gluedUpperVal",
-      "justification": "Real.sqrt of the cast natural m, never a negative radicand."
+      "justification": "Returns h/m in the positive quadratic stop region, tail alone at S≤−3.2√m, otherwise the smaller of ansatz and tail above the half baseline. All theorem uses have m>0.",
+      "blocking": false
     },
     {
       "kind": "nat_truncating_sub",
       "declaration": "ChowRobbins.gluedUpperVal",
-      "justification": "Static-only match: the subtraction in this statement is between real numbers (S := 2h − m is formed in ℝ), not natural numbers, so nothing truncates."
+      "justification": "The flagged difference is signed (ℤ or ℝ), not natural subtraction. Source operand: let S : ℝ := 2 * (h : ℝ) - (m : ℝ)",
+      "blocking": false
     },
     {
       "kind": "division_operator",
       "declaration": "ChowRobbins.gluedUpperVal_ge_valAt",
-      "justification": "Literal endpoints and the error term divided by 12N₀ with N₀ ≥ 10,000."
+      "justification": "N₀≥10000 (95001 in C94) gives √(N₀+1)>0 and N₀>0. All rational endpoints have positive literal denominators.",
+      "blocking": false
     },
     {
       "kind": "junk_value_api",
       "declaration": "ChowRobbins.gluedUpperVal_ge_valAt",
-      "justification": "Real.sqrt (N₀ + 1) with radicand at least 1."
+      "justification": "N₀≥10000 (95001 in C94) gives √(N₀+1)>0 and N₀>0. All rational endpoints have positive literal denominators.",
+      "blocking": false
     },
     {
       "kind": "nat_truncating_sub",
       "declaration": "ChowRobbins.gluedUpperVal_ge_valAt",
-      "justification": "Static-only match: the subtraction in this statement is between real numbers (window endpoints), not natural numbers, so nothing truncates."
+      "justification": "The flagged difference is signed (ℤ or ℝ), not natural subtraction. Source operand: (hM4 : ∀ ξ ∈ Set.Icc (-(33 / 10 : ℝ) - 1 / Real.sqrt ((N₀ : ℝ) + 1))",
+      "blocking": false
     },
     {
       "kind": "division_operator",
       "declaration": "ChowRobbins.half_le_contAt",
-      "justification": "Only the real literal 1/2 is divided."
+      "justification": "Every displayed divisor is a fixed positive numeral or positive power of ten. The bound includes (0,0) because the two successor states have positive toss count.",
+      "blocking": false
     },
     {
       "kind": "division_operator",
       "declaration": "ChowRobbins.half_le_valAt",
-      "justification": "Only the real literal 1/2 is divided."
+      "justification": "Every displayed divisor is a fixed positive numeral or positive power of ten. Both reachability and n≥1 occur before the lower bound on the horizon supremum.",
+      "blocking": false
     },
     {
       "kind": "division_operator",
       "declaration": "ChowRobbins.horizontal_barrier_no_go_sqrt_two_div_pi",
-      "justification": "Real division 2/π with π > 0."
+      "justification": "π>0, and (2/π)n>0.",
+      "blocking": false
     },
     {
       "kind": "junk_value_api",
       "declaration": "ChowRobbins.horizontal_barrier_no_go_sqrt_two_div_pi",
-      "justification": "Real.sqrt ((2/π)n) has a non-negative radicand."
+      "justification": "The threshold uses √((2/π)n), with π>0 and n≥1. Every positive barrier r yields a strict product above 1.",
+      "blocking": false
     },
     {
       "kind": "division_operator",
       "declaration": "ChowRobbins.isqrtNewton",
-      "justification": "Static-only match: ℕ division n / x is guarded by if x = 0 then 0 and floor division is the intended integer Newton step; safeFloorSqrt re-validates the output."
+      "justification": "Stops at exhausted fuel or x=0. Otherwise computes y=floor((x+floor(n/x))/2) and recurs only for y<x. Division by x is guarded.",
+      "blocking": false
     },
     {
       "kind": "nat_truncating_sub",
       "declaration": "ChowRobbins.jIntegrand",
-      "justification": "ℕ exponent r − 1; every theorem about jIntegrand or JInt assumes r ≥ 1, so w^(r − 1) is the intended power."
+      "justification": "s(w)^n times w^(r−1). At r=1 the exponent is zero. The unguarded extension at r=0 also has exponent zero; all integral evaluation claims use r≥1.",
+      "blocking": false
     },
     {
       "kind": "division_operator",
       "declaration": "ChowRobbins.natCeilDiv",
-      "justification": "ℕ (a + d − 1)/d is the standard ceiling division for d ≥ 1; every call site divides by a positive quantity (radicals and N ≥ 9 in terminalCand, n ≥ 9 in the DP rows, n ≥ 1 in C75)."
+      "justification": "Natural (a+d−1)/d is the ordinary ceiling for d≥1, with no truncated numerator. As a total helper it returns zero at d=0. The ramp and positive-horizon terminal rows have d>0.",
+      "blocking": false
     },
     {
       "kind": "nat_truncating_sub",
       "declaration": "ChowRobbins.natCeilDiv",
-      "justification": "ℕ a + d − 1 is exact for d ≥ 1, which holds at every call site."
+      "justification": "Natural (a+d−1)/d is the ordinary ceiling for d≥1, with no truncated numerator. As a total helper it returns zero at d=0. The ramp and positive-horizon terminal rows have d>0.",
+      "blocking": false
     },
     {
       "kind": "division_operator",
       "declaration": "ChowRobbins.nonneg_supermartingale_ost_rule",
-      "justification": "Real division h/m in the majorization hypothesis; the same h/m convention appears in stoppedPayoffSum, so hypothesis and consequent stay like-for-like."
+      "justification": "The payoff majorization at m=0 can see 0/0 only: h≤m. The fair averaging denominator 2 is positive.",
+      "blocking": false
     },
     {
       "kind": "nat_truncating_sub",
       "declaration": "ChowRobbins.nonneg_supermartingale_ost_rule",
-      "justification": "Static-only match: the difference 2h − m is computed after casting to ℤ, so it can be negative and nothing truncates."
+      "justification": "The flagged difference is signed (ℤ or ℝ), not natural subtraction. Source operand: (hmaj : ∀ m ≥ N, ∀ h ≤ m, (h : ℝ) / m ≤ M_proc m (2 * (h : ℤ) - m))",
+      "blocking": false
     },
     {
       "kind": "division_operator",
       "declaration": "ChowRobbins.nonneg_supermartingale_ost_upper",
-      "justification": "Real division h′/m in the majorization hypothesis, matching the convention inside valAt."
+      "justification": "The payoff majorization at m=0 can see 0/0 only: h≤m. The fair averaging denominator 2 is positive.",
+      "blocking": false
     },
     {
       "kind": "nat_truncating_sub",
       "declaration": "ChowRobbins.nonneg_supermartingale_ost_upper",
-      "justification": "Static-only match: the difference 2h − m is computed after casting to ℤ, so it can be negative and nothing truncates."
+      "justification": "The flagged difference is signed (ℤ or ℝ), not natural subtraction. Source operand: (hmaj : ∀ m ≥ N, ∀ h' ≤ m, (h' : ℝ) / m ≤ M_proc m (2 * (h' : ℤ) - m))",
+      "blocking": false
     },
     {
       "kind": "division_operator",
       "declaration": "ChowRobbins.optTree",
-      "justification": "Static-only match: the stop test compares the /2 continuation average with h/n using the same convention as valHoriz, so C03 is exact for every n."
+      "justification": "At k=0 stop. At successors choose stop on a tie, otherwise toss with recursively optimal children. Immediate h/n is totalized at n=0 just as in valHoriz.",
+      "blocking": false
     },
     {
       "kind": "division_operator",
       "declaration": "ChowRobbins.optimal_threshold_n8_eq_5",
-      "justification": "Only real literal fractions with denominator 8 appear."
+      "justification": "Every displayed divisor is a fixed positive numeral or positive power of ten. All five parts are present, including the two inner universals and least stopping index. ChowRobbins.Sanity.optimal_threshold_n8_eq_5_nonvacuous specializes them at h=4 and h=5, respectively, with the actual strict inequalities.",
+      "blocking": false
     },
     {
       "kind": "division_operator",
       "declaration": "ChowRobbins.phiB",
-      "justification": "Denominator 2√b·m·√m is positive for b ≥ 2 and m ≥ 1, which every phiB theorem assumes."
+      "justification": "The literal denominator is 2√b·m√m. b≥2 and m≥1 are theorem premises; the function itself permits b≤0 or m=0, where the real quotient is zero.",
+      "blocking": false
     },
     {
       "kind": "junk_value_api",
       "declaration": "ChowRobbins.phiB",
-      "justification": "Real.sqrt b and Real.sqrt m have non-negative radicands under b ≥ 2 and m ≥ 1."
+      "justification": "The literal denominator is 2√b·m√m. b≥2 and m≥1 are theorem premises; the function itself permits b≤0 or m=0, where the real quotient is zero.",
+      "blocking": false
     },
     {
       "kind": "division_operator",
       "declaration": "ChowRobbins.phiB_majorizes",
-      "justification": "Real division S/m; the theorem assumes m ≥ 1, so the real denominator is positive."
+      "justification": "m≥1 protects the time divisor. All literal divisors are positive.",
+      "blocking": false
     },
     {
       "kind": "division_operator",
       "declaration": "ChowRobbins.phiB_strict_supermartingale",
-      "justification": "Division by the literal 2 in the one-step average."
+      "justification": "Every displayed divisor is a fixed positive numeral or positive power of ten. Both next states use time m+1 with excess S±1 and strict drift, for all real S.",
+      "blocking": false
     },
     {
       "kind": "nat_truncating_sub",
       "declaration": "ChowRobbins.phiB_strict_supermartingale",
-      "justification": "Static-only match: the subtraction in this statement is between real numbers (S − 1 with S real), not natural numbers, so nothing truncates."
+      "justification": "The flagged difference is signed (ℤ or ℝ), not natural subtraction. Source operand: (phiB b (m + 1) (S + 1) + phiB b (m + 1) (S - 1)) / 2 < phiB b m S",
+      "blocking": false
     },
     {
       "kind": "junk_value_api",
       "declaration": "ChowRobbins.phiHit",
-      "justification": "intervalIntegral over [0, 1] of a continuous integrand ((1 + w^2)^2 ≥ 1), so phiHit is the true integral."
+      "justification": "The integral over [0,1] has continuous integrand since the rational derivative of s has nonzero denominator on ℝ. The harmonic and integration-by-parts uses have positive time.",
+      "blocking": false
     },
     {
       "kind": "division_operator",
       "declaration": "ChowRobbins.phiHitIntegrand",
-      "justification": "Real division by (1 + w^2)^2 ≥ 1."
+      "justification": "s(w)^(m−1) s′(w) w^k with s′=2(1−w²)/(1+w²)². The exponent saturates at m=0; the paper uses m≥1.",
+      "blocking": false
     },
     {
       "kind": "nat_truncating_sub",
       "declaration": "ChowRobbins.phiHitIntegrand",
-      "justification": "ℕ exponent m − 1; every phiHit theorem assumes m ≥ 1 (or n ≥ 1), so the exponent is exact."
+      "justification": "s(w)^(m−1) s′(w) w^k with s′=2(1−w²)/(1+w²)². The exponent saturates at m=0; the paper uses m≥1.",
+      "blocking": false
     },
     {
       "kind": "division_operator",
       "declaration": "ChowRobbins.phiHit_eq_one_sub_mul_JInt",
-      "justification": "Real division by n; the theorem assumes n ≥ 1, so the real denominator is positive."
+      "justification": "1≤n guards the quotient.",
+      "blocking": false
     },
     {
       "kind": "nat_truncating_sub",
       "declaration": "ChowRobbins.phiHit_eq_one_sub_mul_JInt",
-      "justification": "Static-only match: the subtraction in this statement is between real numbers (1 − r·JInt r n), not natural numbers, so nothing truncates."
+      "justification": "The flagged difference is signed (ℤ or ℝ), not natural subtraction. Source operand: phiHit n r = (1 - (r : ℝ) * JInt r n) / (n : ℝ)",
+      "blocking": false
     },
     {
       "kind": "division_operator",
       "declaration": "ChowRobbins.phiHit_martingale",
-      "justification": "Division by the literal 2 in the one-step average."
+      "justification": "Every displayed divisor is a fixed positive numeral or positive power of ten. k≥1 guards k−1 and m≥1 guards the harmonic integrand’s time exponent. Both successor times equal m+1.",
+      "blocking": false
     },
     {
       "kind": "nat_truncating_sub",
       "declaration": "ChowRobbins.phiHit_martingale",
-      "justification": "ℕ index k − 1 under the hypothesis 1 ≤ k, so it is exact."
+      "justification": "k≥1 guards k−1 and m≥1 guards the harmonic integrand’s time exponent. Both successor times equal m+1.",
+      "blocking": false
     },
     {
       "kind": "division_operator",
       "declaration": "ChowRobbins.pi_enclosure_14d",
-      "justification": "Endpoints divide integer literals by 10^14."
+      "justification": "Every displayed divisor is a fixed positive numeral or positive power of ten. Both rational endpoints of the π interval use denominator 10^14. The Dalzell construction belongs to the proof, with degree-40 numerator.",
+      "blocking": false
     },
     {
       "kind": "division_operator",
       "declaration": "ChowRobbins.polyAnsatz",
-      "justification": "Real divisions by √m; every theorem using polyAnsatz assumes m ≥ N ≥ 1 (C65) or m ≥ N₀ ≥ 10,000 (C85, C86, C96)."
+      "justification": "Evaluates p at S/√m and divides by √m. As a total definition its value at m=0 is zero. All drift and envelope applications require positive time.",
+      "blocking": false
     },
     {
       "kind": "junk_value_api",
       "declaration": "ChowRobbins.polyAnsatz",
-      "justification": "Real.sqrt of the cast natural m, never a negative radicand."
+      "justification": "Evaluates p at S/√m and divides by √m. As a total definition its value at m=0 is zero. All drift and envelope applications require positive time.",
+      "blocking": false
     },
     {
       "kind": "division_operator",
       "declaration": "ChowRobbins.polyDiscreteDrift",
-      "justification": "Division by the literal 2 of polyAnsatz values at m + 1 ≥ 1."
+      "justification": "Two equally weighted successors at m+1,S±1 minus the current ansatz. C65 assumes positive current and successor time.",
+      "blocking": false
     },
     {
       "kind": "nat_truncating_sub",
       "declaration": "ChowRobbins.polyDiscreteDrift",
-      "justification": "Static-only match: the subtraction in this statement is between real numbers (S − 1 and the drift difference), not natural numbers, so nothing truncates."
+      "justification": "The flagged difference is signed (ℤ or ℝ), not natural subtraction. Source operand: (polyAnsatz p (m + 1) (S + 1) + polyAnsatz p (m + 1) (S - 1)) / 2 - polyAnsatz p m S",
+      "blocking": false
     },
     {
       "kind": "division_operator",
       "declaration": "ChowRobbins.psi3",
-      "justification": "Denominators 3m and √(27m^3) are positive for m ≥ 1, which every psi3 theorem assumes."
+      "justification": "S/(3m)+(S²+3m)/√(27m³). The root and denominators are positive at m≥1. At m=0 each quotient is zero.",
+      "blocking": false
     },
     {
       "kind": "junk_value_api",
       "declaration": "ChowRobbins.psi3",
-      "justification": "Real.sqrt (27m^3) has a non-negative radicand."
+      "justification": "S/(3m)+(S²+3m)/√(27m³). The root and denominators are positive at m≥1. At m=0 each quotient is zero.",
+      "blocking": false
     },
     {
       "kind": "division_operator",
       "declaration": "ChowRobbins.psi3_majorizes",
-      "justification": "Real division S/m; the theorem assumes m ≥ 1, so the real denominator is positive."
+      "justification": "m≥1 protects the time divisor. All literal divisors are positive.",
+      "blocking": false
     },
     {
       "kind": "division_operator",
       "declaration": "ChowRobbins.psi3_strict_supermartingale",
-      "justification": "Division by the literal 2 in the one-step average."
+      "justification": "Every displayed divisor is a fixed positive numeral or positive power of ten. The average of the two next asymmetric-quadratic values is strictly smaller for every positive m.",
+      "blocking": false
     },
     {
       "kind": "nat_truncating_sub",
       "declaration": "ChowRobbins.psi3_strict_supermartingale",
-      "justification": "Static-only match: the subtraction in this statement is between real numbers (S − 1 with S real), not natural numbers, so nothing truncates."
+      "justification": "The flagged difference is signed (ℤ or ℝ), not natural subtraction. Source operand: (psi3 (m + 1) (S + 1) + psi3 (m + 1) (S - 1)) / 2 < psi3 m S",
+      "blocking": false
     },
     {
       "kind": "division_operator",
       "declaration": "ChowRobbins.psi4",
-      "justification": "Denominators m^2√m, m^2 and 200 are positive for m ≥ 1, which every psi4 theorem assumes."
+      "justification": "The even numerator has coefficients 9,36,92 and the odd numerator 16,48. Denominators m²√m and m² and outside divisor 200 agree; m≥1 on the claimed domain.",
+      "blocking": false
     },
     {
       "kind": "junk_value_api",
       "declaration": "ChowRobbins.psi4",
-      "justification": "Real.sqrt m has a non-negative radicand."
+      "justification": "The even numerator has coefficients 9,36,92 and the odd numerator 16,48. Denominators m²√m and m² and outside divisor 200 agree; m≥1 on the claimed domain.",
+      "blocking": false
     },
     {
       "kind": "division_operator",
       "declaration": "ChowRobbins.psi4_majorizes",
-      "justification": "Real division S/m; the theorem assumes m ≥ 1, so the real denominator is positive."
+      "justification": "m≥1 protects the time divisor. All literal divisors are positive.",
+      "blocking": false
     },
     {
       "kind": "division_operator",
       "declaration": "ChowRobbins.psi4_strict_supermartingale",
-      "justification": "Division by the literal 2 in the one-step average."
+      "justification": "Every displayed divisor is a fixed positive numeral or positive power of ten. Time and both spatial shifts are present in the strict quartic drift inequality.",
+      "blocking": false
     },
     {
       "kind": "nat_truncating_sub",
       "declaration": "ChowRobbins.psi4_strict_supermartingale",
-      "justification": "Static-only match: the subtraction in this statement is between real numbers (S − 1 with S real), not natural numbers, so nothing truncates."
+      "justification": "The flagged difference is signed (ℤ or ℝ), not natural subtraction. Source operand: (psi4 (m + 1) (S + 1) + psi4 (m + 1) (S - 1)) / 2 < psi4 m S",
+      "blocking": false
     },
     {
       "kind": "division_operator",
       "declaration": "ChowRobbins.psi6",
-      "justification": "Denominators m^3√m, m^3 and 64000 are positive for m ≥ 1, which every psi6 theorem assumes."
+      "justification": "Even coefficients 448,3223,12501,26019 and odd coefficients 1264,5360,16092 match. Denominators m³√m and m³ and outer divisor 64000 are positive for m≥1.",
+      "blocking": false
     },
     {
       "kind": "junk_value_api",
       "declaration": "ChowRobbins.psi6",
-      "justification": "Real.sqrt m has a non-negative radicand."
+      "justification": "Even coefficients 448,3223,12501,26019 and odd coefficients 1264,5360,16092 match. Denominators m³√m and m³ and outer divisor 64000 are positive for m≥1.",
+      "blocking": false
     },
     {
       "kind": "division_operator",
       "declaration": "ChowRobbins.psi6_majorizes",
-      "justification": "Real division S/m; the theorem assumes m ≥ 1, so the real denominator is positive."
+      "justification": "m≥1 protects the time divisor. All literal divisors are positive.",
+      "blocking": false
     },
     {
       "kind": "division_operator",
       "declaration": "ChowRobbins.psi6_strict_supermartingale",
-      "justification": "Division by the literal 2 in the one-step average."
+      "justification": "Every displayed divisor is a fixed positive numeral or positive power of ten. The two children of the sextic have the stated average and the inequality is strict.",
+      "blocking": false
     },
     {
       "kind": "nat_truncating_sub",
       "declaration": "ChowRobbins.psi6_strict_supermartingale",
-      "justification": "Static-only match: the subtraction in this statement is between real numbers (S − 1 with S real), not natural numbers, so nothing truncates."
+      "justification": "The flagged difference is signed (ℤ or ℝ), not natural subtraction. Source operand: (psi6 (m + 1) (S + 1) + psi6 (m + 1) (S - 1)) / 2 < psi6 m S",
+      "blocking": false
     },
     {
       "kind": "division_operator",
       "declaration": "ChowRobbins.psi6_tangent_seven_eighths",
-      "justification": "Literal 7/8 and division by m; the theorem assumes m ≥ 1, so the real denominator is positive."
+      "justification": "m≥1 protects the time divisor. All literal divisors are positive.",
+      "blocking": false
     },
     {
       "kind": "junk_value_api",
       "declaration": "ChowRobbins.psi6_tangent_seven_eighths",
-      "justification": "Real.sqrt m with m ≥ 1, a positive radicand."
+      "justification": "The square root is of the cast of positive natural m.",
+      "blocking": false
     },
     {
       "kind": "division_operator",
       "declaration": "ChowRobbins.sheppEvenPoly",
-      "justification": "Coefficients 1/(2j)!! with (2j)!! ≥ 1."
+      "justification": "Includes j=0 through K; 0!!=1 and all subsequent double factorials are positive. Coefficients are real reciprocals.",
+      "blocking": false
     },
     {
       "kind": "division_operator",
       "declaration": "ChowRobbins.sheppFn",
-      "justification": "Real literal divisions π/2, x^2/2 and t^2/2."
+      "justification": "The sign on the final x is minus; the real exponential multiplies (1−x²) and the sum of √(π/2) and the Gaussian interval integral. π>0 and the integrand is continuous, also for reversed endpoints.",
+      "blocking": false
     },
     {
       "kind": "junk_value_api",
       "declaration": "ChowRobbins.sheppFn",
-      "justification": "Real.sqrt (π/2) has a positive radicand, and the intervalIntegral of the continuous Gaussian exp(−t^2/2) is the true oriented integral for every x."
+      "justification": "The sign on the final x is minus; the real exponential multiplies (1−x²) and the sum of √(π/2) and the Gaussian interval integral. π>0 and the integrand is continuous, also for reversed endpoints.",
+      "blocking": false
     },
     {
       "kind": "division_operator",
       "declaration": "ChowRobbins.sheppOddPoly",
-      "justification": "Coefficients 1/(2j + 1)!! with (2j + 1)!! ≥ 1."
+      "justification": "Includes j=0 through K, with exponent and double factorial 2j+1. Every denominator is positive.",
+      "blocking": false
     },
     {
       "kind": "division_operator",
       "declaration": "ChowRobbins.sheppPolyOp_even",
-      "justification": "Coefficient (2K + 1)/(2K)!! with (2K)!! ≥ 1."
+      "justification": "Every double factorial in a coefficient is positive, including 0!!=1.",
+      "blocking": false
     },
     {
       "kind": "division_operator",
       "declaration": "ChowRobbins.sheppPolyOp_odd",
-      "justification": "Coefficient (2K + 2)/(2K + 1)!! with (2K + 1)!! ≥ 1."
+      "justification": "Every double factorial in a coefficient is positive, including 0!!=1.",
+      "blocking": false
     },
     {
       "kind": "division_operator",
       "declaration": "ChowRobbins.shepp_root_enclosure_12d",
-      "justification": "Endpoints divide integer literals by 10^12."
+      "justification": "Every displayed divisor is a fixed positive numeral or positive power of ten. Strict decrease, both endpoint signs, unique nonnegative root and strict enclosure for every such root are all asserted.",
+      "blocking": false
     },
     {
       "kind": "division_operator",
       "declaration": "ChowRobbins.stop_of_real_supermartingale_tangent",
-      "justification": "Real divisions S/m with m ≥ n + 1 ≥ 2 and s₀/n, h/n with hypothesis 1 ≤ n, plus averages /2."
+      "justification": "n≥1 and future m≥n+1 imply n,m>0; the other divisor is 2.",
+      "blocking": false
     },
     {
       "kind": "nat_truncating_sub",
       "declaration": "ChowRobbins.stop_of_real_supermartingale_tangent",
-      "justification": "Static-only match: the subtraction in this statement is between real numbers (2h − n is formed from real casts), not natural numbers, so nothing truncates."
+      "justification": "The flagged difference is signed (ℤ or ℝ), not natural subtraction. Source operand: (hs_ge : s₀ ≤ 2 * (h : ℝ) - (n : ℝ))",
+      "blocking": false
     },
     {
       "kind": "division_operator",
       "declaration": "ChowRobbins.stoppedPayoffSum",
-      "justification": "Static-only match: the stopping payoff h/n uses the same convention as valHoriz, and a rule that never stops within K steps pays 0 by definition, which the optional-stopping bound C10 treats conservatively."
+      "justification": "Current stop pays h/n; an unstopped path at horizon zero contributes zero. Otherwise recurse on both shifted rules with fair weights. Initial 0/0 is totalized.",
+      "blocking": false
     },
     {
       "kind": "division_operator",
       "declaration": "ChowRobbins.strict_toss_of_first_passage",
-      "justification": "Real division h/n under the hypothesis 1 ≤ n."
+      "justification": "The time bound implies n>0; 2n and 2(n+1) are positive wherever present. Fair averages divide by 2. The Wallis integer floor, when present, divides by 11.",
+      "blocking": false
     },
     {
       "kind": "nat_truncating_sub",
       "declaration": "ChowRobbins.strict_toss_of_first_passage",
-      "justification": "Static-only match: the difference 2h − n + r is computed after casting to ℤ, so it can be negative and nothing truncates."
+      "justification": "The flagged difference is signed (ℤ or ℝ), not natural subtraction. Source operand: (htoss : ((2 * (h : ℤ) - (n : ℤ) + (r : ℤ) : ℤ) : ℝ) * JInt r n < 1) :",
+      "blocking": false
     },
     {
       "kind": "division_operator",
       "declaration": "ChowRobbins.strict_toss_of_nonpos_excess",
-      "justification": "Real division h/n under the hypothesis 1 ≤ n."
+      "justification": "The time bound implies n>0; 2n and 2(n+1) are positive wherever present. Fair averages divide by 2. The Wallis integer floor, when present, divides by 11.",
+      "blocking": false
     },
     {
       "kind": "division_operator",
       "declaration": "ChowRobbins.sum_sqrt_Icc_2500_bounds",
-      "justification": "Endpoints divide integer literals by 10^35."
+      "justification": "Every displayed divisor is a fixed positive numeral or positive power of ten. Both 40-digit numerators bound the 2500-term square-root sum at scale 10^35. This is an enclosure, not a claim of 35 identical decimal places. The proof uses blocks of 50.",
+      "blocking": false
     },
     {
       "kind": "junk_value_api",
       "declaration": "ChowRobbins.sum_sqrt_Icc_2500_bounds",
-      "justification": "Real.sqrt k for 1 ≤ k ≤ 2500, all positive radicands."
+      "justification": "Only square roots of natural k with 1≤k≤2500 are summed.",
+      "blocking": false
     },
     {
       "kind": "division_operator",
       "declaration": "ChowRobbins.swarHalveCeil_eq",
-      "justification": "ℕ floor division (u + v + 1)/2 is the intended ceiling average, stated lane by lane."
+      "justification": "Every displayed divisor is a fixed positive numeral or positive power of ten. Adding one per lane before masking realizes ceiling division, with the same inclusive lane bounds.",
+      "blocking": false
     },
     {
       "kind": "division_operator",
       "declaration": "ChowRobbins.swarHalveCeil_slotMask_eq",
-      "justification": "ℕ floor division (u + v + 1)/2 is the intended ceiling average, stated lane by lane."
+      "justification": "Every displayed divisor is a fixed positive numeral or positive power of ten. With the added lane ones the narrower mask computes the packed vector of ceilings under the same bounds.",
+      "blocking": false
     },
     {
       "kind": "division_operator",
       "declaration": "ChowRobbins.swarHalveFloor_eq",
-      "justification": "ℕ floor division (u + v)/2 is the intended floor average."
+      "justification": "Every displayed divisor is a fixed positive numeral or positive power of ten. Lane inputs may equal 2^64. Clearing bit zero in every 96-bit lane before shifting gives natural floor division by two.",
+      "blocking": false
     },
     {
       "kind": "division_operator",
       "declaration": "ChowRobbins.swarHalveFloor_slotMask_eq",
-      "justification": "ℕ floor division (u + v)/2 is the intended floor average."
+      "justification": "Every displayed divisor is a fixed positive numeral or positive power of ten. The narrower mask still computes the packed vector of floors for inputs up to and including 2^64.",
+      "blocking": false
     },
     {
       "kind": "nat_truncating_sub",
       "declaration": "ChowRobbins.swarKeepMask",
-      "justification": "ℕ constant 2^96 − 2 is positive, so it is exact."
+      "justification": "Each 96-bit lane is 2^96−2, clearing bit zero. No natural underflow. Count zero gives the empty mask.",
+      "blocking": false
     },
     {
       "kind": "nat_truncating_sub",
       "declaration": "ChowRobbins.swarMax",
-      "justification": "ℕ difference (pa ||| ones <<< 66) − pb; with every lane of pb below 2^66 and the guard bit 66 set in each lane of the minuend, no lane borrows and the total never truncates; C71 and C72 prove the packed result under exactly these lane bounds."
+      "justification": "Bit 66 guards each comparison subtraction for bounded packed lanes, so no cross-lane borrow. Shifting the comparison bits left increases their value before subtracting them. Arbitrary raw words lack this contract.",
+      "blocking": false
     },
     {
       "kind": "division_operator",
       "declaration": "ChowRobbins.swarRamp_sound",
-      "justification": "ℕ floor divisions by 2^16 and by n with hypothesis 1 ≤ n; the first conjunct bounds the ceiling ramp from above and the second the floor ramp from below, the rounding-safe directions."
+      "justification": "n≥1 and the scale 2^16>0. All divisions here implement natural floors or the specified ceiling.",
+      "blocking": false
     },
     {
       "kind": "nat_truncating_sub",
       "declaration": "ChowRobbins.swarRamp_sound",
-      "justification": "ℕ constant 2^16 − 1 is positive, so it is exact."
+      "justification": "Both directional ramp bounds use natural division and the ceiling helper. n≥1 and 2^16>0 prevent zero divisors. The rounding offset is exactly 2^16−1.",
+      "blocking": false
     },
     {
       "kind": "division_operator",
       "declaration": "ChowRobbins.swarShiftHalve_and_edgeLanes_sound",
-      "justification": "ℕ floor divisions (f k + f (k + 1))/2 and its +1 ceiling variant are the intended averages."
+      "justification": "Every displayed divisor is a fixed positive numeral or positive power of ten. Six conjuncts cover both shifted averages, the ceiling bound, prepending, its bound and trimming. A large d makes cnt−d zero and trims everything by design.",
+      "blocking": false
     },
     {
       "kind": "nat_truncating_sub",
       "declaration": "ChowRobbins.swarShiftHalve_and_edgeLanes_sound",
-      "justification": "ℕ index k − d appears only in the else branch of if k < d, so it is exact; cnt − d in the right-shift conjunct truncates at 0 exactly when every lane is shifted out, which is the correct packed length."
+      "justification": "The f(k−d) branch has k≥d. cnt−d intentionally saturates to zero for d>cnt: all bounded lanes have then shifted out.",
+      "blocking": false
     },
     {
       "kind": "nat_truncating_sub",
       "declaration": "ChowRobbins.swarSlotKeepMask",
-      "justification": "ℕ constant swarSlotMask − 1 = 2^66 − 2 is positive, so it is exact."
+      "justification": "Per-lane value is (2^66−1)−1=2^66−2; no underflow. C88 gives bounded-word equivalence with the wider mask.",
+      "blocking": false
     },
     {
       "kind": "nat_truncating_sub",
       "declaration": "ChowRobbins.swarSlotMask",
-      "justification": "ℕ constant 2^66 − 1 is positive, so it is exact."
+      "justification": "Literal low-66-bit mask 2^66−1; the power is positive.",
+      "blocking": false
     },
     {
       "kind": "division_operator",
       "declaration": "ChowRobbins.taylor_lagrange_discrete_drift",
-      "justification": "Real divisions by √m with m ≥ N ≥ 1, by √(N + 1), and by 12N with N ≥ 1."
+      "justification": "m≥N≥1, hence √m, √(N+1) and 12N are positive.",
+      "blocking": false
     },
     {
       "kind": "junk_value_api",
       "declaration": "ChowRobbins.taylor_lagrange_discrete_drift",
-      "justification": "Real.sqrt m and Real.sqrt (N + 1) with m ≥ N ≥ 1, positive radicands."
+      "justification": "m≥N≥1, hence √m, √(N+1) and 12N are positive.",
+      "blocking": false
     },
     {
       "kind": "nat_truncating_sub",
       "declaration": "ChowRobbins.taylor_lagrange_discrete_drift",
-      "justification": "Static-only match: the subtraction in this statement is between real numbers (window endpoints and the drift error), not natural numbers, so nothing truncates."
+      "justification": "The flagged difference is signed (ℤ or ℝ), not natural subtraction. Source operand: (hM4 : ∀ ξ ∈ Set.Icc (zMin - 1 / Real.sqrt ((N : ℝ) + 1)) (zMax + 1 / Real.sqrt ((N : ℝ) + 1)),",
+      "blocking": false
     },
     {
       "kind": "nat_truncating_sub",
       "declaration": "ChowRobbins.terminalCand",
-      "justification": "The ℕ distance |N − 2h| is computed by the branch that subtracts the smaller value from the larger, so it is exact; the remaining ℕ subtractions can only truncate a negative value up to 0, which enlarges the upper-envelope candidate (conservative), and the unconditional soundness theorem C38 covers every outcome."
+      "justification": "Absolute excess is obtained by subtracting the smaller natural from the larger in two branches. On 0≤h≤N, N≥9 all radical denominators are positive. The B4/B6 shifted odd numerators and final shift-removals are nonnegative (hprod_le and hnat_ge in SupermartingaleSOS); other unrestricted inputs use natural saturation. The four ceilings match the manuscript’s T formulas.",
+      "blocking": false
     },
     {
       "kind": "division_operator",
       "declaration": "ChowRobbins.treePayoff",
-      "justification": "Static-only match: the stop leaf pays h/n with the same convention as valHoriz, so C02 and C03 compare like-for-like; the toss node divides by the literal 2."
+      "justification": "Stop pays real h/n, toss averages the two child values. At n=0 even h/0 is zero, and on reachable states this is 0/0.",
+      "blocking": false
     },
     {
       "kind": "division_operator",
       "declaration": "ChowRobbins.treePayoff_eq_uniform_avg",
-      "justification": "Real divisions 1/2^k > 0 and stopped heads over stopped tosses, using the same convention as treePayoff."
+      "justification": "2^k is positive. The stopped denominator can be zero for an immediate stop at time zero, explicitly totalized in the ledger.",
+      "blocking": false
     },
     {
       "kind": "division_operator",
       "declaration": "ChowRobbins.uTail",
-      "justification": "Literals 9/25, 19/20 and division by m; every uTail theorem assumes m ≥ 1."
+      "justification": "Uses 9/25, 19/20 and √(S²+5m). The radical is nonnegative for every natural m; division by m is ordinary for m≥1, and zero at m=0.",
+      "blocking": false
     },
     {
       "kind": "junk_value_api",
       "declaration": "ChowRobbins.uTail",
-      "justification": "Real.sqrt (S^2 + 5m) has a non-negative radicand."
+      "justification": "Uses 9/25, 19/20 and √(S²+5m). The radical is nonnegative for every natural m; division by m is ordinary for m≥1, and zero at m=0.",
+      "blocking": false
     },
     {
       "kind": "division_operator",
       "declaration": "ChowRobbins.uTailProfile",
-      "justification": "Only the literals 9/25 and 19/20 are divided."
+      "justification": "Uses the same two coefficients at unit time with radicand z²+5>0 and no time divisor.",
+      "blocking": false
     },
     {
       "kind": "junk_value_api",
       "declaration": "ChowRobbins.uTailProfile",
-      "justification": "Real.sqrt (z^2 + 5) has a radicand at least 5."
+      "justification": "Uses the same two coefficients at unit time with radicand z²+5>0 and no time divisor.",
+      "blocking": false
     },
     {
       "kind": "division_operator",
       "declaration": "ChowRobbins.uTail_drift_left_tail",
-      "justification": "Division by the literal 2 in the one-step average."
+      "justification": "Every displayed divisor is a fixed positive numeral or positive power of ten. The tail condition is S≤−2√m and includes the boundary. Both successor excesses have strict average drift.",
+      "blocking": false
     },
     {
       "kind": "junk_value_api",
       "declaration": "ChowRobbins.uTail_drift_left_tail",
-      "justification": "Real.sqrt m in the tail hypothesis S ≤ −2√m has a non-negative radicand."
+      "justification": "The square root is of the cast of positive natural m.",
+      "blocking": false
     },
     {
       "kind": "nat_truncating_sub",
       "declaration": "ChowRobbins.uTail_drift_left_tail",
-      "justification": "Static-only match: the subtraction in this statement is between real numbers (S − 1 with S real), not natural numbers, so nothing truncates."
+      "justification": "The flagged difference is signed (ℤ or ℝ), not natural subtraction. Source operand: (uTail (m + 1) (S + 1) + uTail (m + 1) (S - 1)) / 2 < uTail m S",
+      "blocking": false
     },
     {
       "kind": "division_operator",
       "declaration": "ChowRobbins.uTail_drift_nonneg",
-      "justification": "Division by the literal 2 in the one-step average."
+      "justification": "Every displayed divisor is a fixed positive numeral or positive power of ten. This strict drift is on S≥0, including the origin in space. Time is positive.",
+      "blocking": false
     },
     {
       "kind": "nat_truncating_sub",
       "declaration": "ChowRobbins.uTail_drift_nonneg",
-      "justification": "Static-only match: the subtraction in this statement is between real numbers (S − 1 with S real), not natural numbers, so nothing truncates."
+      "justification": "The flagged difference is signed (ℤ or ℝ), not natural subtraction. Source operand: (uTail (m + 1) (S + 1) + uTail (m + 1) (S - 1)) / 2 < uTail m S",
+      "blocking": false
     },
     {
       "kind": "division_operator",
       "declaration": "ChowRobbins.uTail_majorizes",
-      "justification": "Real division S/m under the hypothesis m ≥ 1000."
+      "justification": "m≥1000 protects the divisor, with 2m+1>0.",
+      "blocking": false
     },
     {
       "kind": "junk_value_api",
       "declaration": "ChowRobbins.uTail_majorizes",
-      "justification": "Real.sqrt (2m + 1) has a positive radicand."
+      "justification": "The lower bound on time is 1000 and the upper bound on S includes equality at √(2m+1).",
+      "blocking": false
     },
     {
       "kind": "modulo_operator",
       "declaration": "ChowRobbins.uncertainSetParity",
-      "justification": "n % 2 = η.val with η : Fin 2 selects exactly the parity class of the claim."
+      "justification": "The modulus is the fixed positive natural 2. Remainder is exactly the intended parity operation.",
+      "blocking": false
     },
     {
       "kind": "division_operator",
       "declaration": "ChowRobbins.unconditional_wallis_toss_ge_19",
-      "justification": "ℕ floor division 7n/11 is the intended ⌊7n/11⌋ of the claim, and the real division h/n has n ≥ 19."
+      "justification": "The time bound implies n>0; 2n and 2(n+1) are positive wherever present. Fair averages divide by 2. The Wallis integer floor, when present, divides by 11.",
+      "blocking": false
     },
     {
       "kind": "junk_value_api",
       "declaration": "ChowRobbins.unconditional_wallis_toss_ge_19",
-      "justification": "Nat.sqrt is the floor square root, exactly the outer floor in ⌊√⌊7n/11⌋⌋ of the claim."
+      "justification": "Natural division by 11 then Nat.sqrt implement both floors. The final subtraction by 2 and the excess are signed. n≥19 includes both parities.",
+      "blocking": false
     },
     {
       "kind": "nat_truncating_sub",
       "declaration": "ChowRobbins.unconditional_wallis_toss_ge_19",
-      "justification": "Static-only match: the difference 2h − n and the − 2 on the cast floor root is computed after casting to ℤ, so it can be negative and nothing truncates."
+      "justification": "The flagged difference is signed (ℤ or ℝ), not natural subtraction. Source operand: (hexcess : 2 * (h : ℤ) - (n : ℤ) ≤ (Nat.sqrt (7 * n / 11) : ℤ) - 2) :",
+      "blocking": false
     },
     {
       "kind": "nat_truncating_sub",
       "declaration": "ChowRobbins.upperDP",
-      "justification": "ℕ step count N − n is the number of remaining backward steps, meaningful for n ≤ N, which C76 assumes; for n > N it truncates to the terminal row and is never used."
+      "justification": "Runs N−n steps. For n≤N the difference is exact; for n>N it saturates to zero and returns the terminal entry. C76 uses n≤N.",
+      "blocking": false
     },
     {
       "kind": "division_operator",
       "declaration": "ChowRobbins.upperDP_antitone_horizon",
-      "justification": "Real division h/m in the majorization hypothesis for m ≥ N ≥ n₀ ≥ 1, plus averages /2."
+      "justification": "m≥N≥n₀≥1 for the payoff majorization; the fair mean divides by 2.",
+      "blocking": false
     },
     {
       "kind": "nat_truncating_sub",
       "declaration": "ChowRobbins.upperDP_antitone_horizon",
-      "justification": "Static-only match: the difference 2h − m is computed after casting to ℤ, so it can be negative and nothing truncates."
+      "justification": "The flagged difference is signed (ℤ or ℝ), not natural subtraction. Source operand: (hmaj : ∀ m ≥ N, ∀ h ≤ m, (h : ℝ) / m ≤ M_proc m (2 * (h : ℤ) - m))",
+      "blocking": false
     },
     {
       "kind": "junk_value_api",
       "declaration": "ChowRobbins.valAt",
-      "justification": "iSup over k of valHoriz k h n; every payoff reachable from (h, n) is at most h + 1, so the family is bounded above and the supremum is the true one, not the junk value for unbounded families."
+      "justification": "Supremum over the nonempty natural horizons. On reachable states all finite values lie between zero and one. Even for h>n they are bounded, e.g. by h+1 since each realized stop fraction is bounded by that number. No empty or unbounded supremum is needed.",
+      "blocking": false
     },
     {
       "kind": "division_operator",
       "declaration": "ChowRobbins.valAt_bellman",
-      "justification": "Real division h/n; at n = 0 the hypothesis h ≤ n forces h = 0 and both sides use the same 0/0 convention, while the actual game start is handled by the special branch of chowRobbinsVal."
+      "justification": "n=0 is admitted only with h=0. Bellman compares zero with the real continuation there.",
+      "blocking": false
     },
     {
       "kind": "division_operator",
       "declaration": "ChowRobbins.valHoriz",
-      "justification": "Static-only match: the stop payoff h/n gives 0 at n = 0, which is never used as a game value because chowRobbinsVal special-cases h + t = 0; the /2 average is by a literal."
+      "justification": "At horizon zero stop for h/n; otherwise maximize it against the average of the two finite child values. The total extension at zero time agrees with the tree payoff.",
+      "blocking": false
     },
     {
       "kind": "division_operator",
       "declaration": "ChowRobbins.wallisB",
-      "justification": "ℚ division by (m + 1/4)·C(2m, m)^2 > 0."
+      "justification": "A rational sequence with denominator (m+1/4)choose(2m,m)^2>0 even for m=0. The exponent of 4 is 2m.",
+      "blocking": false
     },
     {
       "kind": "division_operator",
       "declaration": "ChowRobbins.wallisB_eight_gt_22_div_7",
-      "justification": "ℚ literal fractions with non-zero denominators."
+      "justification": "Every displayed divisor is a fixed positive numeral or positive power of ten. The rational numerator 4294967296 and denominator 1366504425 give the B₈ value and the strict lower comparison with 22/7.",
+      "blocking": false
     },
     {
       "kind": "division_operator",
       "declaration": "ChowRobbins.wallisB_nine_lt_22_div_7",
-      "justification": "ℚ literal fractions with non-zero denominators."
+      "justification": "Every displayed divisor is a fixed positive numeral or positive power of ten. The rational numerator 17179869184 and denominator 5466528925 give the B₉ value and the strict upper comparison with 22/7.",
+      "blocking": false
     },
     {
       "kind": "division_operator",
       "declaration": "ChowRobbins.wallisB_ratio",
-      "justification": "ℚ ratio wallisB (m + 1)/wallisB m with wallisB m > 0, and cubic denominators at least 5."
+      "justification": "Both B_m and 16m³+36m²+24m+5 are positive for natural m, even m=0.",
+      "blocking": false
     },
     {
       "kind": "division_operator",
       "declaration": "ChowRobbins.weierstrassSin",
-      "justification": "Real division 2w/(1 + w^2) with denominator at least 1."
+      "justification": "Real rational map 2w/(1+w²), defined everywhere because its denominator is at least one.",
+      "blocking": false
     }
   ]
 }

@@ -181,10 +181,6 @@ theorem valHoriz_mono_heads :
 
 /-! ## 3. Infinite-Horizon Value `valAt`, `chowRobbinsVal`, & Bellman Equation -/
 
-theorem chowRobbinsVal_zero_zero :
-    chowRobbinsVal 0 0 = (1 + chowRobbinsVal 0 1) / 2 := by
-  simp [chowRobbinsVal]
-
 theorem chowRobbinsVal_eq_valAt {h t : ℕ} (hpos : 1 ≤ h + t) :
     chowRobbinsVal h t = valAt h (h + t) := by
   unfold chowRobbinsVal
@@ -340,6 +336,27 @@ theorem half_le_contAt {h n : ℕ} (hle : h ≤ n) :
   have h1 := half_le_valAt (by omega : 1 ≤ n + 1) (Nat.add_le_add_right hle 1)
   have h2 := half_le_valAt (by omega : 1 ≤ n + 1) (Nat.le_succ_of_le hle)
   linarith
+
+/-- Lemma `lem:val-zero-zero`: from the start of the game, the first toss enters the state
+`(h, n) = (1, 1)` (value `valAt 1 1 = 1`) or `(h, n) = (0, 1)`, so
+`contAt 0 0 = (1 + valAt 0 1) / 2`; the Bellman
+equation at `(0, 0)` then gives `valAt 0 0 = contAt 0 0`, matching the `(0, 0)` branch of
+`chowRobbinsVal`. -/
+theorem chowRobbinsVal_zero_zero :
+    contAt 0 0 = (1 + valAt 0 1) / 2 ∧ valAt 0 0 = (1 + valAt 0 1) / 2 ∧
+      chowRobbinsVal 0 0 = (1 + valAt 0 1) / 2 := by
+  have h11 : valAt 1 1 = 1 := by
+    have h1 : (1 : ℝ) ≤ valAt 1 1 := by
+      simpa using payoff_le_valAt (h := 1) (n := 1) le_rfl
+    exact le_antisymm (valAt_le_one le_rfl) h1
+  have hc : contAt 0 0 = (1 + valAt 0 1) / 2 := by
+    show (valAt 1 1 + valAt 0 1) / 2 = (1 + valAt 0 1) / 2
+    rw [h11]
+  have hhalf : (1 / 2 : ℝ) ≤ contAt 0 0 := half_le_contAt (Nat.zero_le 0)
+  have hb := valAt_bellman (h := 0) (n := 0) (Nat.zero_le 0)
+  simp only [Nat.cast_zero, zero_div] at hb
+  refine ⟨hc, ?_, by simp [chowRobbinsVal]⟩
+  rw [hb, max_eq_right (show (0 : ℝ) ≤ contAt 0 0 by linarith), hc]
 
 theorem half_le_chowRobbinsVal (h t : ℕ) :
     (1 / 2 : ℝ) ≤ chowRobbinsVal h t := by

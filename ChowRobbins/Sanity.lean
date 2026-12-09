@@ -362,10 +362,13 @@ theorem crossing_pigeonhole_elton_17_24_nonvacuous :
     ∃ (α _ C : ℝ) (_ : 0 < α) (_ : 0 < C), True :=
   ⟨1, 0, 1, zero_lt_one, zero_lt_one, trivial⟩
 
-/-- `optimal_threshold_n8_eq_5` is a 0-binder conjunction containing an inner `∀`,
-so its kernel non-vacuity proposition is `True` (beta-equal to the type below). -/
+/-- `optimal_threshold_n8_eq_5` is a 0-binder conjunction containing inner universal
+quantifiers (`∀ h ≤ 4` and `∀ h, 5 ≤ h → h ≤ 8`), witnessed directly at `h = 4` and `h = 5`. -/
 theorem optimal_threshold_n8_eq_5_nonvacuous :
-    (fun _ : ℝ => True) (contVal 5 3) := True.intro
+    (∃ (h : ℕ) (_ : h ≤ 4), (h : ℝ) / 8 < contAt h 8) ∧
+      (∃ (h : ℕ) (_ : 5 ≤ h) (_ : h ≤ 8), contAt h 8 < (h : ℝ) / 8) :=
+  ⟨⟨4, le_rfl, optimal_threshold_n8_eq_5.2.2.1 4 le_rfl⟩,
+   ⟨5, le_rfl, by omega, optimal_threshold_n8_eq_5.2.2.2.1 5 le_rfl (by omega)⟩⟩
 
 theorem elton_three_term_ceiling_counterexample_n8_nonvacuous :
     ∃ (α c₁ : ℝ)
