@@ -98,7 +98,7 @@
     },
     {
       "claim_id": "C10",
-      "informal_statement": "Non-negative supermartingale Fatou OST on adapted stopping rules: if `M_proc : ℕ → ℤ → ℝ` is non-negative for $m \\ge N$, majorizes $h / m$ on reachable states $h \\le m$ for $m \\ge N$, and is a discrete supermartingale for $m \\ge N$, then for every $K \\in \\mathbb{N}$, every adapted `σ : StoppingRule`, and all $h \\le m$ with $N \\le m$, `stoppedPayoffSum σ K h m ≤ M_proc m (2h - m)`.",
+      "informal_statement": "Finite-cutoff non-negative supermartingale bound on adapted stopping rules: if `M_proc : ℕ → ℤ → ℝ` is non-negative for $m \\ge N$, majorizes $h / m$ on reachable states $h \\le m$ for $m \\ge N$, and is a discrete supermartingale for $m \\ge N$, then for every $K \\in \\mathbb{N}$, every adapted `σ : StoppingRule`, and all $h \\le m$ with $N \\le m$, `stoppedPayoffSum σ K h m ≤ M_proc m (2h - m)`.",
       "lean_theorem": "ChowRobbins.nonneg_supermartingale_ost_rule",
       "fidelity": "exact",
       "counts_as_lean": true,

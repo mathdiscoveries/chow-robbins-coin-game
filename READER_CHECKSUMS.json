@@ -64,15 +64,15 @@
     },
     {
       "path": "ChowRobbins/fidelity.json",
-      "source_sha256": "4636951bc9b6be92b4b63da64383e388a924b195e07773f156b8b4fd69bb1328",
+      "source_sha256": "5ad823e1345c10cb030338c9562218e97120cb4a5f0620cb9cc345ceecd685da",
       "source_lines": 2190,
-      "reader_sha256": "1d6c218b7e9775dc354964dba266d38faf0a93f6498a98dba7ce8234183cb2e7",
+      "reader_sha256": "ee0cd5ea7037dc4de53f6934cf2f427df0d2fe46a9d15c6bbdd4c8baa286f305",
       "reader_lines": 2067,
       "summary": "standalone reader metadata export; shipped source digests recomputed; reader prose normalized"
     },
     {
       "path": "ChowRobbins/receipt.json",
-      "source_sha256": "910d44e96bc9189aac6c858511c76d3186763e1624c913264f186d31a2bbbd64",
+      "source_sha256": "1e335b20df62570f36af38c63b1ed30ffa31bf55728d838a5d2a0c9f47558a0f",
       "source_lines": 11915,
       "reader_sha256": "2c77072fe109a8cf2fa3f07f8b1e1797ed6bac9c9f0aea9b8e2c499453866438",
       "reader_lines": 10827,
