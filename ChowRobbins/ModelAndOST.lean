@@ -38,9 +38,11 @@ optimal stopping problem (`sources/claims.md`). Generated and checked by AI syst
    - **Baseline `1 / 2` bound (`half_le_valAt`, `half_le_contAt`):** Universal lower bound `1 / 2 ≤ valAt h n`
      and `1 / 2 ≤ contAt h n` via deterministic constant-horizon stopping `constHorizTree d` as
      `d → ∞`.
-   - **Non-negative supermartingale OST (`nonneg_supermartingale_ost_rule`, `nonneg_supermartingale_ost_upper`):**
-     Adapted infinite-horizon stopping rules (`StoppingRule`, `IsASFinite`), Fatou OST on
-     non-negative discrete supermartingales, and `valAt h N ≤ min 1 (M_proc N (2 * h - N))`.
+   - **Finite-cutoff non-negative supermartingale bounds (`nonneg_supermartingale_ost_rule`, `nonneg_supermartingale_ost_upper`):**
+     Adapted stopping rules (`StoppingRule`, with `IsASFinite` defined alongside), finite-cutoff
+     induction on horizon `K` giving `stoppedPayoffSum σ K h m ≤ M_proc m (2 * h - m)` (without
+     formalizing `IsASFinite` passage or Fatou's lemma), and the resulting finite-horizon supremum
+     bound `valAt h N ≤ min 1 (M_proc N (2 * h - N))`.
 4. **Dvoretzky Continuous-Initial-Heads Shift & Backward-Induction Envelope Soundness:**
    - `valHorizReal` shift inequality (`valHorizReal_add_le`) and continuous-state supermartingale
      bound (`stop_of_real_supermartingale_tangent`), plus outward-rounded finite backward-induction
@@ -434,10 +436,11 @@ theorem stoppedPayoffSum_le_valAt (σ : StoppingRule) (K : ℕ) {h n : ℕ} (hle
   le_trans (stoppedPayoffSum_le_truncTree σ K h n)
     (le_trans (treePayoff_le_valHoriz (truncStoppingRule σ K) h n) (valHoriz_le_valAt K hle))
 
-/-- Non-negative supermartingale Fatou OST on adapted stopping rules:
+/-- Finite-cutoff non-negative supermartingale upper bound on adapted stopping rules:
 if `M_proc` is non-negative (`0 ≤ M_proc m S`), majorizes `h / m` on reachable states, and is
-a discrete supermartingale for all `m ≥ N`, then `stoppedPayoffSum σ K h N ≤ M_proc N (2*h - N)`
-for every horizon `K` (using `0 ≤ M_proc` on unstopped paths at horizon `N + K`). -/
+a discrete supermartingale for all `m ≥ N`, then `stoppedPayoffSum σ K h m ≤ M_proc m (2*h - m)`
+for every finite cutoff horizon `K`, proved by induction on `K` using `0 ≤ M_proc` on unstopped
+paths at horizon `m + K` (no unbounded stopping-time limit or Fatou passage is formalized). -/
 theorem nonneg_supermartingale_ost_rule
     {M_proc : ℕ → ℤ → ℝ} {N : ℕ}
     (hnonneg : ∀ m ≥ N, ∀ S : ℤ, 0 ≤ M_proc m S)

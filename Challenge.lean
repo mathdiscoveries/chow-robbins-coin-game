@@ -132,7 +132,7 @@ noncomputable def stoppedPayoffSum : StoppingRule → ℕ → ℕ → ℕ → �
       if σ 0 Fin.elim0 then (h : ℝ) / n
       else (stoppedPayoffSum (shiftStoppingRule true σ) K (h + 1) (n + 1) +
             stoppedPayoffSum (shiftStoppingRule false σ) K h (n + 1)) / 2
-/-- Non-negative supermartingale Fatou OST on adapted stopping rules: If `M_proc` is non-negative (`0 ≤ M_proc m S`), majorizes `h / m` on reachable states, and is a discrete supermartingale for all `m ≥ N`, then `stoppedPayoffSum σ K h N ≤ M_proc N (2*h - N)` for every horizon `K` (using `0 ≤ M_proc` on unstopped paths at horizon `N + K`). -/
+/-- Finite-cutoff non-negative supermartingale upper bound on adapted stopping rules: If `M_proc` is non-negative (`0 ≤ M_proc m S`), majorizes `h / m` on reachable states, and is a discrete supermartingale for all `m ≥ N`, then `stoppedPayoffSum σ K h m ≤ M_proc m (2*h - m)` for every finite cutoff horizon `K`, proved by induction on `K` using `0 ≤ M_proc` on unstopped paths at horizon `m + K` (without formalizing an unbounded stopping-time limit or Fatou passage). -/
 theorem nonneg_supermartingale_ost_rule
     {M_proc : ℕ → ℤ → ℝ} {N : ℕ}
     (hnonneg : ∀ m ≥ N, ∀ S : ℤ, 0 ≤ M_proc m S)

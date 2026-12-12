@@ -29,10 +29,12 @@ public import Mathlib.Topology.Order.MonotoneConvergence
 /-!
 # Shared Specification Definitions for `ChowRobbins`
 
-Contains all 65 public definitions of the Chow–Robbins (1965) formalization in the exact
-declaration order and import environment of `Challenge.lean` so kernel-level Comparator
-checks match every definition and auxiliary constant bit-for-bit across `Challenge` and
-`Solution`. Generated and checked by AI systems.
+Contains the 65 shared explicit public definitions of the Chow–Robbins (1965) formalization
+matching `Challenge.lean` in source content (`Challenge.lean` organizes them by theorem section
+and adds the Mathlib Riemann zeta import used in `C97`; `comparator.json` selects the 97
+compared theorem targets rather than explicit definition entries, while the separate local
+kernel audit in `ChowRobbins/receipt.json` records 228 expression comparisons across those 97
+theorems and their transitive project constants). Generated and checked by AI systems.
 -/
 
 @[expose] public section
