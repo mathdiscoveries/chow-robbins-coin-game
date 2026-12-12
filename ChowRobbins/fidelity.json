@@ -984,7 +984,7 @@
       "counts_as_lean": false,
       "is_main": true,
       "outside_lean_class": "external_compute_scale",
-      "outside_lean_barrier": "The atlas requires about 1.2 × 10^8 integer DP cell updates from N=95,001. BARRIERS reports 53.21 s and 4.54 GB peak RSS for a 60 × 1,300-update kernel benchmark and projects 20–28 hours for the full run. The compared theorems prove the update rules and terminal bounds; the external computations supply the completed table and its classifications."
+      "outside_lean_barrier": "The compared theorems prove the real terminal-value bracket (C96), row-update soundness under valid incoming bounds (C87), and SWAR bit-packing rules under lane width and indexing bounds (C71-C75, C88-C91), but do not formally link the external atlas driver's rounded integer terminal row at N=95,001 to C96, verify driver implementation conformance, or certify invariant preservation across the 95,001-step run (~1.2 × 10^8 integer DP cell updates; BARRIERS reports 53.21 s and 4.54 GB peak RSS for a 60 × 1,300-update kernel benchmark, projecting 20–28 hours). Accordingly, terminal-row rounding/initialization, driver conformance, invariant preservation, execution, and the resulting table/classifications all lie in E2's external trust boundary."
     }
   ],
   "footgun_signoffs": [
