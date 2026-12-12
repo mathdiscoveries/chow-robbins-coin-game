@@ -3,28 +3,86 @@
   "note": "Digests printed in the paper or companion dossier identify the audited source files as of that document's build. Each entry maps a shipped file to its source digest and exact shipped bytes; `dossier_sha256`, when present, is the digest the dossier printed for a Lean file whose comments changed afterwards with its code unchanged.",
   "files": [
     {
+      "path": "Challenge.lean",
+      "source_sha256": "a440814e77e4ae8cb2e2b35f755535969253c62b6690fcf4af19ebcd13881e2f",
+      "source_lines": 909,
+      "reader_sha256": "a440814e77e4ae8cb2e2b35f755535969253c62b6690fcf4af19ebcd13881e2f",
+      "reader_lines": 909,
+      "summary": "Comments edited after the companion dossier was built; Lean code unchanged.",
+      "dossier_sha256": "20df54796c26c21964bfd91e229d660b72d28aa98b51b0c72c14898ba362a518",
+      "dossier_code_sha256": "6de3bd45f586028cba55ee255349133092cef9ec6cb2c64cc7d1f36d8125664e"
+    },
+    {
+      "path": "ChowRobbins/CatalanAndWallisToss.lean",
+      "source_sha256": "ffacdda9bdf90356e14614eb3b59fe71f14a3e338e47c5461293b3c4302f9b90",
+      "source_lines": 1761,
+      "reader_sha256": "ffacdda9bdf90356e14614eb3b59fe71f14a3e338e47c5461293b3c4302f9b90",
+      "reader_lines": 1761,
+      "summary": "Comments edited after the companion dossier was built; Lean code unchanged.",
+      "dossier_sha256": "e8041df028c3f6299c762ed82eef7054fc68c36d2cd3e6d6a815bae5b5e3e66c",
+      "dossier_code_sha256": "8d0e8b8aac895bc5995930c99dcd98be062d0915154ee14f3ccc43284760fa98"
+    },
+    {
+      "path": "ChowRobbins/CrossingBarrierAndElton.lean",
+      "source_sha256": "eab3d251d5943dbe1281aa18cdaf1a7510cf80a6d1a7b8c4034fb9df82254284",
+      "source_lines": 4078,
+      "reader_sha256": "eab3d251d5943dbe1281aa18cdaf1a7510cf80a6d1a7b8c4034fb9df82254284",
+      "reader_lines": 4078,
+      "summary": "Comments edited after the companion dossier was built; Lean code unchanged.",
+      "dossier_sha256": "850ace50c4652f060df52397861459993e6a64f00dbbe5fddcabb803968b7076",
+      "dossier_code_sha256": "1de1e3999db4d2eb954d58be34b10b52700d7612e5a0de64158f559c5b70c134"
+    },
+    {
+      "path": "ChowRobbins/Sanity.lean",
+      "source_sha256": "3e06e689e8c36e2e7b195cff25b5ccea3ad68d35a0bc8dcd9f82a325ab47437f",
+      "source_lines": 1309,
+      "reader_sha256": "3e06e689e8c36e2e7b195cff25b5ccea3ad68d35a0bc8dcd9f82a325ab47437f",
+      "reader_lines": 1309,
+      "summary": "Comments edited after the companion dossier was built; Lean code unchanged.",
+      "dossier_sha256": "bfa569f71d8d2fcbf3ef1c1899c843a9d192d21db5aba419f9f1b215207c5ad6",
+      "dossier_code_sha256": "568e9f869fe6ccd06972725d4e1ea1ff9f87308a07ba0aa99b11e002e3fa7592"
+    },
+    {
       "path": "ChowRobbins/fidelity.json",
       "source_sha256": "27ba9b99dadcf9b5bbc1a0f6e09bee119d0039bf5d36fcb8efdec37d17a93c5b",
       "source_lines": 2190,
-      "reader_sha256": "980bbb65556aaa9adcdaf9cf374e9ed69c396a8b05f178bb1e2862b79842c2fb",
+      "reader_sha256": "a0277a15b91dc3cb372e437e29e54c40fa5a8036d0f5fba1722218580dbbfbc4",
       "reader_lines": 2067,
       "summary": "standalone reader metadata export; shipped source digests recomputed; reader prose normalized"
     },
     {
       "path": "ChowRobbins/receipt.json",
-      "source_sha256": "4d948b9b2982014e14bf82507e058d21bcbb498e7a6ae27e6b24a8784e8133ef",
-      "source_lines": 11168,
-      "reader_sha256": "97ca1cc4011aca20f43d7ab82ef4694bd9525d0a585584563636fff489b3f255",
+      "source_sha256": "41000690af61656bfd992383d1d632cdd7caef5ff1b05c17d6f617e54cded2b6",
+      "source_lines": 11912,
+      "reader_sha256": "04431c6ca9b270231f2cb363c8870ecbfe2b63fb94d2193eb6e92d4a980b822b",
       "reader_lines": 10827,
       "summary": "standalone reader metadata export; shipped source digests recomputed"
     },
     {
       "path": "README.md",
-      "source_sha256": "776b487b4f6f02ed42079777c76eed57141105d9e9d94940506ef3c47e0bf639",
-      "source_lines": 32,
-      "reader_sha256": "0466026d5d3b84dba0eaa1b36e9a54337ec50f62e1ae0bd93589ac48052a6220",
-      "reader_lines": 34,
+      "source_sha256": "ead62df02c68d122ca71b9bf0fca1993728eb21482ed78daf73608982d56b17f",
+      "source_lines": 38,
+      "reader_sha256": "a75402ca4119d6d3ca42c8cef2dcfe502a70bade265c6cf82a6768e3b0eef7b5",
+      "reader_lines": 40,
       "summary": "reader checksum note added"
+    },
+    {
+      "path": "Solution.lean",
+      "source_sha256": "cdf3d59f0850e1c5a1c8d8494f6c22c3153fd50c109d98080bbc96f95a677737",
+      "source_lines": 16,
+      "reader_sha256": "cdf3d59f0850e1c5a1c8d8494f6c22c3153fd50c109d98080bbc96f95a677737",
+      "reader_lines": 16,
+      "summary": "Comments edited after the companion dossier was built; Lean code unchanged.",
+      "dossier_sha256": "a8726faa3659f8e9faa31647cdf34322b3462144e3a8fa756b982dc32d63792d",
+      "dossier_code_sha256": "62ea54a29abf319be1aacdd6b39a143011472266c8e82ccff1b1a51718bba49d"
+    },
+    {
+      "path": "formalization.yaml",
+      "source_sha256": "d526153bc08dbe540514d8cc5cf1e4e0e568b5bce168afd46a8cfbce4bea532d",
+      "source_lines": 379,
+      "reader_sha256": "de6a7beb84d545728f8189d7b71afa72ccf08d6415841e8dbb1dbd60d6192660",
+      "reader_lines": 379,
+      "summary": "standalone reader metadata export"
     },
     {
       "path": "lake-manifest.json",

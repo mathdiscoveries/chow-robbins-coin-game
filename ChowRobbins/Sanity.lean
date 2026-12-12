@@ -36,7 +36,7 @@ namespace ChowRobbins.Sanity
 
 open ChowRobbins
 
-/-! ## 1. Non-Vacuity Witnesses for Compared Theorems -/
+/-! ## 1. Hypothesis-Satisfiability Witnesses for Compared Theorems -/
 
 theorem treePayoff_eq_uniform_avg_nonvacuous :
     ∃ (k : ℕ) (_ : StoppingTree k) (_ _ : ℕ), True :=
@@ -824,7 +824,7 @@ theorem swarMax_neg :
   rw [Finset.sum_range_one]
   norm_num
 
-/-! ## 3. Additional Non-Vacuity Witnesses & Definition Tests -/
+/-! ## 3. Additional Hypothesis-Satisfiability Witnesses & Definition Tests -/
 
 theorem upperDP_antitone_horizon_nonvacuous :
     ∃ (M_proc : ℕ → ℤ → ℝ) (n₀ N : ℕ)

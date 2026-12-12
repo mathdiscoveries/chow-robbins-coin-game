@@ -690,7 +690,7 @@ noncomputable def gluedLowerVal (pSub : Polynomial ℝ) (m h : ℕ) : ℝ :=
       (if -(31 / 10 : ℝ) * Real.sqrt (m : ℝ) < S ∧ S < (21 / 25 : ℝ) * Real.sqrt (m : ℝ) then
         1 / 2 + polyAnsatz pSub m S / 2
       else 1 / 2))
-/-- Glued upper terminal envelope theorem (E1): atomic per-interval operator, majorization, left-tail crossing (`[-3.3, -3.1]`), and interior comparison (`[-2, 0]`) inequalities for a polynomial `pSup` at horizon `N₀ ≥ 10000` (in particular `N₀ = 95,001`) imply that the glued supermartingale `gluedUpperVal pSup m h` dominates `valAt h m` for ALL `m ≥ N₀` and `h ≤ m`. -/
+/-- Glued upper terminal envelope theorem (E1): atomic per-interval operator, majorization, left-tail crossing (`[-3.3, -3.1]`), and interior comparison (`[-2, 0]`) inequalities for a polynomial `pSup` at horizon `N₀ ≥ 10000` (in particular `N₀ = 95,001`) imply that the glued upper envelope `gluedUpperVal pSup m h` (a discrete supermartingale before entry into the quadratic stopping region, with the stopping region handled separately via `closed_form_stop_quadratic`) dominates `valAt h m` for ALL `m ≥ N₀` and `h ≤ m`. -/
 theorem gluedUpperVal_ge_valAt
     (pSup : Polynomial ℝ) {N₀ : ℕ} {M4 Mtime Mshift : ℝ}
     (hN₀ : 10000 ≤ N₀)

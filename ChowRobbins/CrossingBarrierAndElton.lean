@@ -2666,7 +2666,9 @@ lemma exists_polynomial_abs_bound (p : Polynomial ℝ) {R : ℝ} (hR : 0 ≤ R) 
 /-- Glued upper terminal envelope theorem (E1): atomic per-interval operator, majorization,
 left-tail crossing (`[-3.3, -3.1]`), and interior comparison (`[-2, 0]`) inequalities for a
 polynomial `pSup` at horizon `N₀ ≥ 10000` (in particular `N₀ = 95,001`) imply that the glued
-supermartingale `gluedUpperVal pSup m h` dominates `valAt h m` for ALL `m ≥ N₀` and `h ≤ m`. -/
+upper envelope `gluedUpperVal pSup m h` (a discrete supermartingale before entry into the
+quadratic stopping region, with the stopping region handled separately via
+`closed_form_stop_quadratic`) dominates `valAt h m` for ALL `m ≥ N₀` and `h ≤ m`. -/
 theorem gluedUpperVal_ge_valAt
     (pSup : Polynomial ℝ) {N₀ : ℕ} {M4 Mtime Mshift : ℝ}
     (hN₀ : 10000 ≤ N₀)

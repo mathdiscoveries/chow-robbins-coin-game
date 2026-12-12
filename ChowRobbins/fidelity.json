@@ -2,7 +2,7 @@
   "schema_version": 2,
   "target": "ChowRobbins",
   "spec_module": "Challenge",
-  "sources_sha256": "4f39530e3cd7433149365786a790eddd7b8edf62472fb160ea5ee54ab18e9b67",
+  "sources_sha256": "905a94b44458e69e47823b7ca99f66b69e1d45a32aba82fce00bb91c9c28c1e3",
   "scope": "C01–C97, all 65 packet definitions and all 179 distinct merged arithmetic and API flags; E2 is included in the coverage denominator.",
   "out_of_scope_note": "The full zero-float atlas is external computation (E2). The global closed-form exact threshold as n tends to infinity remains open and is excluded from the claim count.",
   "claims": [
